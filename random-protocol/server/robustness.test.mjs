@@ -12,6 +12,7 @@ import { WebSocket } from 'ws'
 const ENTRY = fileURLToPath(new URL('./index.mjs', import.meta.url))
 const ROOM_STATE = { seeds: ['a1', 'b2', 'c3', 'd4', 'e5'], mode: 'swift', count: 2, names: [], nsfw: false }
 const CLIENT_LIMIT = 6
+const SITEMAP = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset></urlset>\n'
 
 let child
 let port
@@ -43,6 +44,7 @@ beforeEach(async () => {
   port = await freePort()
   staticRoot = mkdtempSync(joinPath(tmpdir(), 'random-protocol-'))
   writeFileSync(joinPath(staticRoot, 'large.png'), Buffer.alloc(16 * 1024 * 1024))
+  writeFileSync(joinPath(staticRoot, 'sitemap.xml'), SITEMAP)
   child = spawn(process.execPath, [ENTRY], {
     env: { ...process.env, PORT: String(port), MAX_CLIENTS_PER_IP: String(CLIENT_LIMIT), STATIC_ROOT: staticRoot },
     stdio: ['ignore', 'pipe', 'ignore'],
@@ -106,6 +108,21 @@ describe('requests that used to end the process', () => {
     await until(() => ben.closed, 'the oversized sender to be dropped')
     expect(await alive()).toBe(true)
     expect(ana.closed).toBe(false)
+  })
+})
+
+describe('the sitemap as a crawler asks for it', () => {
+  // The query is how a sitemap is handed to Search Console again once Google
+  // has given up on the plain address, so it must not lead anywhere else.
+  it.each(['/sitemap.xml', '/sitemap.xml?v=2'])('serves %s as XML', async (path) => {
+    const url = `http://127.0.0.1:${port}${path}`
+    const headers = { 'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' }
+    const response = await fetch(url, { headers, redirect: 'error' })
+    expect(response.status).toBe(200)
+    expect(response.headers.get('content-type')).toBe('application/xml; charset=utf-8')
+    expect(response.headers.get('x-robots-tag')).toBeNull()
+    expect(await response.text()).toBe(SITEMAP)
+    expect((await fetch(url, { method: 'HEAD', headers })).status).toBe(200)
   })
 })
 

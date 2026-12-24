@@ -7,13 +7,13 @@ A deterministic VALORANT agent, loadout, and handicap randomizer for squads of o
 - German and English interface with language-preserving share links
 - Current playable agent roster with locally bundled portraits
 - Official localized German role and ability names
-- 148 matched, gameplay-disrupting handicap dares in both German and English
+- 200 matched, gameplay-disrupting handicap dares in both German and English
 - A precise, game-appropriate next-round punishment for every dare violation
 - Editable player names that are preserved in shared links
 - Current weapon artwork, including the Bandit sidearm and Warden rifle
 - Unique agents per squad
 - Swiftplay and Unrated economy-aware loadouts
-- Optional 18+ party pool with 90 extra dares, off by default and encoded in the share link
+- Optional 18+ party pool with 150 extra dares, off by default and encoded in the share link
 - Live sessions: everybody holding the room link sees every reroll instantly
 - Live members pick a username and claim a card of their own, one card per person
 - Per-player locks and rerolls
@@ -149,6 +149,32 @@ ImageMagick on `PATH`; without it the sync still works and just leaves the
 originals in place.
 
 Run the quality checks again after refreshing the generated data.
+
+## Sitemap and Search Console
+
+The build writes `dist/sitemap.xml`, and `robots.txt` points crawlers to it. To
+check it from anywhere:
+
+```bash
+curl -sI https://random-protocol.eu/sitemap.xml
+```
+
+`200` with `application/xml` means crawlers get it. Search Console can still say
+**Couldn't fetch**: that status describes Google's last attempt, not the file as
+it is now. Google retries for a few days and then
+[gives up on the address](https://support.google.com/webmasters/answer/7451001)
+until it is submitted again, so a sitemap handed in on the day the domain went
+live can stay red for months. An empty **Last read** and the type **Unknown**
+are the sign of it. The live test of the URL inspection does not reset it.
+
+1. Under **Sitemaps**, open each failed entry and remove it. `sitemaps.xml` with
+   an *s* does not exist and always fails.
+2. Submit `sitemap.xml` again and give Google a few days.
+3. If it stays red, submit `sitemap.xml?v=2`. The server ignores the query, but
+   to Google it is an address without a history.
+
+A missing sitemap does not keep the pages out of the index. Requesting indexing
+for `/` and `/de/` in the URL inspection works independently of it.
 
 ## CapRover deployment
 

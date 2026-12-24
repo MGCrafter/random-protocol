@@ -886,5 +886,317 @@
     "category": "comms",
     "en": "Give your round plan as a one-sentence weather forecast during buy phase, then make normal callouts",
     "de": "Gib deinen Rundenplan in der Kaufphase als Wettervorhersage aus einem Satz an und nutze danach normale Callouts"
+  },
+  {
+    "id": "left-hand-view",
+    "category": "aim",
+    "en": "Play the whole match with your weapon in your left hand; switch it in the settings before you start",
+    "de": "Spiele das ganze Match mit der Waffe in der linken Hand; stelle das vor dem Start in den Einstellungen um"
+  },
+  {
+    "id": "one-second-of-patience",
+    "category": "aim",
+    "en": "Wait one full second after spotting an enemy before your first shot, unless they are already shooting",
+    "de": "Warte nach dem Entdecken eines Gegners eine volle Sekunde bis zum ersten Schuss, außer er schießt bereits"
+  },
+  {
+    "id": "odd-bullets-only",
+    "category": "aim",
+    "en": "Fire only an odd number of bullets before each pause: one, three or five",
+    "de": "Gib vor jeder Pause nur eine ungerade Zahl an Schüssen ab: einen, drei oder fünf"
+  },
+  {
+    "id": "clear-left-to-right",
+    "category": "aim",
+    "en": "Clear every angle from left to right, even when the enemy is probably standing on the right",
+    "de": "Checke jeden Winkel von links nach rechts, auch wenn der Gegner vermutlich rechts steht"
+  },
+  {
+    "id": "no-prefire",
+    "category": "aim",
+    "en": "Never fire at an angle before you see an enemy there; prefiring common spots is forbidden",
+    "de": "Schieße nie auf einen Winkel, bevor du dort einen Gegner siehst; Prefire auf Standardspots ist verboten"
+  },
+  {
+    "id": "giant-crosshair",
+    "category": "aim",
+    "en": "Play the whole match with the biggest crosshair your settings allow",
+    "de": "Spiele das ganze Match mit dem größten Fadenkreuz, das deine Einstellungen zulassen"
+  },
+  {
+    "id": "pistol-finishes-the-job",
+    "category": "aim",
+    "en": "Once you have hit an enemy with your primary, switch to your pistol and finish the duel with it",
+    "de": "Hast du einen Gegner mit der Primärwaffe getroffen, wechsle zur Pistole und beende das Duell damit"
+  },
+  {
+    "id": "squad-picks-crosshair-colour",
+    "category": "aim",
+    "en": "Let your squad pick your crosshair colour and keep it until the end of the match",
+    "de": "Lass dein Team deine Fadenkreuzfarbe aussuchen und behalte sie bis zum Ende des Matches"
+  },
+  {
+    "id": "strafe-dance-before-peek",
+    "category": "movement",
+    "en": "Strafe left and right twice behind cover before every voluntary peek",
+    "de": "Beweg dich hinter deiner Deckung zweimal nach links und rechts, bevor du freiwillig peekst"
+  },
+  {
+    "id": "wall-hugger",
+    "category": "movement",
+    "en": "Move along a wall whenever one is within reach; cross open ground only for fights and the spike",
+    "de": "Lauf an einer Wand entlang, sobald eine in Reichweite ist; offenes Gelände nur für Duelle und den Spike"
+  },
+  {
+    "id": "check-your-back",
+    "category": "movement",
+    "en": "Look behind you at least once every ten seconds, except in the middle of a gunfight",
+    "de": "Schau mindestens alle zehn Sekunden einmal hinter dich, außer mitten im Feuergefecht"
+  },
+  {
+    "id": "follow-the-leader",
+    "category": "movement",
+    "en": "Pick one teammate each round and follow their exact path until the first enemy contact",
+    "de": "Wähle jede Runde einen Mitspieler und folge bis zum ersten Gegnerkontakt genau seinem Weg"
+  },
+  {
+    "id": "three-hops-after-a-kill",
+    "category": "movement",
+    "en": "Celebrate every kill with three jumps as soon as you are behind cover",
+    "de": "Feiere jeden Kill mit drei Sprüngen, sobald du hinter einer Deckung stehst"
+  },
+  {
+    "id": "no-forward-key-at-the-start",
+    "category": "movement",
+    "en": "Do not touch your forward key for the first five seconds after the barriers drop",
+    "de": "Rühr in den ersten fünf Sekunden nach dem Fall der Barrieren deine Vorwärtstaste nicht an"
+  },
+  {
+    "id": "statue-until-barriers-drop",
+    "category": "movement",
+    "en": "Once you have bought, stand still like a statue until the barriers drop",
+    "de": "Steh nach deinem Einkauf still wie eine Statue, bis die Barrieren fallen"
+  },
+  {
+    "id": "box-tenant",
+    "category": "positioning",
+    "en": "Hold your first position behind a box or crate; if there is none, take the closest cover",
+    "de": "Halte deine erste Position hinter einer Kiste; gibt es keine, nimm die nächstgelegene Deckung"
+  },
+  {
+    "id": "build-a-crossfire",
+    "category": "positioning",
+    "en": "On defense, set up a crossfire with one teammate and tell them which angle you are holding",
+    "de": "Baue in der Verteidigung mit einem Mitspieler ein Crossfire auf und sag ihm, welchen Winkel du hältst"
+  },
+  {
+    "id": "through-the-middle",
+    "category": "positioning",
+    "en": "Start every attacking round through mid, or the most central route on maps without one; follow your team’s calls",
+    "de": "Starte jede Angriffsrunde über Mid oder auf Karten ohne Mid über den zentralsten Weg; folge den Ansagen deines Teams"
+  },
+  {
+    "id": "farthest-view-of-the-spike",
+    "category": "positioning",
+    "en": "After your team plants, hold the spike from the greatest distance at which you can still see it",
+    "de": "Halte nach eurem Plant den Spike aus der größten Entfernung, aus der du ihn noch sehen kannst"
+  },
+  {
+    "id": "favourite-spot-is-closed",
+    "category": "positioning",
+    "en": "Your favourite spot on this map is closed today, so find a different one every round",
+    "de": "Dein Lieblingsspot auf dieser Karte ist heute geschlossen, also such dir jede Runde einen anderen"
+  },
+  {
+    "id": "squad-assigns-your-spot",
+    "category": "positioning",
+    "en": "Let your squad choose your starting position; choose yourself if nobody answers within five seconds",
+    "de": "Lass dein Team deine Startposition bestimmen; wähle selbst, wenn nach fünf Sekunden niemand antwortet"
+  },
+  {
+    "id": "first-ability-is-a-gift",
+    "category": "abilities",
+    "en": "Your first ability each round has to help a teammate; if none of your allowed ones can, use any of them",
+    "de": "Deine erste Fähigkeit jeder Runde muss einem Mitspieler helfen; kann das keine erlaubte, nimm eine beliebige davon"
+  },
+  {
+    "id": "never-the-same-ability-twice",
+    "category": "abilities",
+    "en": "Do not use the same ability twice in a row if a different allowed one is ready",
+    "de": "Nutze nie zweimal hintereinander dieselbe Fähigkeit, wenn eine andere erlaubte bereit ist"
+  },
+  {
+    "id": "offer-a-combo",
+    "category": "abilities",
+    "en": "Offer one teammate an ability combo each round; carry on alone if they decline",
+    "de": "Biete jede Runde einem Mitspieler eine Fähigkeiten-Combo an; mach allein weiter, wenn er ablehnt"
+  },
+  {
+    "id": "cheapest-ability-first",
+    "category": "abilities",
+    "en": "Each round, use the cheapest allowed ability you have ready before you touch any other one",
+    "de": "Setze jede Runde zuerst die billigste erlaubte Fähigkeit ein, die bereit ist, bevor du eine andere anrührst"
+  },
+  {
+    "id": "review-your-own-utility",
+    "category": "abilities",
+    "en": "After every round, give your own ability use one to five stars and a one-sentence review",
+    "de": "Gib deinem Fähigkeiten-Einsatz nach jeder Runde einen bis fünf Sterne und eine Rezension aus einem Satz"
+  },
+  {
+    "id": "keep-one-charge",
+    "category": "abilities",
+    "en": "Keep one ability charge until the spike is planted or ten seconds are left",
+    "de": "Heb dir eine Fähigkeitsladung auf, bis der Spike liegt oder nur noch zehn Sekunden übrig sind"
+  },
+  {
+    "id": "read-your-bank-statement",
+    "category": "economy",
+    "en": "Read your credits out loud at the start of every buy phase like a bank statement",
+    "de": "Lies deine Credits zu Beginn jeder Kaufphase laut vor wie einen Kontoauszug"
+  },
+  {
+    "id": "nervous-saver",
+    "category": "economy",
+    "en": "Buy your full-buy gun only if it leaves you at least 500 credits; otherwise take your eco gun or your pistol",
+    "de": "Kaufe deine Full-Buy-Waffe nur, wenn dir danach mindestens 500 Credits bleiben; nimm sonst Eco-Waffe oder Pistole"
+  },
+  {
+    "id": "last-in-the-shop",
+    "category": "economy",
+    "en": "Buy only once every teammate is done or ten seconds of the buy phase are left",
+    "de": "Kaufe erst, wenn alle Mitspieler fertig sind oder nur noch zehn Sekunden Kaufphase übrig sind"
+  },
+  {
+    "id": "abilities-before-guns",
+    "category": "economy",
+    "en": "Buy all your allowed abilities before your weapon each round; the gun gets whatever credits are left",
+    "de": "Kaufe jede Runde erst alle erlaubten Fähigkeiten und dann deine Waffe; für sie bleibt nur der Rest deiner Credits"
+  },
+  {
+    "id": "winners-downgrade",
+    "category": "economy",
+    "en": "After a won round, play the next one with your eco gun or your pistol",
+    "de": "Spiele nach einer gewonnenen Runde die nächste mit deiner Eco-Waffe oder deiner Pistole"
+  },
+  {
+    "id": "unhappy-customer",
+    "category": "economy",
+    "en": "Every time you buy a gun, sell it back once like an unhappy customer, then buy it again for good",
+    "de": "Verkaufe jede gekaufte Waffe einmal zurück wie ein unzufriedener Kunde und kaufe sie dann endgültig"
+  },
+  {
+    "id": "budget-cuts",
+    "category": "economy",
+    "en": "Skip one purchase you could afford each round and tell your squad what you gave up",
+    "de": "Verzichte jede Runde auf einen Kauf, den du dir leisten könntest, und sag deinem Team, auf welchen"
+  },
+  {
+    "id": "football-commentator",
+    "category": "comms",
+    "en": "Commentate your round like a football match until first contact, then call normally",
+    "de": "Kommentiere deine Runde bis zum ersten Gegnerkontakt wie ein Fußballspiel und gib danach normale Callouts"
+  },
+  {
+    "id": "pirate-captain",
+    "category": "comms",
+    "en": "Talk like a pirate captain for the whole round; keep urgent callouts clear",
+    "de": "Rede die ganze Runde wie ein Piratenkapitän; dringende Callouts bleiben verständlich"
+  },
+  {
+    "id": "thank-the-caller",
+    "category": "comms",
+    "en": "After every useful callout, thank the caller using their agent’s name",
+    "de": "Bedanke dich nach jedem nützlichen Callout und sprich den Mitspieler mit seinem Agentennamen an"
+  },
+  {
+    "id": "sat-nav-callouts",
+    "category": "comms",
+    "en": "Give your callouts like a sat nav: distance first, then direction",
+    "de": "Gib deine Callouts durch wie ein Navi: erst die Entfernung, dann die Richtung"
+  },
+  {
+    "id": "only-kind-words",
+    "category": "comms",
+    "en": "Say only positive things about your team’s plays for the entire match",
+    "de": "Sag das ganze Match über nur Positives zu den Aktionen deines Teams"
+  },
+  {
+    "id": "medieval-herald",
+    "category": "comms",
+    "en": "Announce every teammate’s kill like a medieval herald, in one short sentence",
+    "de": "Verkünde jeden Kill deiner Mitspieler wie ein Herold im Mittelalter, in einem kurzen Satz"
+  },
+  {
+    "id": "animal-code-names",
+    "category": "comms",
+    "en": "Give every enemy agent an animal name in your first round and use it in your callouts",
+    "de": "Gib jedem gegnerischen Agenten in deiner ersten Runde einen Tiernamen und nutze ihn in deinen Callouts"
+  },
+  {
+    "id": "headline-of-the-round",
+    "category": "comms",
+    "en": "In every buy phase, sum up the previous round as a single newspaper headline",
+    "de": "Fasse in jeder Kaufphase die vorherige Runde in einer einzigen Zeitungsschlagzeile zusammen"
+  },
+  {
+    "id": "spike-escort",
+    "category": "objective",
+    "en": "On attack, stay close to the spike carrier until the spike is planted or dropped",
+    "de": "Bleib im Angriff nah am Spike-Träger, bis der Spike gelegt oder fallen gelassen wurde"
+  },
+  {
+    "id": "rocket-launch-plant",
+    "category": "objective",
+    "en": "Count the last three seconds of every plant out loud like a rocket launch",
+    "de": "Zähle die letzten drei Sekunden jedes Plants laut herunter wie bei einem Raketenstart"
+  },
+  {
+    "id": "first-towards-the-spike",
+    "category": "objective",
+    "en": "After an enemy plant, be the first on your team to move towards the spike",
+    "de": "Beweg dich nach einem gegnerischen Plant als Erster im Team in Richtung Spike"
+  },
+  {
+    "id": "volunteer-carrier",
+    "category": "objective",
+    "en": "At the start of every attacking round, offer to carry the spike; take it if nobody else wants it",
+    "de": "Biete zu Beginn jeder Angriffsrunde an, den Spike zu tragen; nimm ihn, wenn ihn sonst niemand will"
+  },
+  {
+    "id": "guard-the-dropped-spike",
+    "category": "objective",
+    "en": "If your team’s spike is on the ground, hold an angle on it until a teammate picks it up; if you are alone, grab it",
+    "de": "Liegt euer Spike am Boden, halte einen Winkel darauf, bis ihn ein Mitspieler aufhebt; bist du allein, nimm ihn selbst"
+  },
+  {
+    "id": "one-word-plan",
+    "category": "meta",
+    "en": "During every buy phase, describe your plan for the round in exactly one word",
+    "de": "Beschreibe in jeder Kaufphase deinen Plan für die Runde mit genau einem Wort"
+  },
+  {
+    "id": "guess-the-enemy-buy",
+    "category": "meta",
+    "en": "Guess the enemy buy out loud in every buy phase: eco, half buy or full buy",
+    "de": "Rate in jeder Kaufphase laut, was die Gegner kaufen: Eco, Half Buy oder Full Buy"
+  },
+  {
+    "id": "name-the-mvp",
+    "category": "meta",
+    "en": "After every round, name its MVP and one concrete reason; naming yourself does not count",
+    "de": "Nenne nach jeder Runde den MVP und einen konkreten Grund; dich selbst zu nennen zählt nicht"
+  },
+  {
+    "id": "lesson-learned",
+    "category": "meta",
+    "en": "After every death, name one thing you would do differently next time",
+    "de": "Nenne nach jedem Tod eine Sache, die du beim nächsten Mal anders machen würdest"
+  },
+  {
+    "id": "map-tour-guide",
+    "category": "meta",
+    "en": "During every buy phase, introduce one spot on the map like a tour guide",
+    "de": "Stelle in jeder Kaufphase einen Ort auf der Karte vor wie ein Reiseführer"
   }
 ]

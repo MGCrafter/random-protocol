@@ -628,5 +628,425 @@
     "tier": 3,
     "en": "After the round, give your play with a willing duo the title of an imaginary romantic comedy",
     "de": "Gib nach der Runde deinem Play mit einem einverstandenen Duo den Titel einer erfundenen romantischen Komödie"
+  },
+  {
+    "id": "toast-the-first-blood",
+    "category": "party",
+    "tier": 1,
+    "en": "After every first blood, raise a glass of anything you like to the shooter, friend or foe",
+    "de": "Heb nach jedem First Blood ein Glas mit einem beliebigen Getränk auf den Schützen, ob Freund oder Feind"
+  },
+  {
+    "id": "friday-night-bartender",
+    "category": "party",
+    "tier": 1,
+    "en": "During buy phase, take your squad’s orders like a bartender on a packed Friday night",
+    "de": "Nimm in der Kaufphase die Bestellungen deines Teams auf wie ein Barkeeper an einem hektischen Freitagabend"
+  },
+  {
+    "id": "hangover-callouts",
+    "category": "party",
+    "tier": 1,
+    "en": "Give your callouts this round as if you had the worst hangover of your life; urgent ones stay normal",
+    "de": "Gib deine Callouts diese Runde durch, als hättest du den schlimmsten Kater deines Lebens; dringende bleiben normal"
+  },
+  {
+    "id": "last-call",
+    "category": "party",
+    "tier": 1,
+    "en": "When ten seconds are left in the round, shout “last orders” like a pub landlord",
+    "de": "Ruf bei zehn Sekunden Restzeit „Letzte Runde“ wie der Wirt in einer Kneipe"
+  },
+  {
+    "id": "cocktail-menu",
+    "category": "party",
+    "tier": 1,
+    "en": "Rename each of your abilities after a cocktail and use those names for the whole round",
+    "de": "Benenne jede deiner Fähigkeiten nach einem Cocktail und nutze diese Namen die ganze Runde"
+  },
+  {
+    "id": "bouncer-on-site",
+    "category": "party",
+    "tier": 1,
+    "en": "Play like a nightclub bouncer and tell your squad why each enemy you killed was not on the list",
+    "de": "Spiele wie ein Türsteher und erkläre deinem Team bei jedem Kill, warum der Gegner nicht auf der Liste stand"
+  },
+  {
+    "id": "designated-driver",
+    "category": "party",
+    "tier": 1,
+    "en": "Appoint a willing teammate as the designated driver and follow their calls this round",
+    "de": "Ernenne einen einverstandenen Mitspieler zum Fahrer des Abends und folge diese Runde seinen Ansagen"
+  },
+  {
+    "id": "toast-to-the-enemy",
+    "category": "party",
+    "tier": 1,
+    "en": "After a lost round, give a short toast to the enemy’s best play; any drink counts, even water",
+    "de": "Sprich nach einer verlorenen Runde einen kurzen Toast auf die beste Aktion der Gegner; jedes Getränk zählt, auch Wasser"
+  },
+  {
+    "id": "countdown-karaoke",
+    "category": "party",
+    "tier": 1,
+    "en": "Sing the last five seconds before the barriers drop, as loudly as your neighbours allow",
+    "de": "Sing die letzten fünf Sekunden, bevor die Barrieren fallen, so laut es deine Nachbarn erlauben"
+  },
+  {
+    "id": "never-have-i-ever",
+    "category": "party",
+    "tier": 1,
+    "en": "After the round, finish the sentence “never have I ever” with a harmless gaming crime",
+    "de": "Beende nach der Runde den Satz „Ich hab noch nie“ mit einem harmlosen Gaming-Verbrechen"
+  },
+  {
+    "id": "bad-date-escape",
+    "category": "edate",
+    "tier": 1,
+    "en": "After every death, invent an excuse you would use to escape a terrible date",
+    "de": "Erfinde nach jedem Tod eine Ausrede, mit der du vor einem furchtbaren Date flüchten würdest"
+  },
+  {
+    "id": "hydration-break",
+    "category": "party",
+    "tier": 1,
+    "en": "After your third death, declare an official hydration break with a sip of water and a short acceptance speech",
+    "de": "Ruf nach deinem dritten Tod eine offizielle Trinkpause aus, mit einem Schluck Wasser und einer kurzen Dankesrede"
+  },
+  {
+    "id": "defend-your-emojis",
+    "category": "party",
+    "tier": 2,
+    "en": "Tell your squad the last three emojis you used and defend each of them",
+    "de": "Nenne deinem Team deine letzten drei Emojis und verteidige jedes davon"
+  },
+  {
+    "id": "worst-pickup-line",
+    "category": "edate",
+    "tier": 2,
+    "en": "Share the worst pickup line you have ever heard; inventing one is allowed",
+    "de": "Erzähl den schlechtesten Anmachspruch, den du je gehört hast; erfinden ist erlaubt"
+  },
+  {
+    "id": "fictional-ex-in-three-words",
+    "category": "edate",
+    "tier": 2,
+    "en": "After a lost round, describe a fictional ex in exactly three words",
+    "de": "Beschreibe nach einer verlorenen Runde einen erfundenen Ex in genau drei Wörtern"
+  },
+  {
+    "id": "guilty-pleasure-song",
+    "category": "party",
+    "tier": 2,
+    "en": "Confess the most embarrassing song in your playlist and hum two seconds of it",
+    "de": "Gestehe den peinlichsten Song deiner Playlist und summe zwei Sekunden davon"
+  },
+  {
+    "id": "agent-search-history",
+    "category": "party",
+    "tier": 2,
+    "en": "Invent three entries from your agent’s search history that they would delete immediately",
+    "de": "Erfinde drei Einträge aus dem Suchverlauf deines Agenten, die er sofort löschen würde"
+  },
+  {
+    "id": "worst-haircut",
+    "category": "party",
+    "tier": 2,
+    "en": "Tell your squad about your worst haircut, or invent one for your agent",
+    "de": "Erzähl deinem Team von deiner schlimmsten Frisur oder erfinde eine für deinen Agenten"
+  },
+  {
+    "id": "blame-autocorrect",
+    "category": "party",
+    "tier": 2,
+    "en": "Apologise for your last death as if autocorrect had been to blame",
+    "de": "Entschuldige dich für deinen letzten Tod, als wäre die Autokorrektur schuld gewesen"
+  },
+  {
+    "id": "childhood-nickname",
+    "category": "party",
+    "tier": 2,
+    "en": "Reveal a harmless childhood nickname, or invent one your squad will believe",
+    "de": "Verrate einen harmlosen Spitznamen aus deiner Kindheit oder erfinde einen, den dein Team dir glaubt"
+  },
+  {
+    "id": "squad-anthem",
+    "category": "party",
+    "tier": 2,
+    "en": "After a win, sing two seconds of a made-up squad anthem in your highest voice",
+    "de": "Sing nach einem Sieg zwei Sekunden einer erfundenen Teamhymne in deiner höchsten Stimme"
+  },
+  {
+    "id": "shared-dating-bio",
+    "category": "edate",
+    "tier": 2,
+    "en": "Make up a shared dating-app bio for your squad, adding one sentence out loud every round",
+    "de": "Denk dir für dein Team eine gemeinsame Dating-App-Bio aus und ergänze jede Runde laut einen Satz"
+  },
+  {
+    "id": "ghosted-by-the-enemy",
+    "category": "edate",
+    "tier": 2,
+    "en": "If you see no enemy for thirty seconds, complain to your squad that you have been ghosted",
+    "de": "Siehst du dreißig Sekunden lang keinen Gegner, beschwer dich bei deinem Team, dass du geghostet wurdest"
+  },
+  {
+    "id": "report-card",
+    "category": "party",
+    "tier": 2,
+    "en": "After the round, read a willing teammate their report card like a strict but fair teacher",
+    "de": "Lies einem einverstandenen Mitspieler nach der Runde sein Zeugnis vor wie ein strenger, aber fairer Lehrer"
+  },
+  {
+    "id": "first-pixel-crush",
+    "category": "edate",
+    "tier": 2,
+    "en": "Confess which video game character was your first crush, or invent a very unlikely one",
+    "de": "Gestehe, welche Videospielfigur dein erster Schwarm war, oder erfinde eine sehr unwahrscheinliche"
+  },
+  {
+    "id": "reality-show-interview",
+    "category": "party",
+    "tier": 2,
+    "en": "After a death, give a one-sentence reality-show interview about your squad; stay kind",
+    "de": "Gib nach einem Tod ein Realityshow-Interview über dein Team, genau einen Satz lang; bleib dabei nett"
+  },
+  {
+    "id": "explain-it-to-mum",
+    "category": "party",
+    "tier": 2,
+    "en": "Explain the last round to your squad as if your mum had just asked what you are doing",
+    "de": "Erkläre deinem Team die letzte Runde, als hätte deine Mutter gerade gefragt, was du da machst"
+  },
+  {
+    "id": "signature-dance-move",
+    "category": "party",
+    "tier": 2,
+    "en": "During buy phase, describe your signature dance move in one brutally honest sentence",
+    "de": "Beschreibe in der Kaufphase deinen typischen Tanzmove in einem schonungslos ehrlichen Satz"
+  },
+  {
+    "id": "sultry-introduction",
+    "category": "party",
+    "tier": 3,
+    "en": "At the start of the round, introduce your agent to your squad in your most seductive voice",
+    "de": "Stelle deinem Team zu Rundenbeginn deinen Agenten mit deiner verführerischsten Stimme vor"
+  },
+  {
+    "id": "agent-love-triangle",
+    "category": "edate",
+    "tier": 3,
+    "en": "Invent a love triangle between three agents and give your squad one update per round",
+    "de": "Erfinde ein Liebesdreieck zwischen drei Agenten und gib deinem Team jede Runde ein Update"
+  },
+  {
+    "id": "first-date-with-your-agent",
+    "category": "edate",
+    "tier": 3,
+    "en": "Describe the perfect first date with your current agent in one sentence",
+    "de": "Beschreibe das perfekte erste Date mit deinem aktuellen Agenten in einem Satz"
+  },
+  {
+    "id": "rate-my-pickup-line",
+    "category": "edate",
+    "tier": 3,
+    "en": "Try one pickup line on your willing duo and let them score it from one to ten",
+    "de": "Teste einen Anmachspruch an deinem einverstandenen Duo und lass ihn von eins bis zehn bewerten"
+  },
+  {
+    "id": "valentine-callout",
+    "category": "edate",
+    "tier": 3,
+    "en": "Turn one non-urgent callout this round into a two-line Valentine’s card for your squad",
+    "de": "Verwandle diese Runde einen Callout, der nicht dringend ist, in eine zweizeilige Valentinskarte für dein Team"
+  },
+  {
+    "id": "compliment-duel",
+    "category": "edate",
+    "tier": 3,
+    "en": "Challenge a willing teammate to a compliment duel; whoever laughs first loses",
+    "de": "Fordere einen einverstandenen Mitspieler zum Komplimente-Duell heraus; wer zuerst lacht, verliert"
+  },
+  {
+    "id": "couples-therapy-with-the-spike",
+    "category": "edate",
+    "tier": 3,
+    "en": "If you drop the spike, hold a one-sentence couples therapy session with it after the round",
+    "de": "Verlierst du den Spike, mach nach der Runde eine Paartherapie mit ihm, genau einen Satz lang"
+  },
+  {
+    "id": "slow-motion-entrance",
+    "category": "party",
+    "tier": 3,
+    "en": "Narrate your way onto the site as if you were walking into a bar in slow motion to impress your crush",
+    "de": "Beschreibe deinen Weg auf den Spot, als würdest du in Zeitlupe eine Bar betreten, um deinen Schwarm zu beeindrucken"
+  },
+  {
+    "id": "audible-wink",
+    "category": "party",
+    "tier": 3,
+    "en": "Say “wink” out loud after every callout this round, except the urgent ones",
+    "de": "Sag diese Runde nach jedem Callout laut „Zwinker“, außer nach dringenden"
+  },
+  {
+    "id": "loadout-is-my-type",
+    "category": "edate",
+    "tier": 3,
+    "en": "Describe your type using your three weapons and one adjective for each",
+    "de": "Beschreibe deinen Typ anhand deiner drei Waffen mit je einem passenden Adjektiv"
+  },
+  {
+    "id": "three-am-text",
+    "category": "edate",
+    "tier": 3,
+    "en": "Guess which two agents text each other at three in the morning and what the first message says",
+    "de": "Rate, welche zwei Agenten sich um drei Uhr nachts schreiben und was in der ersten Nachricht steht"
+  },
+  {
+    "id": "very-specific-compliment",
+    "category": "edate",
+    "tier": 3,
+    "en": "Give a willing party member a compliment so specific that it could not fit anybody else",
+    "de": "Mach einem einverstandenen Gruppenmitglied ein so spezifisches Kompliment, dass es auf niemand anderen passt"
+  },
+  {
+    "id": "break-up-with-your-rank",
+    "category": "edate",
+    "tier": 3,
+    "en": "Break up with your current rank in one sentence: it is not you, it is the matchmaking",
+    "de": "Mach in einem Satz mit deinem aktuellen Rang Schluss: Es liegt nicht an dir, sondern am Matchmaking"
+  },
+  {
+    "id": "candlelight-eco",
+    "category": "edate",
+    "tier": 3,
+    "en": "Present your next cheap buy to your willing duo as a candlelight dinner on a budget",
+    "de": "Präsentiere deinem einverstandenen Duo deinen nächsten günstigen Kauf als Candle-Light-Dinner mit kleinem Budget"
+  },
+  {
+    "id": "asked-for-your-number",
+    "category": "edate",
+    "tier": 3,
+    "en": "When your willing duo praises one of your kills, react as if they had just asked for your number",
+    "de": "Lobt dein einverstandenes Duo einen deiner Kills, reagiere, als hätte es dich gerade nach deiner Nummer gefragt"
+  },
+  {
+    "id": "love-letter-to-a-corner",
+    "category": "party",
+    "tier": 3,
+    "en": "Dedicate a one-sentence love letter to your favourite corner on this map",
+    "de": "Widme deiner Lieblingsecke auf dieser Karte einen Liebesbrief aus einem Satz"
+  },
+  {
+    "id": "speed-dating-buy-phase",
+    "category": "edate",
+    "tier": 3,
+    "en": "Speed-date a willing teammate during buy phase: one harmless question each, no follow-ups",
+    "de": "Mach in der Kaufphase Speed-Dating mit einem einverstandenen Mitspieler: je eine harmlose Frage, keine Rückfragen"
+  },
+  {
+    "id": "late-night-radio-host",
+    "category": "party",
+    "tier": 3,
+    "en": "Answer every question this round like the host of a late-night love radio show",
+    "de": "Beantworte diese Runde jede Frage wie der Moderator einer nächtlichen Liebessendung im Radio"
+  },
+  {
+    "id": "secret-kiss-spot",
+    "category": "edate",
+    "tier": 4,
+    "en": "Tell your squad which spot on this map would be the best place for a secret kiss, and why",
+    "de": "Verrate deinem Team, welcher Spot auf dieser Karte sich am besten für einen heimlichen Kuss eignet und warum"
+  },
+  {
+    "id": "massage-review",
+    "category": "party",
+    "tier": 4,
+    "en": "Review an imaginary back massage from your agent in one sentence, star rating included",
+    "de": "Bewerte eine erfundene Rückenmassage von deinem Agenten in einem Satz, Sternebewertung inklusive"
+  },
+  {
+    "id": "best-kisser",
+    "category": "edate",
+    "tier": 4,
+    "en": "Reveal which agent would be the best kisser and defend your choice to your consenting party",
+    "de": "Verrate, welcher Agent am besten küsst, und verteidige deine Wahl vor deiner einverstandenen Gruppe"
+  },
+  {
+    "id": "kiss-marry-block",
+    "category": "edate",
+    "tier": 4,
+    "en": "Play “kiss, marry, block” with three agents your squad picks for you",
+    "de": "Spiele „küssen, heiraten, blockieren“ mit drei Agenten, die dein Team für dich aussucht"
+  },
+  {
+    "id": "imaginary-hoodie",
+    "category": "edate",
+    "tier": 4,
+    "en": "After a lost round, offer your willing duo your imaginary hoodie because they must be freezing",
+    "de": "Biete deinem einverstandenen Duo nach einer verlorenen Runde deinen imaginären Hoodie an, weil ihm bestimmt kalt ist"
+  },
+  {
+    "id": "forbidden-secret-plan",
+    "category": "party",
+    "tier": 4,
+    "en": "Confess your round plan to your consenting party as if it were a forbidden affair",
+    "de": "Gestehe deiner einverstandenen Gruppe deinen Rundenplan, als wäre er eine verbotene Affäre"
+  },
+  {
+    "id": "cuddle-ranking",
+    "category": "edate",
+    "tier": 4,
+    "en": "Rank three agents by how well they would cuddle and explain first place",
+    "de": "Ordne drei Agenten danach, wie gut sie kuscheln könnten, und begründe den ersten Platz"
+  },
+  {
+    "id": "hold-hands-in-overtime",
+    "category": "edate",
+    "tier": 4,
+    "en": "Ask your willing duo whether you two would hold hands in overtime; accept any answer",
+    "de": "Frag dein einverstandenes Duo, ob ihr in der Overtime Händchen halten würdet; akzeptiere jede Antwort"
+  },
+  {
+    "id": "love-life-patch-notes",
+    "category": "party",
+    "tier": 4,
+    "en": "Read out one invented patch note about your agent’s love life in a dead serious voice",
+    "de": "Lies mit todernster Stimme eine erfundene Patchnote zum Liebesleben deines Agenten vor"
+  },
+  {
+    "id": "scandalous-affair",
+    "category": "party",
+    "tier": 4,
+    "en": "After the round, announce a scandalous affair between your agent and your last killer’s agent",
+    "de": "Verkünde nach der Runde eine skandalöse Affäre zwischen deinem Agenten und dem deines letzten Killers"
+  },
+  {
+    "id": "suggestive-weapon-tour",
+    "category": "party",
+    "tier": 4,
+    "en": "During buy phase, introduce one of your weapons to your consenting party with a suggestive but classy sentence",
+    "de": "Stelle deiner einverstandenen Gruppe in der Kaufphase eine deiner Waffen mit einem zweideutigen, aber stilvollen Satz vor"
+  },
+  {
+    "id": "tuck-them-in",
+    "category": "edate",
+    "tier": 4,
+    "en": "After your first kill, wish the enemy good night as softly as if you were tucking them in",
+    "de": "Wünsch dem Gegner nach deinem ersten Kill so sanft eine gute Nacht, als würdest du ihn zudecken"
+  },
+  {
+    "id": "carry-the-duo-home",
+    "category": "edate",
+    "tier": 4,
+    "en": "After a won round, gallantly offer to carry your willing duo back to spawn in your arms",
+    "de": "Biete deinem einverstandenen Duo nach einer gewonnenen Runde galant an, es auf Händen zum Spawn zurückzutragen"
+  },
+  {
+    "id": "under-the-armour",
+    "category": "party",
+    "tier": 4,
+    "en": "Reveal what your agent secretly wears under the combat gear; embarrassing is allowed, explicit is not",
+    "de": "Verrate, was dein Agent heimlich unter der Kampfausrüstung trägt; peinlich ist erlaubt, explizit nicht"
   }
 ]
