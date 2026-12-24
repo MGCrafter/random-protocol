@@ -62,7 +62,8 @@ main { min-height: 100vh; padding-bottom: 64px; }
   z-index: 20;
 }
 
-.brand-block { display: flex; align-items: center; gap: 15px; flex: 0 0 auto; }
+.brand-block { display: flex; align-items: center; gap: 15px; flex: 0 0 auto; max-width: 100%; }
+.brand-block .brand-mark { flex-shrink: 0; }
 .brand-mark {
   width: 6px;
   height: 51px;
@@ -79,7 +80,7 @@ main { min-height: 100vh; padding-bottom: 64px; }
   letter-spacing: 3px;
   text-transform: uppercase;
 }
-.brand-block h1 {
+.brand-name {
   margin: 0;
   font-family: 'Bebas Neue', sans-serif;
   font-size: 40px;
@@ -87,13 +88,12 @@ main { min-height: 100vh; padding-bottom: 64px; }
   line-height: .87;
   letter-spacing: 3.2px;
 }
-.brand-block p {
+.brand-block h1 {
   margin: 6px 0 0;
-  color: #71808d;
-  font-size: 10px;
+  color: var(--muted);
+  font-size: 15px;
   font-weight: 600;
-  letter-spacing: 3.6px;
-  text-transform: uppercase;
+  line-height: 1.2;
 }
 
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; }
@@ -461,8 +461,7 @@ main { min-height: 100vh; padding-bottom: 64px; }
 @media (max-width: 700px) {
   main { padding-bottom: 40px; }
   .topbar { gap: 19px; padding-block: 17px; }
-  .brand-block h1 { font-size: 35px; }
-  .brand-block p { font-size: 8px; letter-spacing: 2.6px; }
+  .brand-name { font-size: 35px; }
   .toolbar { width: 100%; }
   .language-toggle { order: 0; flex: 0 0 64px; }
   .segmented { order: 0; flex: 1 1 calc(100% - 74px); }

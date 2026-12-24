@@ -34,9 +34,10 @@ describe('Random Protocol app', () => {
   })
 
   it('renders a full squad and keeps the roll in the URL', () => {
-    render(<App />)
+    render(<App initialLocale="en" />)
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Random Protocol' })).toBeTruthy()
+    expect(screen.getAllByRole('heading', { level: 1 }).map((heading) => heading.textContent))
+      .toEqual(['VALORANT Agent & Loadout Randomizer'])
     expect(document.querySelectorAll('.player-card')).toHaveLength(5)
     expect(window.location.hash).toMatch(/^#s=[^&]+&m=(swift|unrated)&p=5/)
   })
@@ -57,6 +58,8 @@ describe('Random Protocol app', () => {
     expect(screen.getByRole('button', { name: 'Sperren Spieler 1' }).getAttribute('aria-pressed')).toBe('false')
     expect(window.location.hash).toContain('#s=a1-b2-c3-d4-e5&m=unrated&p=2&l=de')
     expect(document.documentElement.lang).toBe('de')
+    expect(screen.getAllByRole('heading', { level: 1 }).map((heading) => heading.textContent))
+      .toEqual(['VALORANT-Agenten- & Loadout-Randomizer'])
   })
 
   it('ignores footer section hashes without changing the roll or its locks', () => {

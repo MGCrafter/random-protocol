@@ -5,7 +5,7 @@ export const DARE_COUNTS = { standard: STANDARD_DARES.length, adult: ADULT_DARES
 
 export const UI = {
   en: {
-    language: 'Language', kicker: 'Valorant challenge generator', subtitle: 'Agent · loadout · handicap randomizer',
+    language: 'Language', kicker: 'Valorant challenge generator', heading: 'VALORANT Agent & Loadout Randomizer',
     swift: 'Swiftplay', unrated: 'Unrated', squad: 'Squad', rollSquad: 'Roll squad', copyLink: 'Copy link', copied: '✓ Copied',
     copyFailed: 'Could not copy the link. Select and copy the address manually.',
     rulesTitle: 'Rules of the roll', rules: 'Use only your assigned pistol, eco gun, full-buy gun and shield all match. If the pistol is unaffordable, use the free Classic.',
@@ -98,7 +98,7 @@ export const UI = {
     attribution: 'Game data and artwork provided by Valorant-API.com. Random Protocol is an unofficial fan project and is not endorsed by Riot Games.',
   },
   de: {
-    language: 'Sprache', kicker: 'Valorant-Challenge-Generator', subtitle: 'Agent · Ausrüstung · Handicap-Zufallsgenerator',
+    language: 'Sprache', kicker: 'Valorant-Challenge-Generator', heading: 'VALORANT-Agenten- & Loadout-Randomizer',
     swift: 'Swiftplay', unrated: 'Ungewertet', squad: 'Team', rollSquad: 'Team würfeln', copyLink: 'Link kopieren', copied: '✓ Kopiert',
     copyFailed: 'Link konnte nicht kopiert werden. Bitte markiere und kopiere die Adresse manuell.',
     rulesTitle: 'Regeln des Wurfs', rules: 'Im ganzen Match nur deine zugewiesene Pistole, Eco-Waffe, Full-Buy-Waffe und Schild. Ist die Pistole unbezahlbar, nutze die kostenlose Classic.',
