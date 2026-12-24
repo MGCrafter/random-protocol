@@ -2,6 +2,7 @@
 import { createServer } from 'node:http'
 import { createReadStream } from 'node:fs'
 import { stat } from 'node:fs/promises'
+import { pipeline } from 'node:stream'
 import { extname, join, normalize, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { randomBytes } from 'node:crypto'
@@ -15,7 +16,14 @@ const ROOT = process.env.STATIC_ROOT
 
 const MAX_ROOMS = 5000
 const MAX_CLIENTS_PER_ROOM = 25
+// One open socket is enough to hold a room, so without a share per address a
+// single visitor could occupy every room there is. Generous on purpose: a LAN
+// party or a dorm sits behind one address too.
+const MAX_CLIENTS_PER_IP = Number.parseInt(process.env.MAX_CLIENTS_PER_IP, 10) || 50
 const MAX_MESSAGE_BYTES = 8 * 1024
+// What may queue up for a member whose connection takes nothing any more. A
+// whole squad is a few hundred bytes, so this is far past merely being slow.
+const MAX_BACKLOG_BYTES = 1024 * 1024
 const HEARTBEAT_MS = 30000
 // A swap request nobody answered is not a request any more. Long enough that
 // somebody can finish a round before deciding, short enough that a forgotten
@@ -100,7 +108,9 @@ function sendFile(response, filePath, cacheControl) {
     'Content-Type': MIME[extname(filePath)] ?? 'application/octet-stream',
     'Cache-Control': cacheControl,
   })
-  createReadStream(filePath).pipe(response)
+  // Unlike pipe(), this closes the file when the visitor leaves halfway, and
+  // takes in a failing read that would otherwise end the process.
+  pipeline(createReadStream(filePath), response, () => {})
 }
 
 function clientIp(request) {
@@ -108,6 +118,25 @@ function clientIp(request) {
   const forwarded = request.headers['x-forwarded-for']
   if (typeof forwarded === 'string' && forwarded) return forwarded.split(',')[0].trim()
   return request.socket.remoteAddress ?? ''
+}
+
+/**
+ * The address a limit may be charged to. Proxies append to X-Forwarded-For, so
+ * everything before the last entry is whatever the client chose to send.
+ */
+function limitedIp(request) {
+  const forwarded = request.headers['x-forwarded-for']
+  return (typeof forwarded === 'string' && forwarded.split(',').at(-1).trim())
+    || (request.socket.remoteAddress ?? '')
+}
+
+/** null for a request target like `//`, which the URL parser throws on. */
+function parseTarget(request) {
+  try {
+    return new URL(request.url, 'http://localhost')
+  } catch {
+    return null
+  }
 }
 
 function readBody(request, limit) {
@@ -179,7 +208,13 @@ async function proxyToPlausible(request, response, pathname) {
 }
 
 const httpServer = createServer(async (request, response) => {
-  const { pathname } = new URL(request.url, 'http://localhost')
+  const target = parseTarget(request)
+  if (!target) {
+    response.writeHead(400, { ...SECURITY_HEADERS, 'Content-Type': 'text/plain' })
+    response.end('bad request\n')
+    return
+  }
+  const { pathname, search } = target
 
   if (pathname === '/healthz') {
     response.writeHead(200, { ...SECURITY_HEADERS, 'Content-Type': 'text/plain' })
@@ -212,7 +247,6 @@ const httpServer = createServer(async (request, response) => {
   // answering 200 on each would hand a crawler three URLs for two pages.
   const redirect = CANONICAL_REDIRECTS.get(pathname)
   if (redirect) {
-    const { search } = new URL(request.url, 'http://localhost')
     response.writeHead(301, { ...SECURITY_HEADERS, Location: `${redirect}${search}` })
     response.end()
     return
@@ -236,17 +270,30 @@ const httpServer = createServer(async (request, response) => {
 /**
  * roomId -> { state, revision, sockets:Set, members:Map<socket, member>,
  *             swaps:Map<requesterId, { to, at }> }
+ * member -> { id, token, name, slot }
  *
  * Swaps live here rather than on the clients because the server owns who sits
  * where. Two people accepting at the same moment must not both win.
  */
 const rooms = new Map()
+/** address -> open sockets */
+const clientsPerIp = new Map()
 const wss = new WebSocketServer({ noServer: true, maxPayload: MAX_MESSAGE_BYTES })
+
+/**
+ * Everything the server says goes through here. ws buffers without a limit for
+ * a socket that never reads, so one that fell this far behind is let go of.
+ */
+function send(socket, payload) {
+  if (socket.readyState !== socket.OPEN) return
+  if (socket.bufferedAmount > MAX_BACKLOG_BYTES) socket.terminate()
+  else socket.send(typeof payload === 'string' ? payload : JSON.stringify(payload))
+}
 
 function broadcast(room, payload, except) {
   const message = JSON.stringify(payload)
   for (const socket of room.sockets) {
-    if (socket !== except && socket.readyState === socket.OPEN) socket.send(message)
+    if (socket !== except) send(socket, message)
   }
 }
 
@@ -267,9 +314,7 @@ function dropSwaps(room, id) {
     // changed seats. A request names two cards; moving either invalidates it.
     for (const [recipient, from] of [[requester, request.to], [request.to, requester]]) {
       const other = memberById(room, recipient)
-      if (other?.socket.readyState === other?.socket.OPEN) {
-        other.socket.send(JSON.stringify({ type: 'swap', action: 'cancelled', from }))
-      }
+      if (other) send(other.socket, { type: 'swap', action: 'cancelled', from })
     }
   }
 }
@@ -296,17 +341,41 @@ function announceRoster(room) {
 /**
  * Whoever arrives next takes the lowest card nobody holds, so joining a room is
  * the whole act of claiming a card. Past the fifth member there is nothing left
- * to hand out and the socket watches without a card of its own.
+ * to hand out and the socket watches without a card of its own. Somebody coming
+ * back names the card they held and gets that one while it is still free.
  */
-function freeSlot(room, except) {
-  const taken = new Set()
-  for (const [socket, member] of room.members) {
-    if (socket !== except && member.slot !== null) taken.add(member.slot)
-  }
+function freeSlot(room, preferred = null) {
+  const taken = new Set([...room.members.values()].map((member) => member.slot))
+  if (preferred !== null && !taken.has(preferred)) return preferred
   for (let slot = 0; slot < MAX_SLOTS; slot += 1) {
     if (!taken.has(slot)) return slot
   }
   return null
+}
+
+function findSeat(room, token) {
+  if (!room || !token) return null
+  for (const [socket, member] of room.members) {
+    if (member.token === token) return { socket, member }
+  }
+  return null
+}
+
+/**
+ * A connection that died without a goodbye stays in the room until the
+ * heartbeat gives up on it. Its owner is back long before that, and would find
+ * their own ghost sitting on their card. The token proves the seat is theirs,
+ * so the old connection leaves here instead — before anybody is told, because
+ * a roster with both of them in it makes every client grow the squad.
+ */
+function releaseSeat(room, token) {
+  const seat = findSeat(room, token)
+  if (!seat) return null
+  dropSwaps(room, seat.member.id)
+  room.members.delete(seat.socket)
+  room.sockets.delete(seat.socket)
+  seat.socket.terminate()
+  return seat.member
 }
 
 /**
@@ -319,7 +388,7 @@ function freeSlot(room, except) {
  * to offer, and letting them "swap" would silently evict a player.
  */
 function handleSwap(room, socket, member, payload) {
-  const reply = (body) => socket.send(JSON.stringify({ type: 'swap', ...body }))
+  const reply = (body) => send(socket, { type: 'swap', ...body })
 
   if (payload.action === 'request') {
     const target = memberById(room, payload.to)
@@ -332,9 +401,9 @@ function handleSwap(room, socket, member, payload) {
     dropSwaps(room, member.id)
     dropSwaps(room, target.member.id)
     room.swaps.set(member.id, { to: target.member.id, at: Date.now() })
-    target.socket.send(JSON.stringify({
+    send(target.socket, {
       type: 'swap', action: 'incoming', from: member.id, name: member.name, slot: member.slot,
-    }))
+    })
     return
   }
 
@@ -347,9 +416,7 @@ function handleSwap(room, socket, member, payload) {
     if (!pendingSwap(room, payload.from, member.id)) return
     room.swaps.delete(payload.from)
     const requester = memberById(room, payload.from)
-    requester?.socket.send(JSON.stringify({
-      type: 'swap', action: 'declined', by: member.id, name: member.name,
-    }))
+    if (requester) send(requester.socket, { type: 'swap', action: 'declined', by: member.id, name: member.name })
     return
   }
 
@@ -371,18 +438,21 @@ function handleSwap(room, socket, member, payload) {
   member.slot = requester.member.slot
   requester.member.slot = mine
 
-  requester.socket.send(JSON.stringify({
+  send(requester.socket, {
     type: 'swap', action: 'done', with: member.id, name: member.name, slot: requester.member.slot,
-  }))
+  })
   reply({ action: 'done', with: requester.member.id, name: requester.member.name, slot: member.slot })
   announceRoster(room)
 }
 
 httpServer.on('upgrade', (request, socket, head) => {
-  const { pathname, searchParams } = new URL(request.url, 'http://localhost')
-  const roomId = searchParams.get('room') ?? ''
+  // Node hands the bare socket over with nobody listening for its errors, and
+  // a client that hangs up on a refusal raises one.
+  socket.on('error', () => socket.destroy())
+  const target = parseTarget(request)
+  const roomId = target?.searchParams.get('room') ?? ''
 
-  if (pathname !== '/ws' || !/^[a-z0-9]{4,12}$/.test(roomId)) {
+  if (target?.pathname !== '/ws' || !/^[a-z0-9]{4,12}$/.test(roomId)) {
     socket.destroy()
     return
   }
@@ -390,36 +460,65 @@ httpServer.on('upgrade', (request, socket, head) => {
     socket.destroy()
     return
   }
-  wss.handleUpgrade(request, socket, head, (ws) => wss.emit('connection', ws, request, roomId))
+  // Taking over the own seat replaces a connection, it does not add one.
+  const returning = findSeat(rooms.get(roomId), target.searchParams.get('resume'))
+  if (!returning && (clientsPerIp.get(limitedIp(request)) ?? 0) >= MAX_CLIENTS_PER_IP) {
+    // end() alone waits for the client to close its half, which it may never do.
+    socket.once('finish', () => socket.destroy())
+    socket.end('HTTP/1.1 429 Too Many Requests\r\nConnection: close\r\nContent-Length: 0\r\n\r\n')
+    return
+  }
+  wss.handleUpgrade(request, socket, head, (ws) => wss.emit('connection', ws, request, roomId, target.searchParams))
 })
 
-wss.on('connection', (socket, _request, roomId) => {
+wss.on('connection', (socket, request, roomId, query) => {
+  // ws reports an oversized or malformed frame as an 'error' event, and an
+  // 'error' nobody listens for ends the process — every room with it.
+  socket.on('error', () => socket.terminate())
+
+  const ip = limitedIp(request)
+  clientsPerIp.set(ip, (clientsPerIp.get(ip) ?? 0) + 1)
+  socket.on('close', () => {
+    const left = clientsPerIp.get(ip) - 1
+    if (left > 0) clientsPerIp.set(ip, left)
+    else clientsPerIp.delete(ip)
+  })
+
   const room = rooms.get(roomId)
     ?? { state: null, revision: 0, sockets: new Set(), members: new Map(), swaps: new Map() }
   rooms.set(roomId, room)
 
+  const previous = releaseSeat(room, query.get('resume'))
+  // 'none' is somebody who was watching. Counted as a newcomer they would get
+  // the card of a player who is still on the way back.
+  const wanted = query.get('slot')
   if (room.sockets.size >= MAX_CLIENTS_PER_ROOM) {
     socket.close(1013, 'room full')
     return
   }
 
   room.sockets.add(socket)
-  const member = { id: randomBytes(8).toString('hex'), name: '', slot: freeSlot(room) }
+  const member = {
+    id: randomBytes(8).toString('hex'),
+    // Kept across reconnects: were it renewed, a welcome that never arrived
+    // would leave its owner holding a token for nothing.
+    token: previous?.token ?? randomBytes(16).toString('hex'),
+    name: previous?.name ?? '',
+    slot: previous ? previous.slot : wanted === 'none' ? null : freeSlot(room, sanitizeSlot(wanted)),
+  }
   room.members.set(socket, member)
   socket.isAlive = true
   socket.on('pong', () => { socket.isAlive = true })
 
   // The client cannot tell which card is its own without knowing which member
   // in the roster it is, and only the server can answer that.
-  socket.send(JSON.stringify({ type: 'welcome', id: member.id, slot: member.slot }))
-  socket.send(JSON.stringify(
-    room.state
-      ? { type: 'sync', state: room.state, revision: room.revision, clients: room.sockets.size }
-      : { type: 'empty', clients: room.sockets.size },
-  ))
+  send(socket, { type: 'welcome', id: member.id, slot: member.slot, token: member.token })
+  send(socket, room.state
+    ? { type: 'sync', state: room.state, revision: room.revision, clients: room.sockets.size }
+    : { type: 'empty', clients: room.sockets.size })
   announceRoster(room)
 
-  socket.on('message', (raw) => {
+  const receive = (raw) => {
     let payload
     try {
       payload = JSON.parse(raw.toString())
@@ -456,15 +555,31 @@ wss.on('connection', (socket, _request, roomId) => {
 
     if (payload?.type !== 'state') return
 
+    // The sender is told too: only the order in which the room took things in
+    // says whose roll replaced whose, and that order is known here alone.
     const state = sanitizeLiveState(payload.state)
-    if (!state) return
+    if (state) {
+      room.state = state
+      room.revision += 1
+      broadcast(room, { type: 'state', state, revision: room.revision }, socket)
+    }
+    send(socket, { type: 'ack', revision: room.revision })
+  }
 
-    room.state = state
-    room.revision += 1
-    broadcast(room, { type: 'state', state, revision: room.revision }, socket)
+  // What arrives here was written by strangers. Should one of them find a value
+  // nobody thought of, it costs them their connection and not everybody theirs.
+  socket.on('message', (raw) => {
+    try {
+      receive(raw)
+    } catch (error) {
+      console.error(`message handler failed: ${error.message}`)
+      socket.terminate()
+    }
   })
 
   socket.on('close', () => {
+    // Already gone if its owner came back and took the seat with them.
+    if (!room.members.has(socket)) return
     dropSwaps(room, member.id)
     room.sockets.delete(socket)
     room.members.delete(socket)

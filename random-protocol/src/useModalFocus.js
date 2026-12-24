@@ -20,7 +20,9 @@ export function useModalFocus(dialogRef) {
       if (!first) {
         event.preventDefault()
         dialog.focus()
-      } else if (!dialog.contains(document.activeElement) || (event.shiftKey && document.activeElement === first)) {
+      } else if (!dialog.contains(document.activeElement)
+        // An overlay may rest the focus on itself, one step before its first control.
+        || (event.shiftKey && [first, dialog].includes(document.activeElement))) {
         event.preventDefault()
         const target = event.shiftKey ? last : first
         target.focus()

@@ -11,7 +11,7 @@ import {
 } from './game.js'
 import { createRoomCode, useLiveRoom } from './live.js'
 import { announceAnalytics, useLivePresence } from './analytics.js'
-import { MAX_NAME_LENGTH, sanitizeMemberName } from './liveState.js'
+import { MAX_NAME_LENGTH, clipName, sanitizeMemberName } from './liveState.js'
 import {
   CARD_EXIT_MS,
   CARD_STAGGER_MS,
@@ -358,11 +358,13 @@ function LiveNameDialog({ kind, initialName, t, onConfirm, onCancel }) {
  * you are giving up and which one you are getting is the whole decision.
  */
 function LiveSwapDialog({ request, mineSlot, mineAgent, theirAgent, t, onAccept, onDecline }) {
-  const acceptRef = useRef(null)
   const dialogRef = useRef(null)
   useModalFocus(dialogRef)
 
-  useEffect(() => acceptRef.current?.focus(), [])
+  // This opens on somebody else's click, usually in the middle of something. A
+  // focused button would take the next space or Enter as an answer, so the
+  // focus rests on the dialog until a choice is made on purpose.
+  useEffect(() => dialogRef.current?.focus(), [])
 
   useEffect(() => {
     const onKeyDown = (event) => {
@@ -390,7 +392,7 @@ function LiveSwapDialog({ request, mineSlot, mineAgent, theirAgent, t, onAccept,
 
         <div className="name-actions">
           <button type="button" className="copy-button" onClick={onDecline}>{t.liveSwapDecline}</button>
-          <button type="button" ref={acceptRef} className="primary-button" onClick={onAccept}>
+          <button type="button" className="primary-button" onClick={onAccept}>
             {t.liveSwapAccept}
           </button>
         </div>
@@ -683,7 +685,7 @@ function App({ initialLocale }) {
   }
 
   const updatePlayerName = (index, value) => {
-    setPlayerNames((current) => current.map((name, nameIndex) => (nameIndex === index ? value.slice(0, MAX_NAME_LENGTH) : name)))
+    setPlayerNames((current) => current.map((name, nameIndex) => (nameIndex === index ? clipName(value) : name)))
   }
 
   // Inside a room a claimed card carries a person, so editing it renames that
@@ -694,7 +696,7 @@ function App({ initialLocale }) {
       return
     }
     if (index !== selfSeat) return
-    const next = value.slice(0, MAX_NAME_LENGTH)
+    const next = clipName(value)
     setUsername(next)
     storeName(sanitizeMemberName(next))
   }
@@ -768,6 +770,16 @@ function App({ initialLocale }) {
   const switchLocale = (event, language) => {
     event.preventDefault()
     applyLocale(language)
+  }
+
+  // The hash holds the squad and the room, so a jump link must not replace it.
+  const jumpToSection = (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    const heading = document.getElementById(event.currentTarget.hash.slice(1))
+    if (!heading) return
+    event.preventDefault()
+    heading.scrollIntoView()
+    heading.focus({ preventScroll: true })
   }
 
   const toggleLock = (index) => {
@@ -1015,7 +1027,7 @@ function App({ initialLocale }) {
       <section className="how-band" aria-labelledby="how-heading">
         <div className="section-head">
           <span className="eyebrow">{t.howToEyebrow}</span>
-          <h2 id="how-heading">{t.seoHowTitle}</h2>
+          <h2 id="how-heading" tabIndex={-1}>{t.seoHowTitle}</h2>
           <span className="rule-line" />
         </div>
         <p className="how-lead">{t.seoHow}</p>
@@ -1033,7 +1045,7 @@ function App({ initialLocale }) {
       <section className="faq-section" aria-labelledby="faq-heading">
         <div className="section-head">
           <span className="eyebrow">FAQ</span>
-          <h2 id="faq-heading">{t.faqTitle}</h2>
+          <h2 id="faq-heading" tabIndex={-1}>{t.faqTitle}</h2>
           <span className="rule-line" />
         </div>
         <div className="faq-grid">
@@ -1064,8 +1076,8 @@ function App({ initialLocale }) {
 
         <nav className="footer-nav" aria-label={t.footerNav}>
           <span className="eyebrow">{t.footerNav}</span>
-          <a href="#how-heading">{t.footerHow}</a>
-          <a href="#faq-heading">{t.footerFaq}</a>
+          <a href="#how-heading" onClick={jumpToSection}>{t.footerHow}</a>
+          <a href="#faq-heading" onClick={jumpToSection}>{t.footerFaq}</a>
           <span className="eyebrow footer-nav-gap">{t.footerLanguage}</span>
           {['en', 'de'].map((language) => (
             <a

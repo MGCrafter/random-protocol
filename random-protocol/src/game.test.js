@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { DARES, DARES_DE, DARE_PAIRS } from './dares.js'
 import { NSFW_DARE_PAIRS } from './daresNsfw.js'
 import { existsSync } from 'node:fs'
-import { WEAPONS } from './gameData.generated.js'
+import { AGENTS, WEAPONS } from './gameData.generated.js'
 import PUNISHMENTS from './data/punishments.json' with { type: 'json' }
 import {
   FULL_WEAPONS,
@@ -35,10 +35,32 @@ describe('Random Protocol generation', () => {
     for (const mode of ['swift', 'unrated']) {
       const players = buildSquad(seeds, 5, mode)
       for (const player of players) {
-        expect(player.weapons[0].price).toBeLessThanOrEqual(MODE_BUDGETS[mode].pistol - 150)
-        expect(player.weapons[1].price + player.shield.price).toBeLessThanOrEqual(MODE_BUDGETS[mode].eco - 400)
+        expect(player.weapons[0].price).toBeLessThanOrEqual(MODE_BUDGETS[mode].pistol)
+        expect(player.weapons[1].price + player.shield.price)
+          .toBeLessThanOrEqual(MODE_BUDGETS[mode].eco - MODE_BUDGETS[mode].ecoReserve)
         expect(player.weapons[2].price + player.shield.price).toBeLessThanOrEqual(MODE_BUDGETS[mode].full - 400)
       }
+    }
+  })
+
+  // A weapon that is listed but filtered out everywhere is one nobody notices
+  // is missing: the Sheriff sat in the pool without ever coming up.
+  it('can roll every listed weapon in at least one mode', () => {
+    const rolled = new Set()
+    for (const mode of ['swift', 'unrated']) {
+      for (let index = 0; index < 1500; index += 1) {
+        for (const weapon of buildPlayer(0, `pool${index}`, mode).weapons) rolled.add(weapon.name)
+      }
+    }
+    expect(WEAPONS.map((weapon) => weapon.name).filter((name) => !rolled.has(name))).toEqual([])
+  })
+
+  it('keeps the eco buy inside the credits the page shows for a lost pistol round', () => {
+    const shown = Number(MODE_BUDGETS.unrated.reference[1][1].replace(/\D/g, ''))
+    expect(MODE_BUDGETS.unrated.eco).toBe(shown)
+    for (let index = 0; index < 1500; index += 1) {
+      const player = buildPlayer(0, `eco${index}`, 'unrated')
+      expect(player.weapons[1].price + player.shield.price).toBeLessThanOrEqual(shown)
     }
   })
 
@@ -64,6 +86,19 @@ describe('Random Protocol generation', () => {
       for (const player of wardenRolls) {
         expect(player.weapons[2].price + player.shield.price + 400).toBeLessThanOrEqual(MODE_BUDGETS[mode].full)
       }
+    }
+  })
+
+  it('can roll Hush, and has a portrait and three bannable abilities for every agent', () => {
+    expect(AGENTS.find((agent) => agent.name === 'Hush')).toMatchObject({
+      role: 'Duelist', roleDe: 'Duellant', abilities: ['Flow', 'Flashbulb', 'Displacement'],
+    })
+    expect(Array.from({ length: 400 }, (_, index) => buildPlayer(0, `hush${index}`, 'swift').agent.name)).toContain('Hush')
+
+    for (const agent of AGENTS) {
+      expect(agent.abilities.filter(Boolean)).toHaveLength(3)
+      expect(agent.abilitiesDe.filter(Boolean)).toHaveLength(3)
+      expect(existsSync(new URL(`../public${agent.image}`, import.meta.url))).toBe(true)
     }
   })
 
@@ -117,6 +152,20 @@ describe('Random Protocol generation', () => {
     })
   })
 
+  // Cutting a name in the middle of an emoji leaves half a character behind,
+  // which encodeURIComponent refuses with an exception while the page renders.
+  it('survives a name whose limit falls inside an emoji', () => {
+    const long = `${'a'.repeat(23)}\u{1f600}`
+    const [parsed] = parseRollHash(`#s=a-b-c-d-e&n0=${encodeURIComponent(long)}`).names
+    expect(parsed).toBe('a'.repeat(23))
+    for (const name of [parsed, long, 'half \ud83d', '\ude00 half']) {
+      const hash = serializeRollHash({ seeds, mode: 'swift', count: 1, names: [name] })
+      expect(parseRollHash(hash).names[0].isWellFormed()).toBe(true)
+    }
+    const kept = `${'a'.repeat(22)}\u{1f600}`
+    expect(parseRollHash(serializeRollHash({ seeds, mode: 'swift', count: 1, names: [kept] })).names[0]).toBe(kept)
+  })
+
   it('only mixes 18+ dares in when the switch is on, without touching the loadout', () => {
     const clean = buildSquad(seeds, 5, 'swift', 400, 'de', false)
     const spicy = buildSquad(seeds, 5, 'swift', 400, 'de', true)
@@ -137,8 +186,14 @@ describe('Random Protocol generation', () => {
   it('rerolls exactly one complete card without changing cards below it', () => {
     let counter = 0
     const seedFactory = () => `single-${counter += 1}`
-    const before = buildSquad(seeds, 5, 'swift', 400, 'de')
-    const nextSeeds = rerollPlayerSeed(seeds, 1, 'swift', 'de', seedFactory)
+    // Five players who each want a different agent. Where two want the same one,
+    // a reroll may have to move a second card; that case has its own tests below.
+    const distinct = [...seeds.slice(0, 4), 'foxtr6']
+    const before = buildSquad(distinct, 5, 'swift', 400, 'de')
+    for (const index of [0, 1, 2, 3, 4]) {
+      expect(buildPlayer(index, distinct[index], 'swift').agent.name).toBe(before[index].agent.name)
+    }
+    const nextSeeds = rerollPlayerSeed(distinct, 1, 'swift', 'de', seedFactory)
     const after = buildSquad(nextSeeds, 5, 'swift', 400, 'de')
 
     expect(after[1]).not.toEqual(before[1])

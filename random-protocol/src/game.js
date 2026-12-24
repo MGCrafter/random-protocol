@@ -1,6 +1,7 @@
 import { AGENTS, WEAPONS } from './gameData.generated.js'
 import { DARE_PAIRS } from './dares.js'
 import { NSFW_DARE_PAIRS } from './daresNsfw.js'
+import { clipName } from './liveState.js'
 
 export const ROLE_COLORS = {
   Duelist: '#ff4655',
@@ -20,6 +21,7 @@ export const MODE_BUDGETS = {
   swift: {
     pistol: 800,
     eco: 2400,
+    ecoReserve: 400,
     full: 4250,
     reference: [
       ['Round 1', '800'],
@@ -30,7 +32,11 @@ export const MODE_BUDGETS = {
   },
   unrated: {
     pistol: 800,
-    eco: 2400,
+    // What a lost pistol round leaves. Gun and shield may take all of it: with
+    // 400 held back for utility no gun would fit next to a Heavy Shield, and
+    // the Judge could not come up at all.
+    eco: 2000,
+    ecoReserve: 0,
     full: 5400,
     reference: [
       ['Pistol', '800'],
@@ -77,7 +83,7 @@ export function parseRollHash(hash) {
     mode: ['swift', 'unrated'].includes(query.get('m')) ? query.get('m') : null,
     count: parsedCount >= 1 && parsedCount <= 5 ? parsedCount : null,
     locale: ['de', 'en'].includes(query.get('l')) ? query.get('l') : null,
-    names: Array.from({ length: 5 }, (_, index) => (query.get(`n${index}`) || '').slice(0, 24)),
+    names: Array.from({ length: 5 }, (_, index) => clipName(query.get(`n${index}`) || '')),
     nsfw: query.get('x') === '1',
     room: sanitizeRoomCode(query.get('r')),
   }
@@ -89,7 +95,7 @@ export function sanitizeRoomCode(code) {
 
 export function serializeRollHash({ seeds, mode, count, locale = 'en', names = [], nsfw = false, room = null }) {
   const nameParams = names
-    .map((name, index) => name?.trim() ? `&n${index}=${encodeURIComponent(name.trim().slice(0, 24))}` : '')
+    .map((name, index) => name?.trim() ? `&n${index}=${encodeURIComponent(clipName(name.trim()))}` : '')
     .join('')
   const nsfwParam = nsfw ? '&x=1' : ''
   const roomParam = sanitizeRoomCode(room) ? `&r=${room}` : ''
@@ -139,8 +145,8 @@ export function buildPlayer(index, seed, mode, takenAgents = new Set(), abilityR
 
   const budgets = MODE_BUDGETS[mode]
   const shield = pick(SHIELDS, random)
-  const pistolPool = PISTOLS.filter((weapon) => weapon.price <= budgets.pistol - 150)
-  const ecoPool = ECO_WEAPONS.filter((weapon) => weapon.price + shield.price <= budgets.eco - abilityReserve)
+  const pistolPool = PISTOLS.filter((weapon) => weapon.price <= budgets.pistol)
+  const ecoPool = ECO_WEAPONS.filter((weapon) => weapon.price + shield.price <= budgets.eco - budgets.ecoReserve)
   const fullPool = FULL_WEAPONS.filter((weapon) => weapon.price + shield.price <= budgets.full - abilityReserve)
   const pistol = pick(pistolPool.length ? pistolPool : [PISTOLS[0]], random)
   const eco = pick(ecoPool.length ? ecoPool : [ECO_WEAPONS[0]], random)

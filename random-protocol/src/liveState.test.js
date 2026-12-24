@@ -47,6 +47,20 @@ describe('live room payloads', () => {
   })
 })
 
+// A half emoji in a name crashes the page of everybody it is sent to.
+describe('names cut inside an emoji', () => {
+  const long = `${'a'.repeat(23)}\u{1f600}`
+
+  it('drops the half character from a shared squad', () => {
+    const { names } = sanitizeLiveState({ seeds: ['a', 'b', 'c', 'd', 'e'], mode: 'swift', count: 1, names: [long, '\ud83d', 'ok \u{1f600}'] })
+    expect(names).toEqual(['a'.repeat(23), '', 'ok \u{1f600}', '', ''])
+  })
+
+  it('drops it from a member name too', () => {
+    expect(sanitizeMemberName(long)).toBe('a'.repeat(23))
+  })
+})
+
 describe('room roster', () => {
   it('flattens a name a text input could never have produced', () => {
     expect(sanitizeMemberName('  Jessy   K  ')).toBe('Jessy K')
