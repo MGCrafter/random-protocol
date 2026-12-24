@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { liveStateFingerprint, sanitizeLiveState, sanitizeMemberName, sanitizeRoster } from './liveState.js'
+import {
+  liveStateFingerprint, sanitizeLiveState, sanitizeMemberName, sanitizeMissing, sanitizeRoster, sanitizeStrikes,
+} from './liveState.js'
 
 const RECONNECT_MS = 2500
+const NO_MATCH = { strikes: sanitizeStrikes(), ended: false }
 // How long a member with nothing new lets the others speak first in a room that
 // lost its squad. Everybody reconnects in step, so this only has to outlast the
 // spread between them.
@@ -48,7 +51,7 @@ async function diagnoseFailure() {
  * server hands them one of the five cards, so a card carries the person sitting
  * behind it instead of a slot number nobody agreed on.
  */
-export function useLiveRoom(room, state, onRemoteState, username) {
+export function useLiveRoom(room, state, onRemoteState, username, missing = '') {
   const [status, setStatus] = useState('off')
   const [peers, setPeers] = useState(0)
   const [reason, setReason] = useState(null)
@@ -65,6 +68,8 @@ export function useLiveRoom(room, state, onRemoteState, username) {
   // The last thing that happened to a trade, for a line of feedback that a
   // roster change alone cannot give: "they said no" looks like nothing at all.
   const [swapNotice, setSwapNotice] = useState(null)
+  // Broken rules, counted by the server.
+  const [match, setMatch] = useState(NO_MATCH)
   const probedRef = useRef(false)
   const socketRef = useRef(null)
   const syncedRef = useRef('')
@@ -83,11 +88,15 @@ export function useLiveRoom(room, state, onRemoteState, username) {
   const stateRef = useRef(state)
   const remoteRef = useRef(onRemoteState)
   const nameRef = useRef(username)
+  const missingRef = useRef(missing)
+  const matchRef = useRef(match)
   const incomingSwapRef = useRef(incomingSwap)
 
   stateRef.current = state
   remoteRef.current = onRemoteState
   nameRef.current = username
+  missingRef.current = missing
+  matchRef.current = match
   incomingSwapRef.current = incomingSwap
 
   const forgetSwaps = useCallback(() => {
@@ -149,7 +158,9 @@ export function useLiveRoom(room, state, onRemoteState, username) {
         setStatus('live')
         // A reconnect arrives as a brand new member, so the name has to travel
         // with every handshake and not only with the first one.
-        socket.send(JSON.stringify({ type: 'hello', name: sanitizeMemberName(nameRef.current) }))
+        socket.send(JSON.stringify({
+          type: 'hello', name: sanitizeMemberName(nameRef.current), missing: sanitizeMissing(missingRef.current),
+        }))
       }
 
       socket.onmessage = (event) => {
@@ -197,6 +208,16 @@ export function useLiveRoom(room, state, onRemoteState, username) {
           return
         }
         if (payload?.type === 'presence') return
+        if (payload?.type === 'match') {
+          // A server that has just started asks for the match instead of ending it.
+          const { strikes, ended } = matchRef.current
+          if (payload.fresh === true && (ended || strikes.some(Boolean))) {
+            socket.send(JSON.stringify({ type: 'match', action: 'restore', strikes, ended }))
+            return
+          }
+          setMatch({ strikes: sanitizeStrikes(payload.strikes), ended: payload.ended === true })
+          return
+        }
         // An empty room has no squad to adopt, so this member's own roll is the
         // one it starts from — which makes it safe to send.
         // After a server restart that holds for everybody at once, so whoever
@@ -223,7 +244,7 @@ export function useLiveRoom(room, state, onRemoteState, username) {
           confirmedRef.current = held
           unansweredRef.current = []
           arrivedRef.current.add(held)
-          if (!keepOwn) remoteRef.current?.(incoming)
+          if (!keepOwn) remoteRef.current?.(incoming, payload.type)
           setAdopted(true)
         }
       }
@@ -272,6 +293,7 @@ export function useLiveRoom(room, state, onRemoteState, username) {
       setAdopted(false)
       forgetSwaps()
       setSwapNotice(null)
+      setMatch(NO_MATCH)
     }
   }, [room, forgetSwaps])
 
@@ -306,18 +328,26 @@ export function useLiveRoom(room, state, onRemoteState, username) {
     socket.send(JSON.stringify({ type: 'rename', name: sanitizeMemberName(username) }))
   }, [status, username])
 
-  const claimSlot = useCallback((slot) => {
+  // What a member has unlocked belongs to them and moves with them, so it goes
+  // to the roster and not into the squad everybody shares.
+  useEffect(() => {
     const socket = socketRef.current
-    if (!socket || socket.readyState !== WebSocket.OPEN) return
-    socket.send(JSON.stringify({ type: 'claim', slot }))
-  }, [])
+    if (status !== 'live' || !socket || socket.readyState !== WebSocket.OPEN) return
+    socket.send(JSON.stringify({ type: 'agents', missing: sanitizeMissing(missing) }))
+  }, [status, missing])
 
-  const sendSwap = useCallback((body) => {
+  const sendNow = useCallback((payload) => {
     const socket = socketRef.current
     if (!socket || socket.readyState !== WebSocket.OPEN) return false
-    socket.send(JSON.stringify({ type: 'swap', ...body }))
+    socket.send(JSON.stringify(payload))
     return true
   }, [])
+
+  const claimSlot = useCallback((slot) => sendNow({ type: 'claim', slot }), [sendNow])
+  const strike = useCallback((slot, by) => sendNow({ type: 'strike', slot, by }), [sendNow])
+  const endMatch = useCallback(() => sendNow({ type: 'match', action: 'end' }), [sendNow])
+  const newMatch = useCallback(() => sendNow({ type: 'match', action: 'new' }), [sendNow])
+  const sendSwap = useCallback((body) => sendNow({ type: 'swap', ...body }), [sendNow])
 
   const requestSwap = useCallback((id, name) => {
     if (!sendSwap({ action: 'request', to: id })) return
@@ -345,5 +375,6 @@ export function useLiveRoom(room, state, onRemoteState, username) {
     status, peers, reason, roster, selfId, claimSlot,
     incomingSwap, outgoingSwap, swapNotice,
     requestSwap, cancelSwap, answerSwap, clearSwapNotice,
+    match, strike, endMatch, newMatch,
   }
 }

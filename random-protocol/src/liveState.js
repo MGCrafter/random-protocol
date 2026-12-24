@@ -19,6 +19,20 @@ export function clipName(value) {
   return clipped
 }
 
+// The house rules. 0 always means the rule is off, which is also what a payload
+// from before it existed gets.
+const smallNumber = (value, highest) => (Number.isInteger(value) && value >= 0 && value <= highest ? value : 0)
+/** 0 is every dare, 1 to 4 are Iron, Gold, Immortal and Radiant. */
+export const sanitizeLevel = (value) => smallNumber(value, 4)
+/** Rerolls per card; 0 is as many as you like. */
+export const sanitizeLimit = (value) => smallNumber(value, 3)
+export const sanitizeUsed = (value) => Array.from({ length: MAX_SLOTS }, (_, index) => smallNumber(value?.[index], 9))
+/** The agents a player has not unlocked, as the short code of agentPool.js. */
+export const sanitizeMissing = (value) => (typeof value === 'string' && /^[0-9a-z]{1,10}$/.test(value) ? value : '')
+
+/** Broken rules per card. Two digits are far more than a match has rounds. */
+export const sanitizeStrikes = (value) => Array.from({ length: MAX_SLOTS }, (_, index) => smallNumber(value?.[index], 99))
+
 export function sanitizeLiveState(input) {
   if (!input || typeof input !== 'object') return null
   if (!Array.isArray(input.seeds) || input.seeds.length !== 5) return null
@@ -39,12 +53,19 @@ export function sanitizeLiveState(input) {
     // A lock is a promise to the room — "this card stays" — so it has to travel
     // with the roll. A payload from before locks were shared simply has none.
     locks: Array.from({ length: 5 }, (_, index) => input.locks?.[index] === true),
+    level: sanitizeLevel(input.level),
+    balanced: input.balanced === true,
+    limit: sanitizeLimit(input.limit),
+    used: sanitizeUsed(input.used),
+    // Changes with every roll of the whole squad and with nothing else, which
+    // is how the others know to reveal the cards instead of just swapping them.
+    roll: typeof input.roll === 'string' && /^[a-z0-9]{1,8}$/.test(input.roll) ? input.roll : '',
   }
 }
 
 export function liveStateFingerprint(state) {
   const safe = sanitizeLiveState(state)
-  return safe ? JSON.stringify([safe.seeds, safe.mode, safe.count, safe.names, safe.nsfw, safe.locks]) : ''
+  return safe ? JSON.stringify(Object.values(safe)) : ''
 }
 
 /**
@@ -67,7 +88,10 @@ export function sanitizeSlot(value) {
 export function sanitizeMember(input) {
   if (!input || typeof input !== 'object') return null
   if (typeof input.id !== 'string' || !/^[a-z0-9]{1,24}$/i.test(input.id)) return null
-  return { id: input.id, name: sanitizeMemberName(input.name), slot: sanitizeSlot(input.slot) }
+  const missing = sanitizeMissing(input.missing)
+  return {
+    id: input.id, name: sanitizeMemberName(input.name), slot: sanitizeSlot(input.slot), ...(missing && { missing }),
+  }
 }
 
 /**

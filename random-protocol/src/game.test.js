@@ -12,12 +12,10 @@ import {
   buildPlayer,
   buildSquad,
   freshSeeds,
-  newSeed,
   parseRollHash,
-  rerollPlayerSeed,
-  rerollUnlockedSeeds,
   serializeRollHash,
 } from './game.js'
+import { rerollPlayerSeed, rerollSquadSeeds } from './reroll.js'
 
 describe('Random Protocol generation', () => {
   const seeds = ['alpha1', 'bravo2', 'charl3', 'delta4', 'echo55']
@@ -140,6 +138,10 @@ describe('Random Protocol generation', () => {
       names,
       nsfw: true,
       room: 'ab12cd',
+      level: 0,
+      balanced: false,
+      limit: 0,
+      used: [0, 0, 0, 0, 0],
     })
     expect(parseRollHash('#s=bad&m=ranked&p=9&l=fr&x=yes&r=NOPE!')).toEqual({
       seeds: null,
@@ -149,7 +151,31 @@ describe('Random Protocol generation', () => {
       names: ['', '', '', '', ''],
       nsfw: false,
       room: null,
+      level: 0,
+      balanced: false,
+      limit: 0,
+      used: [0, 0, 0, 0, 0],
     })
+  })
+
+  it('carries difficulty, balance and spent rerolls, and leaves plain links as they were', () => {
+    const plain = { seeds, mode: 'swift', count: 5, names: [] }
+    expect(serializeRollHash(plain)).toBe(`#s=${seeds.join('-')}&m=swift&p=5&l=en`)
+    const rules = { level: 3, balanced: true, limit: 2, used: [0, 1, 0, 0, 2] }
+    expect(parseRollHash(serializeRollHash({ ...plain, ...rules }))).toMatchObject(rules)
+    expect(parseRollHash('#d=9&b=yes&w=-1&u=0a999')).toMatchObject({ level: 0, balanced: false, limit: 0, used: [0, 0, 0, 0, 0] })
+  })
+
+  it('draws only dares of the chosen difficulty and changes nothing else on the card', () => {
+    const levelOf = new Map([...DARE_PAIRS, ...NSFW_DARE_PAIRS].map((dare) => [dare.en, dare.level ?? dare.tier]))
+    for (const level of [1, 2, 3, 4]) {
+      for (let index = 0; index < 120; index += 1) {
+        const all = buildPlayer(0, `level${index}`, 'swift')
+        const some = buildPlayer(0, `level${index}`, 'swift', new Set(), 400, 'en', index % 2 === 0, level)
+        expect(levelOf.get(some.dare)).toBe(level)
+        expect([some.agent, some.weapons, some.shield, some.banned]).toEqual([all.agent, all.weapons, all.shield, all.banned])
+      }
+    }
   })
 
   // Cutting a name in the middle of an emoji leaves half a character behind,
@@ -193,7 +219,7 @@ describe('Random Protocol generation', () => {
     for (const index of [0, 1, 2, 3, 4]) {
       expect(buildPlayer(index, distinct[index], 'swift').agent.name).toBe(before[index].agent.name)
     }
-    const nextSeeds = rerollPlayerSeed(distinct, 1, 'swift', 'de', seedFactory)
+    const nextSeeds = rerollPlayerSeed(distinct, 1, 'swift', { seedFactory })
     const after = buildSquad(nextSeeds, 5, 'swift', 400, 'de')
 
     expect(after[1]).not.toEqual(before[1])
@@ -209,7 +235,7 @@ describe('Random Protocol generation', () => {
       let current = seeds
       const rolled = new Set()
       for (let attempt = 0; attempt < 25; attempt += 1) {
-        current = rerollPlayerSeed(current, index, 'swift', 'de', seedFactory)
+        current = rerollPlayerSeed(current, index, 'swift', { seedFactory })
         rolled.add(buildSquad(current, 5, 'swift', 400, 'de')[index].agent.name)
       }
       expect(rolled.size).toBeGreaterThan(10)
@@ -220,7 +246,7 @@ describe('Random Protocol generation', () => {
     let counter = 0
     const seedFactory = () => `sized-${counter += 1}`
     const before = buildSquad(seeds, 3, 'swift', 400, 'de')
-    const nextSeeds = rerollPlayerSeed(seeds, 2, 'swift', 'de', seedFactory, 3)
+    const nextSeeds = rerollPlayerSeed(seeds, 2, 'swift', { seedFactory, count: 3 })
     const after = buildSquad(nextSeeds, 3, 'swift', 400, 'de')
 
     expect(after[2].agent.name).not.toBe(before[2].agent.name)
@@ -232,7 +258,7 @@ describe('Random Protocol generation', () => {
     const seedFactory = () => `squad-${counter += 1}`
     const locks = [false, true, false, true, false]
     const before = buildSquad(seeds, 5, 'unrated', 400, 'de')
-    const nextSeeds = rerollUnlockedSeeds(seeds, locks, 'unrated', 'de', seedFactory)
+    const nextSeeds = rerollSquadSeeds(seeds, 'unrated', { locks, seedFactory })
     const after = buildSquad(nextSeeds, 5, 'unrated', 400, 'de')
 
     expect(after[1]).toEqual(before[1])
@@ -247,7 +273,7 @@ describe('Random Protocol generation', () => {
     const locks = [true, true, false, true, true]
     const before = buildSquad(deadlocked, 5, 'swift')
     let counter = 0
-    const rolled = rerollUnlockedSeeds(deadlocked, locks, 'swift', 'en', () => `locked-${counter += 1}`)
+    const rolled = rerollSquadSeeds(deadlocked, 'swift', { locks, seedFactory: () => `locked-${counter += 1}` })
     const after = buildSquad(rolled, 5, 'swift')
 
     expect(after[2].agent.name).toBe(before[2].agent.name)
@@ -261,12 +287,12 @@ describe('Random Protocol generation', () => {
     const locks = [false, false, false, true, false]
     const before = buildSquad(deadlocked, 5, 'swift')
     let counter = 0
-    const rolled = rerollPlayerSeed(deadlocked, 2, 'swift', 'en', () => `single-lock-${counter += 1}`, 5, undefined, locks)
+    const rolled = rerollPlayerSeed(deadlocked, 2, 'swift', { locks, seedFactory: () => `single-lock-${counter += 1}` })
     const after = buildSquad(rolled, 5, 'swift')
 
     expect(after[3]).toEqual(before[3])
     expect(after[2]).not.toEqual(before[2])
-    expect(rerollPlayerSeed(deadlocked, 3, 'swift', 'en', newSeed, 5, undefined, locks)).toBe(deadlocked)
+    expect(rerollPlayerSeed(deadlocked, 3, 'swift', { locks })).toBe(deadlocked)
   })
 })
 
@@ -280,7 +306,7 @@ describe('a reroll always moves the card that was clicked', () => {
     expect(before.map((player) => player.agent.name)).toEqual(['Iso', 'Veto', 'Viper', 'Vyse', 'Deadlock'])
 
     for (let attempt = 0; attempt < 25; attempt += 1) {
-      const rolled = rerollPlayerSeed(deadlocked, 2, 'swift', 'en', newSeed, 5)
+      const rolled = rerollPlayerSeed(deadlocked, 2, 'swift')
       const after = buildSquad(rolled, 5, 'swift', 400, 'en')
       expect(after[2].agent.name).not.toBe('Viper')
     }
@@ -291,7 +317,7 @@ describe('a reroll always moves the card that was clicked', () => {
       let seeds = freshSeeds()
       for (let index = 0; index < 5; index += 1) {
         const before = buildSquad(seeds, 5, 'swift', 400, 'en')
-        seeds = rerollPlayerSeed(seeds, index, 'swift', 'en', newSeed, 5)
+        seeds = rerollPlayerSeed(seeds, index, 'swift')
         const after = buildSquad(seeds, 5, 'swift', 400, 'en')
         expect(after[index].agent.name).not.toBe(before[index].agent.name)
       }

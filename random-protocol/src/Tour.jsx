@@ -18,6 +18,7 @@ import { useModalFocus } from './useModalFocus.js'
 // around all of them, which is how "mode and squad size" stays a single step.
 const TOUR_TARGETS = {
   setup: ['[data-tour="mode"]', '[data-tour="squad"]'],
+  rules: ['[data-tour="rules"]'],
   roll: ['[data-tour="roll"]'],
   card: ['[data-tour="card"]'],
   cardActions: ['[data-tour="card-actions"]'],

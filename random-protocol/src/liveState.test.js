@@ -15,7 +15,21 @@ describe('live room payloads', () => {
       names: ['Jessy', '', '', '', ''],
       nsfw: true,
       locks: [false, true, false, false, false],
+      level: 0,
+      balanced: false,
+      limit: 0,
+      used: [0, 0, 0, 0, 0],
+      roll: '',
     })
+  })
+
+  // A payload from before these rules existed says nothing about them, and a
+  // forged one must not be able to say anything the page could not.
+  it('reads the house rules as small numbers and falls back to the open game', () => {
+    const rules = { level: 4, balanced: true, limit: 3, used: [0, 1, 2, 3, 0], roll: 'ab12cd' }
+    expect(sanitizeLiveState({ ...state, ...rules })).toMatchObject(rules)
+    expect(sanitizeLiveState({ ...state, level: 9, balanced: 'yes', limit: -1, used: [1.5, '2', {}, 99, null], roll: '<b>' }))
+      .toMatchObject({ level: 0, balanced: false, limit: 0, used: [0, 0, 0, 0, 0], roll: '' })
   })
 
   // Locks decide which cards a roll may touch, so a forged one must not be able
