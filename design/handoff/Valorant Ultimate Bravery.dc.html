@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:#0f1923;}
+body{font-family:'Barlow',sans-serif;color:#ece8e1;}
+a{color:#ff4655;text-decoration:none;}
+a:hover{color:#ff7a85;}
+</style>
+</helmet>
+<div style="min-height:100vh;background:linear-gradient(160deg,#0f1923 0%,#131e2a 55%,#1a2634 100%);display:flex;flex-direction:column;align-items:center;padding:32px 20px 64px">
+  <div style="width:100%;max-width:1080px;display:flex;flex-direction:column;gap:20px">
+
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border-bottom:2px solid #ff4655;padding-bottom:16px">
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:40px;line-height:1;letter-spacing:2px">ULTIMATE <span style="color:#ff4655">BRAVERY</span></div>
+        <div style="font-size:13px;letter-spacing:4px;color:#8b98a5;text-transform:uppercase">Valorant Edition — Mut wird gewürfelt</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="display:flex;border:1px solid #2c3a47;border-radius:4px;overflow:hidden">
+          <button onClick="{{ setSwift }}" style="padding:10px 18px;border:none;cursor:pointer;font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;background:{{ swiftBg }};color:{{ swiftFg }}">SWIFTPLAY</button>
+          <button onClick="{{ setUnrated }}" style="padding:10px 18px;border:none;cursor:pointer;font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;background:{{ unratedBg }};color:{{ unratedFg }}">UNRATED</button>
+        </div>
+        <button onClick="{{ newMatch }}" style="padding:10px 18px;border:1px solid #ff4655;border-radius:4px;background:transparent;color:#ff4655;cursor:pointer;font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px" style-hover="background:#ff4655;color:#0f1923">NEUES MATCH</button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start">
+
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div style="background:#1c2733;border:1px solid #2c3a47;border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:16px">
+          <div style="font-size:12px;letter-spacing:3px;color:#8b98a5;text-transform:uppercase">Dein Agent</div>
+          <div style="display:flex;align-items:center;gap:16px">
+            <div style="width:72px;height:72px;border-radius:6px;background:{{ roleColor }};display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:36px;color:#0f1923;flex-shrink:0">{{ agentInitials }}</div>
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;line-height:1;letter-spacing:1px">{{ agentName }}</div>
+              <div style="font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:{{ roleColor }}">{{ agentRole }}</div>
+            </div>
+          </div>
+          <sc-if value="{{ allowRerolls }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ rerollAgent }}" style="align-self:flex-start;padding:8px 14px;border:1px solid #2c3a47;border-radius:4px;background:transparent;color:#8b98a5;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:1px" style-hover="border-color:#ff4655;color:#ff4655">↻ Feigling-Reroll</button>
+          </sc-if>
+        </div>
+
+        <div style="background:#1c2733;border:1px solid #2c3a47;border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:12px">
+          <div style="font-size:12px;letter-spacing:3px;color:#8b98a5;text-transform:uppercase">Bravery-Challenge</div>
+          <div style="font-size:18px;font-weight:600;line-height:1.4">{{ challenge }}</div>
+          <sc-if value="{{ allowRerolls }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ rerollChallenge }}" style="align-self:flex-start;padding:8px 14px;border:1px solid #2c3a47;border-radius:4px;background:transparent;color:#8b98a5;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:1px" style-hover="border-color:#ff4655;color:#ff4655">↻ Zu schwer</button>
+          </sc-if>
+        </div>
+
+        <div style="background:#1c2733;border:1px solid #2c3a47;border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:10px">
+          <div style="font-size:12px;letter-spacing:3px;color:#8b98a5;text-transform:uppercase">Spielstand</div>
+          <div style="display:flex;align-items:baseline;gap:10px">
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:48px;color:#3adbc1">{{ scoreW }}</span>
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:#8b98a5">:</span>
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:48px;color:#ff4655">{{ scoreL }}</span>
+          </div>
+          <div style="font-size:12px;color:#8b98a5">{{ modeHint }}</div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div style="background:#1c2733;border:1px solid #2c3a47;border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:20px">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px">
+            <div style="display:flex;align-items:baseline;gap:12px">
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:1px">RUNDE {{ roundNum }}</div>
+              <div style="font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#ff4655">{{ roundLabel }}</div>
+            </div>
+            <div style="display:flex;align-items:baseline;gap:6px">
+              <span style="font-size:13px;color:#8b98a5">Credits:</span>
+              <span style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:#e8c56a">{{ credits }}</span>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+            <div style="background:#0f1923;border:1px solid #2c3a47;border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:6px">
+              <div style="font-size:11px;letter-spacing:2px;color:#8b98a5;text-transform:uppercase">Hauptwaffe</div>
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px">{{ weaponName }}</div>
+              <div style="font-size:12px;color:#8b98a5">{{ weaponCat }} · <span style="color:#e8c56a">{{ weaponPrice }} Cr</span></div>
+            </div>
+            <div style="background:#0f1923;border:1px solid #2c3a47;border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:6px">
+              <div style="font-size:11px;letter-spacing:2px;color:#8b98a5;text-transform:uppercase">Sidearm</div>
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px">{{ sidearmName }}</div>
+              <div style="font-size:12px;color:#8b98a5"><span style="color:#e8c56a">{{ sidearmPrice }} Cr</span></div>
+            </div>
+            <div style="background:#0f1923;border:1px solid #2c3a47;border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:6px">
+              <div style="font-size:11px;letter-spacing:2px;color:#8b98a5;text-transform:uppercase">Schild</div>
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px">{{ shieldName }}</div>
+              <div style="font-size:12px;color:#8b98a5"><span style="color:#e8c56a">{{ shieldPrice }} Cr</span></div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+            <div style="font-size:14px;color:#8b98a5">Übrig für Abilities: <span style="color:#3adbc1;font-weight:700">{{ leftover }} Cr</span></div>
+            <sc-if value="{{ allowRerolls }}" hint-placeholder-val="{{ true }}">
+              <button onClick="{{ rerollLoadout }}" style="padding:8px 14px;border:1px solid #2c3a47;border-radius:4px;background:transparent;color:#8b98a5;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:1px" style-hover="border-color:#ff4655;color:#ff4655">↻ Loadout neu würfeln</button>
+            </sc-if>
+          </div>
+
+          <sc-if value="{{ running }}" hint-placeholder-val="{{ true }}">
+            <div style="border-top:1px solid #2c3a47;padding-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+              <div style="font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#8b98a5">Rundenausgang:</div>
+              <button onClick="{{ winRound }}" style="padding:12px 28px;border:none;border-radius:4px;background:#3adbc1;color:#0f1923;cursor:pointer;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px" style-hover="background:#5ce8d2">SIEG</button>
+              <button onClick="{{ loseRound }}" style="padding:12px 28px;border:none;border-radius:4px;background:#ff4655;color:#0f1923;cursor:pointer;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px" style-hover="background:#ff6b78">NIEDERLAGE</button>
+              <sc-if value="{{ showKills }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;align-items:center;gap:8px;margin-left:auto">
+                  <span style="font-size:13px;color:#8b98a5">Deine Kills (+200 Cr):</span>
+                  <button onClick="{{ killMinus }}" style="width:32px;height:32px;border:1px solid #2c3a47;border-radius:4px;background:transparent;color:#ece8e1;cursor:pointer;font-size:16px">−</button>
+                  <span style="font-family:'Bebas Neue',sans-serif;font-size:22px;min-width:20px;text-align:center">{{ kills }}</span>
+                  <button onClick="{{ killPlus }}" style="width:32px;height:32px;border:1px solid #2c3a47;border-radius:4px;background:transparent;color:#ece8e1;cursor:pointer;font-size:16px">+</button>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+          <sc-if value="{{ gameOver }}" hint-placeholder-val="{{ false }}">
+            <div style="border-top:1px solid #2c3a47;padding-top:20px;display:flex;align-items:center;gap:16px">
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;color:{{ gameOverColor }}">{{ gameOverText }}</div>
+              <button onClick="{{ newMatch }}" style="padding:10px 20px;border:1px solid #ff4655;border-radius:4px;background:#ff4655;color:#0f1923;cursor:pointer;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px">NOCHMAL</button>
+            </div>
+          </sc-if>
+        </div>
+
+        <div style="background:#1c2733;border:1px solid #2c3a47;border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:12px">
+          <div style="font-size:12px;letter-spacing:3px;color:#8b98a5;text-transform:uppercase">Rundenverlauf</div>
+          <sc-if value="{{ hasHistory }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <sc-for list="{{ history }}" as="h" hint-placeholder-count="2">
+                <div style="display:flex;align-items:center;gap:12px;padding:8px 12px;background:#0f1923;border-radius:4px;font-size:14px">
+                  <span style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:#8b98a5;width:36px">R{{ h.r }}</span>
+                  <span style="font-weight:700;width:80px;color:{{ h.color }}">{{ h.res }}</span>
+                  <span style="flex:1">{{ h.weap }}</span>
+                  <span style="color:#e8c56a">{{ h.creds }} Cr</span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ noHistory }}" hint-placeholder-val="{{ true }}">
+            <div style="font-size:14px;color:#8b98a5">Noch keine Runde gespielt — würfle los und klicke nach der Runde auf Sieg oder Niederlage.</div>
+          </sc-if>
+        </div>
+
+        <div style="font-size:12px;color:#5c6975;line-height:1.6">Ökonomie: Unrated — Sieg +3.000 Cr, Niederlage +1.900/2.400/2.900 Cr (Loss-Streak), +200 Cr pro Kill, Cap 9.000 Cr. Swiftplay — feste Credits: 800 → 2.400 (+600 bei Pistolen-Sieg) → 4.250, Sudden Death 5.000. Der Würfel reserviert dir immer etwas Budget für Abilities — deshalb gibt's in Runde 2 keine Vandal.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;abilityReserve&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:400,&quot;min&quot;:0,&quot;max&quot;:1200,&quot;step&quot;:50,&quot;unit&quot;:&quot;Cr&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Regeln&quot;},&quot;allowRerolls&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Regeln&quot;}}">
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.AGENTS = [
+      ['Jett','Duelist'],['Phoenix','Duelist'],['Reyna','Duelist'],['Raze','Duelist'],['Yoru','Duelist'],['Neon','Duelist'],['Iso','Duelist'],['Waylay','Duelist'],
+      ['Sova','Initiator'],['Breach','Initiator'],['Skye','Initiator'],['KAY/O','Initiator'],['Fade','Initiator'],['Gekko','Initiator'],['Tejo','Initiator'],
+      ['Brimstone','Controller'],['Viper','Controller'],['Omen','Controller'],['Astra','Controller'],['Harbor','Controller'],['Clove','Controller'],['Miks','Controller'],
+      ['Sage','Sentinel'],['Cypher','Sentinel'],['Killjoy','Sentinel'],['Chamber','Sentinel'],['Deadlock','Sentinel'],['Vyse','Sentinel'],['Veto','Sentinel']
+    ];
+    this.ROLE_COLORS = { Duelist:'#ff4655', Initiator:'#3adbc1', Controller:'#8b7ff0', Sentinel:'#e8c56a' };
+    this.WEAPONS = [
+      {n:'Classic',p:0,c:'Pistole',side:true},{n:'Shorty',p:300,c:'Pistole',side:true},{n:'Frenzy',p:450,c:'Pistole',side:true},{n:'Ghost',p:500,c:'Pistole',side:true},{n:'Sheriff',p:800,c:'Pistole',side:true},
+      {n:'Stinger',p:1100,c:'SMG'},{n:'Spectre',p:1600,c:'SMG'},
+      {n:'Bucky',p:850,c:'Shotgun'},{n:'Judge',p:1850,c:'Shotgun'},
+      {n:'Bulldog',p:2050,c:'Rifle'},{n:'Guardian',p:2250,c:'Rifle'},{n:'Phantom',p:2900,c:'Rifle'},{n:'Vandal',p:2900,c:'Rifle'},
+      {n:'Marshal',p:950,c:'Sniper'},{n:'Outlaw',p:2400,c:'Sniper'},{n:'Operator',p:4700,c:'Sniper'},
+      {n:'Ares',p:1600,c:'MG'},{n:'Odin',p:3200,c:'MG'}
+    ];
+    this.SHIELDS = [{n:'Heavy',p:1000},{n:'Regen',p:650},{n:'Light',p:400},{n:'Kein Schild',p:0}];
+    this.CHALLENGES = [
+      'Nur mit Visier (ADS) schießen — Hüftfeuer verboten',
+      'Ult sofort zünden, sobald sie ready ist — egal wann',
+      'Beim Peeken immer springen',
+      'Als Attacker nur einen Site angreifen — das ganze Match',
+      'Messer raus beim Rotieren — immer',
+      'Beim Schießen immer ducken (Crouch-Spray only)',
+      'Kein Nachkaufen: Es wird nur gekauft, was gewürfelt wurde',
+      'Immer Entry: Du gehst als Erste:r aufs Site',
+      'Nach jedem Kill die Waffe vom Boden tauschen',
+      'Keine Ability in den ersten 30 Sekunden der Runde',
+      'Jede Runde einen anderen Weg zum Site nehmen',
+      'Nie nachladen, solange du einen Gegner siehst'
+    ];
+    this.state = this.freshGame('swift');
+  }
+  rand(a) { return a[Math.floor(Math.random() * a.length)]; }
+  pickWeighted(items) {
+    const total = items.reduce((s, it) => s + it.p + 500, 0);
+    let r = Math.random() * total;
+    for (const it of items) { r -= it.p + 500; if (r <= 0) return it; }
+    return items[items.length - 1];
+  }
+  isPistol(mode, r) { return mode === 'swift' ? (r === 1 || r === 5) : (r === 1 || r === 13); }
+  rollLoadout(credits, pistol) {
+    const reserve = pistol ? 150 : (this.props.abilityReserve ?? 400);
+    let spendable = Math.max(0, credits - reserve);
+    const primary = this.pickWeighted(this.WEAPONS.filter(w => w.p <= spendable));
+    spendable -= primary.p;
+    let sidearm = null;
+    if (!primary.side) {
+      sidearm = this.pickWeighted(this.WEAPONS.filter(w => w.side && w.p <= spendable));
+      spendable -= sidearm.p;
+    }
+    const shield = this.pickWeighted(this.SHIELDS.filter(s => s.p <= spendable));
+    const spent = primary.p + (sidearm ? sidearm.p : 0) + shield.p;
+    return { primary, sidearm, shield, spent };
+  }
+  freshGame(mode) {
+    const a = this.rand(this.AGENTS);
+    return { mode, agent: a, challenge: this.rand(this.CHALLENGES), round: 1, credits: 800,
+      w: 0, l: 0, streak: 0, wonPistol: false, kills: 0, over: false, overWin: false, history: [],
+      loadout: this.rollLoadout(800, true) };
+  }
+  swiftCredits(r, wonPistol) {
+    if (r >= 9) return 5000;
+    const pos = ((r - 1) % 4) + 1;
+    if (pos === 1) return 800;
+    if (pos === 2) return 2400 + (wonPistol ? 600 : 0);
+    return 4250;
+  }
+  outcome(win) {
+    this.setState(s => {
+      const pistol = this.isPistol(s.mode, s.round);
+      const weapLabel = s.loadout.primary.n + (s.loadout.sidearm ? ' + ' + s.loadout.sidearm.n : '');
+      const hist = [{ r: s.round, res: win ? 'SIEG' : 'NIEDERLAGE', color: win ? '#3adbc1' : '#ff4655', weap: weapLabel, creds: s.credits }, ...s.history];
+      const w = s.w + (win ? 1 : 0), l = s.l + (win ? 0 : 1);
+      const target = s.mode === 'swift' ? 5 : 13;
+      let over = w >= target || l >= target, overWin = w >= target;
+      const nextRound = s.round + 1;
+      if (!over && ((s.mode === 'swift' && nextRound > 9) || (s.mode === 'unrated' && nextRound > 25))) { over = true; overWin = w > l; }
+      if (over) return { w, l, history: hist, over: true, overWin, kills: 0 };
+      let credits, streak = s.streak, wonPistol = s.wonPistol;
+      if (s.mode === 'swift') {
+        if (pistol) wonPistol = win;
+        credits = this.swiftCredits(nextRound, wonPistol);
+      } else {
+        streak = win ? 0 : s.streak + 1;
+        const income = (win ? 3000 : 1900 + 500 * Math.min(streak - 1 < 0 ? 0 : streak - 1, 2)) + s.kills * 200;
+        credits = Math.min(9000, s.credits - s.loadout.spent + income);
+        if (nextRound === 13) { credits = 800; streak = 0; }
+        if (nextRound === 25) credits = 5000;
+      }
+      return { w, l, history: hist, round: nextRound, credits, streak, wonPistol, kills: 0,
+        loadout: this.rollLoadout(credits, this.isPistol(s.mode, nextRound)) };
+    });
+  }
+  renderVals() {
+    const s = this.state;
+    const roleDe = { Duelist: 'Duelist', Initiator: 'Initiator', Controller: 'Controller', Sentinel: 'Sentinel' };
+    const pistol = this.isPistol(s.mode, s.round);
+    let roundLabel;
+    if (pistol) roundLabel = 'Pistolenrunde';
+    else if (s.mode === 'swift' && s.round >= 9) roundLabel = 'Sudden Death';
+    else if (s.mode === 'unrated' && s.round === 25) roundLabel = 'Sudden Death';
+    else if (s.credits < 2200) roundLabel = 'Eco-Territorium';
+    else if (s.credits < 3900) roundLabel = 'Half-Buy';
+    else roundLabel = 'Full Buy möglich';
+    const half2 = (s.mode === 'swift' && s.round === 5) || (s.mode === 'unrated' && s.round === 13);
+    if (half2) roundLabel += ' · Seitenwechsel';
+    const active = s.mode === 'swift';
+    return {
+      running: !s.over, gameOver: s.over,
+      gameOverText: s.overWin ? 'MATCH GEWONNEN — MUT BELOHNT!' : 'VERLOREN — ABER MUTIG.',
+      gameOverColor: s.overWin ? '#3adbc1' : '#ff4655',
+      swiftBg: active ? '#ff4655' : 'transparent', swiftFg: active ? '#0f1923' : '#8b98a5',
+      unratedBg: active ? 'transparent' : '#ff4655', unratedFg: active ? '#8b98a5' : '#0f1923',
+      setSwift: () => this.setState(this.freshGame('swift')),
+      setUnrated: () => this.setState(this.freshGame('unrated')),
+      newMatch: () => this.setState(this.freshGame(s.mode)),
+      agentName: s.agent[0], agentRole: roleDe[s.agent[1]],
+      roleColor: this.ROLE_COLORS[s.agent[1]],
+      agentInitials: s.agent[0].replace('/', '').slice(0, 2).toUpperCase(),
+      rerollAgent: () => this.setState({ agent: this.rand(this.AGENTS) }),
+      challenge: s.challenge,
+      rerollChallenge: () => this.setState({ challenge: this.rand(this.CHALLENGES) }),
+      allowRerolls: this.props.allowRerolls ?? true,
+      roundNum: s.round, roundLabel,
+      credits: s.credits.toLocaleString('de-DE'),
+      weaponName: s.loadout.primary.n, weaponCat: s.loadout.primary.c,
+      weaponPrice: s.loadout.primary.p.toLocaleString('de-DE'),
+      sidearmName: s.loadout.sidearm ? s.loadout.sidearm.n : '—',
+      sidearmPrice: s.loadout.sidearm ? s.loadout.sidearm.p.toLocaleString('de-DE') : '0',
+      shieldName: s.loadout.shield.n, shieldPrice: s.loadout.shield.p.toLocaleString('de-DE'),
+      leftover: (s.credits - s.loadout.spent).toLocaleString('de-DE'),
+      rerollLoadout: () => this.setState(st => ({ loadout: this.rollLoadout(st.credits, this.isPistol(st.mode, st.round)) })),
+      winRound: () => this.outcome(true), loseRound: () => this.outcome(false),
+      showKills: s.mode === 'unrated',
+      kills: s.kills,
+      killPlus: () => this.setState(st => ({ kills: Math.min(5, st.kills + 1) })),
+      killMinus: () => this.setState(st => ({ kills: Math.max(0, st.kills - 1) })),
+      scoreW: s.w, scoreL: s.l,
+      modeHint: s.mode === 'swift' ? 'Swiftplay · Erster auf 5 Runden' : 'Unrated · Erster auf 13 Runden',
+      history: s.history, hasHistory: s.history.length > 0, noHistory: s.history.length === 0
+    };
+  }
+}
+</script>
+</body>
+</html>

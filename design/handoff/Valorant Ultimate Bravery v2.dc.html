@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:#0f1923;}
+body{font-family:'Barlow',sans-serif;color:#ece8e1;}
+a{color:#ff4655;text-decoration:none;}
+a:hover{color:#ff7a85;}
+</style>
+</helmet>
+<div style="min-height:100vh;background:linear-gradient(160deg,#0f1923 0%,#131e2a 55%,#1a2634 100%);display:flex;flex-direction:column;align-items:center;padding:32px 20px 64px">
+  <div style="width:100%;max-width:1240px;display:flex;flex-direction:column;gap:24px">
+
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border-bottom:2px solid #ff4655;padding-bottom:16px">
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:42px;line-height:1;letter-spacing:2px">ULTIMATE <span style="color:#ff4655">BRAVERY</span></div>
+        <div style="font-size:13px;letter-spacing:4px;color:#8b98a5;text-transform:uppercase">Valorant Edition — courage is randomized</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+        <div style="display:flex;border:1px solid #2c3a47;border-radius:4px;overflow:hidden">
+          <button onClick="{{ setSwift }}" style="padding:10px 18px;border:none;cursor:pointer;font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;background:{{ swiftBg }};color:{{ swiftFg }}">SWIFTPLAY</button>
+          <button onClick="{{ setUnrated }}" style="padding:10px 18px;border:none;cursor:pointer;font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;background:{{ unratedBg }};color:{{ unratedFg }}">UNRATED</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:12px;letter-spacing:2px;color:#8b98a5;text-transform:uppercase">Players</span>
+          <div style="display:flex;border:1px solid #2c3a47;border-radius:4px;overflow:hidden">
+            <sc-for list="{{ countBtns }}" as="b" hint-placeholder-count="5">
+              <button onClick="{{ b.click }}" style="width:38px;padding:10px 0;border:none;cursor:pointer;font-family:'Bebas Neue',sans-serif;font-size:18px;background:{{ b.bg }};color:{{ b.fg }}">{{ b.n }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <button onClick="{{ reroll }}" style="padding:10px 20px;border:none;border-radius:4px;background:#ff4655;color:#0f1923;cursor:pointer;font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px" style-hover="background:#ff6b78">⟳ NEW ROLL</button>
+        <button onClick="{{ copyLink }}" style="padding:10px 18px;border:1px solid #2c3a47;border-radius:4px;background:transparent;color:#8b98a5;cursor:pointer;font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px" style-hover="border-color:#3adbc1;color:#3adbc1">{{ copyLabel }}</button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:20px;align-items:start">
+      <sc-for list="{{ players }}" as="pl" hint-placeholder-count="2">
+        <div style="background:#1c2733;border:1px solid #2c3a47;border-radius:6px;overflow:hidden;display:flex;flex-direction:column">
+          <div style="padding:20px 20px 16px;display:flex;align-items:center;gap:14px;border-bottom:1px solid #2c3a47">
+            <div style="width:60px;height:60px;border-radius:6px;background:{{ pl.roleColor }};display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:30px;color:#0f1923;flex-shrink:0">{{ pl.initials }}</div>
+            <div style="display:flex;flex-direction:column;gap:2px;flex:1">
+              <div style="font-size:11px;letter-spacing:3px;color:#8b98a5;text-transform:uppercase">{{ pl.label }}</div>
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;line-height:1;letter-spacing:1px">{{ pl.agent }}</div>
+              <div style="font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:{{ pl.roleColor }}">{{ pl.role }}</div>
+            </div>
+          </div>
+          <div style="padding:16px 20px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid #2c3a47">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:10px;font-weight:700;letter-spacing:2px;padding:4px 8px;border-radius:3px;background:#ff4655;color:#0f1923">BANNED</span>
+              <span style="font-size:14px;font-weight:600">{{ pl.banned }}</span>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:10px">
+              <span style="font-size:10px;font-weight:700;letter-spacing:2px;padding:4px 8px;border-radius:3px;background:#e8c56a;color:#0f1923;flex-shrink:0">DARE</span>
+              <span style="font-size:14px;font-weight:600;line-height:1.4">{{ pl.challenge }}</span>
+            </div>
+          </div>
+          <div style="padding:16px 20px 20px;display:flex;flex-direction:column;gap:8px">
+            <div style="font-size:11px;letter-spacing:3px;color:#8b98a5;text-transform:uppercase">Buy plan</div>
+            <sc-for list="{{ pl.rows }}" as="row" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;gap:10px;padding:9px 12px;background:#0f1923;border-radius:4px">
+                <div style="display:flex;flex-direction:column;width:118px;flex-shrink:0">
+                  <span style="font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase">{{ row.label }}</span>
+                  <span style="font-size:11px;color:#8b98a5">~{{ row.budget }} Cr</span>
+                </div>
+                <div style="display:flex;flex-direction:column;flex:1">
+                  <span style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1px">{{ row.weapon }}</span>
+                  <span style="font-size:11px;color:#8b98a5">{{ row.shield }}</span>
+                </div>
+                <span style="font-size:11px;color:#3adbc1;text-align:right">{{ row.leftover }} Cr<br>for abilities</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="font-size:12px;color:#5c6975;line-height:1.7;max-width:900px">Budgets are realistic per mode: Swiftplay uses fixed credits (800 → 2,400 / 3,000 with pistol bonus → 4,250); Unrated assumes 800 on pistol, ~2,000 after a lost pistol, ~3,400 after a won one, and full buys once the economy stacks. The roll always keeps credits back for abilities — that's why round 2 never hands you a Vandal. Share the exact roll with your team via Copy Link.</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;abilityReserve&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:400,&quot;min&quot;:0,&quot;max&quot;:1200,&quot;step&quot;:50,&quot;unit&quot;:&quot;Cr&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Rules&quot;},&quot;showDares&quot;:{&quot;editor&quot;:null,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.AGENTS = [
+      ['Jett','Duelist',['Cloudburst','Updraft','Tailwind']],['Phoenix','Duelist',['Blaze','Curveball','Hot Hands']],['Reyna','Duelist',['Leer','Devour','Dismiss']],['Raze','Duelist',['Boom Bot','Blast Pack','Paint Shells']],['Yoru','Duelist',['Fakeout','Blindside','Gatecrash']],['Neon','Duelist',['Fast Lane','Relay Bolt','High Gear']],['Iso','Duelist',['Contingency','Undercut','Double Tap']],['Waylay','Duelist',['Saturate','Lightspeed','Refract']],
+      ['Sova','Initiator',['Owl Drone','Shock Bolt','Recon Bolt']],['Breach','Initiator',['Aftershock','Flashpoint','Fault Line']],['Skye','Initiator',['Regrowth','Trailblazer','Guiding Light']],['KAY/O','Initiator',['FRAG/ment','FLASH/drive','ZERO/point']],['Fade','Initiator',['Prowler','Seize','Haunt']],['Gekko','Initiator',['Mosh Pit','Wingman','Dizzy']],['Tejo','Initiator',['Special Delivery','Guided Salvo','Stealth Drone']],
+      ['Brimstone','Controller',['Stim Beacon','Incendiary','Sky Smoke']],['Viper','Controller',['Snake Bite','Poison Cloud','Toxic Screen']],['Omen','Controller',['Shrouded Step','Paranoia','Dark Cover']],['Astra','Controller',['Gravity Well','Nova Pulse','Nebula']],['Harbor','Controller',['Cascade','Cove','High Tide']],['Clove','Controller',['Pick-Me-Up','Meddle','Ruse']],['Miks','Controller',null],
+      ['Sage','Sentinel',['Barrier Orb','Slow Orb','Healing Orb']],['Cypher','Sentinel',['Trapwire','Cyber Cage','Spycam']],['Killjoy','Sentinel',['Nanoswarm','Alarmbot','Turret']],['Chamber','Sentinel',['Trademark','Headhunter','Rendezvous']],['Deadlock','Sentinel',['GravNet','Sonic Sensor','Barrier Mesh']],['Vyse','Sentinel',['Razorvine','Shear','Arc Rose']],['Veto','Sentinel',null]
+    ];
+    this.ROLE_COLORS = { Duelist:'#ff4655', Initiator:'#3adbc1', Controller:'#8b7ff0', Sentinel:'#e8c56a' };
+    this.WEAPONS = [
+      {n:'Classic',p:0,side:true},{n:'Shorty',p:300,side:true},{n:'Frenzy',p:450,side:true},{n:'Ghost',p:500,side:true},{n:'Sheriff',p:800,side:true},
+      {n:'Stinger',p:1100},{n:'Spectre',p:1600},{n:'Bucky',p:850},{n:'Judge',p:1850},
+      {n:'Bulldog',p:2050},{n:'Guardian',p:2250},{n:'Phantom',p:2900},{n:'Vandal',p:2900},
+      {n:'Marshal',p:950},{n:'Outlaw',p:2400},{n:'Operator',p:4700},{n:'Ares',p:1600},{n:'Odin',p:3200}
+    ];
+    this.SHIELDS = [{n:'Heavy Shield',p:1000},{n:'Regen Shield',p:650},{n:'Light Shield',p:400},{n:'No shield',p:0}];
+    this.CHALLENGES = [
+      'ADS only — no hip fire, ever',
+      'Use your ultimate the moment it is ready',
+      'Always jump while peeking',
+      'Attack the same site every single round',
+      'Knife out while rotating — always',
+      'Crouch-spray only: crouch every time you shoot',
+      'No re-buying: only what was rolled',
+      'You are the entry — first onto site every round',
+      'Swap to the victim\'s gun after every kill',
+      'No abilities in the first 30 seconds of a round',
+      'Take a different path to site every round',
+      'Never reload while an enemy could still be alive',
+      'Call every play in movie-trailer voice',
+      'If you plant or defuse, you must do it while crouched'
+    ];
+    const h = this.parseHash();
+    this.state = { mode: h.m || 'swift', count: h.p || 5, seed: h.s || this.newSeed(), copied: false };
+  }
+  parseHash() {
+    const q = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+    const p = parseInt(q.get('p'), 10);
+    return { s: q.get('s') || null, m: q.get('m') === 'unrated' ? 'unrated' : (q.get('m') === 'swift' ? 'swift' : null), p: p >= 1 && p <= 5 ? p : null };
+  }
+  newSeed() { return Math.random().toString(36).slice(2, 10); }
+  syncHash() {
+    const s = this.state;
+    history.replaceState(null, '', location.pathname + location.search + '#s=' + s.seed + '&m=' + s.mode + '&p=' + s.count);
+  }
+  set(patch) { this.setState(patch, () => this.syncHash()); }
+  hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  rng(str) { let a = this.hash(str); return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  pickWeighted(items, r) {
+    const total = items.reduce((s, it) => s + it.p + 500, 0);
+    let x = r() * total;
+    for (const it of items) { x -= it.p + 500; if (x <= 0) return it; }
+    return items[items.length - 1];
+  }
+  shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  rollRow(def, r) {
+    const reserve = def.pistol ? 150 : (this.props.abilityReserve ?? 400);
+    let spendable = Math.max(0, def.b - reserve);
+    const pool = this.WEAPONS.filter(w => (def.pistol ? w.side : true) && w.p <= spendable);
+    const weapon = this.pickWeighted(pool, r);
+    spendable -= weapon.p;
+    const shield = this.pickWeighted(this.SHIELDS.filter(s => s.p <= spendable), r);
+    return { label: def.k, budget: def.b.toLocaleString('en-US'), weapon: weapon.n,
+      shield: shield.n + (shield.p ? ' · ' + shield.p + ' Cr' : ''),
+      leftover: (def.b - weapon.p - shield.p).toLocaleString('en-US') };
+  }
+  renderVals() {
+    const s = this.state;
+    const r = this.rng(s.seed + '|' + s.mode);
+    const rowDefs = s.mode === 'swift'
+      ? [{k:'Pistol',b:800,pistol:true},{k:'Round 2',b:2400},{k:'R2 + bonus',b:3000},{k:'Full buy',b:4250}]
+      : [{k:'Pistol',b:800,pistol:true},{k:'R2 lost pistol',b:2000},{k:'R2 won pistol',b:3400},{k:'Eco',b:2400},{k:'Full buy',b:5400}];
+    const agents = this.shuffle(this.AGENTS, r).slice(0, 5);
+    const dares = this.shuffle(this.CHALLENGES, r);
+    const players = [];
+    for (let i = 0; i < s.count; i++) {
+      const a = agents[i];
+      const slot = Math.floor(r() * 3);
+      const slotKey = ['C', 'Q', 'E'][slot];
+      const banned = slotKey + ' — ' + (a[2] ? a[2][slot] : 'ability') + ' is off-limits';
+      players.push({
+        label: 'Player ' + (i + 1), agent: a[0], role: a[1],
+        roleColor: this.ROLE_COLORS[a[1]],
+        initials: a[0].replace('/', '').slice(0, 2).toUpperCase(),
+        banned, challenge: dares[i],
+        rows: rowDefs.map(d => this.rollRow(d, r))
+      });
+    }
+    const swift = s.mode === 'swift';
+    return {
+      players,
+      swiftBg: swift ? '#ff4655' : 'transparent', swiftFg: swift ? '#0f1923' : '#8b98a5',
+      unratedBg: swift ? 'transparent' : '#ff4655', unratedFg: swift ? '#8b98a5' : '#0f1923',
+      setSwift: () => this.set({ mode: 'swift' }),
+      setUnrated: () => this.set({ mode: 'unrated' }),
+      countBtns: [1, 2, 3, 4, 5].map(n => ({
+        n, bg: n === s.count ? '#2c3a47' : 'transparent', fg: n === s.count ? '#ece8e1' : '#5c6975',
+        click: () => this.set({ count: n })
+      })),
+      reroll: () => this.set({ seed: this.newSeed(), copied: false }),
+      copyLabel: s.copied ? '✓ COPIED' : 'COPY LINK',
+      copyLink: () => {
+        this.syncHash();
+        navigator.clipboard.writeText(location.href).then(() => {
+          this.setState({ copied: true });
+          setTimeout(() => this.setState({ copied: false }), 2000);
+        });
+      }
+    };
+  }
+  componentDidMount() { this.syncHash(); }
+}
+</script>
+</body>
+</html>

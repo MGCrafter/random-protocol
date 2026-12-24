@@ -1,0 +1,4 @@
+.env
+.env.*
+!.env.example
+/random-protocol/TMP for Caprover Tarballs/

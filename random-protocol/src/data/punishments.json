@@ -1,0 +1,142 @@
+{
+  "standard": {
+    "pistolOnly": {
+      "en": "Next round use only your assigned pistol. If it is unaffordable, use the free Classic.",
+      "de": "Nutze nächste Runde nur deine zugewiesene Pistole. Ist sie unbezahlbar, nutze die kostenlose Classic."
+    },
+    "noAbilities": {
+      "en": "No abilities for the whole next round, ultimate included.",
+      "de": "Die gesamte nächste Runde ohne Fähigkeiten, Ultimate eingeschlossen."
+    },
+    "noShield": {
+      "en": "Buy no shield next round. Sell a shield bought this buy phase; a carried-over shield may stay.",
+      "de": "Kaufe nächste Runde keinen Schild. Verkaufe einen in dieser Kaufphase gekauften Schild; einen behaltenen darfst du tragen."
+    },
+    "ecoNoShield": {
+      "en": "Next round buy no shield and use only your assigned eco gun, or your assigned pistol if it is too expensive.",
+      "de": "Kaufe nächste Runde keinen Schild und nutze nur deine Eco-Waffe oder deine zugewiesene Pistole, falls sie zu teuer ist."
+    },
+    "knifeUntilContact": {
+      "en": "Next round start with your knife. Draw your gun at the first enemy sight, enemy sound or killfeed entry.",
+      "de": "Starte nächste Runde mit dem Messer. Ziehe die Waffe beim ersten gesehenen Gegner, Gegnergeräusch oder Killfeed-Eintrag."
+    },
+    "forcedEntry": {
+      "en": "Next round volunteer for first contact and lead the push when your squad agrees.",
+      "de": "Melde dich nächste Runde für den ersten Gegnerkontakt und führe den Push an, wenn dein Team zustimmt."
+    },
+    "noPrimaryBuy": {
+      "en": "No primary weapon next round.",
+      "de": "Nächste Runde keine Primärwaffe."
+    },
+    "dropYourGun": {
+      "en": "Next buy phase offer an owned primary to a willing teammate with that gun in their loadout; play only your assigned pistol next round.",
+      "de": "Biete nächste Kaufphase eine vorhandene Primärwaffe einem einverstandenen Mitspieler mit dieser Waffe im Loadout an; spiele dann nur deine Pistole."
+    },
+    "noUtilityBuy": {
+      "en": "Buy no abilities at all next round.",
+      "de": "Nächste Runde kaufst du keine einzige Fähigkeit."
+    },
+    "lastOutOfSpawn": {
+      "en": "Next round leave spawn after your squad, waiting at most three seconds. Your ultimate stays locked.",
+      "de": "Verlasse nächste Runde nach deinem Team den Spawn und warte höchstens drei Sekunden. Deine Ultimate bleibt gesperrt."
+    },
+    "walkOnly": {
+      "en": "Next round you walk everywhere. Running is forbidden.",
+      "de": "Nächste Runde bewegst du dich nur schleichend. Laufen ist verboten."
+    },
+    "noAds": {
+      "en": "Next round fire without ADS or a sniper scope. Abilities with built-in aiming work normally.",
+      "de": "Schieße nächste Runde ohne ADS oder Sniper-Scope. Fähigkeiten mit eingebautem Zielen funktionieren normal."
+    },
+    "noRotate": {
+      "en": "Next round hold your starting site until the spike is spotted or your squad calls a rotate.",
+      "de": "Halte nächste Runde deinen Startspot, bis der Spike gesehen wurde oder dein Team eine Rotation ansagt."
+    },
+    "spikeDuty": {
+      "en": "Next attacking round offer to carry and plant the spike; another player may keep it if they decline.",
+      "de": "Biete in der nächsten Angriffsrunde an, den Spike zu tragen und zu planten; lehnt der Träger ab, darf er ihn behalten."
+    },
+    "silentRound": {
+      "en": "Next round you communicate with pings only. No voice, no chat.",
+      "de": "Nächste Runde kommunizierst du nur mit Markierungen. Kein Voice, kein Chat."
+    },
+    "noCrouch": {
+      "en": "Next round crouching is forbidden, shooting included.",
+      "de": "Nächste Runde ist Hocken verboten, auch beim Schießen."
+    },
+    "halfMagazine": {
+      "en": "Next round, after firing half your magazine capacity, rounded up, reload or switch to your pistol. Count ammo spent, not pellets.",
+      "de": "Nach halber Magazinkapazität, aufgerundet, musst du nächste Runde nachladen oder zur Pistole wechseln. Zähle verbrauchte Munition, keine Schrotkugeln."
+    },
+    "teamPicksYourGun": {
+      "en": "Next buy phase your squad picks an affordable weapon from your assigned loadout; choose yourself after five seconds.",
+      "de": "Dein Team wählt nächste Kaufphase eine bezahlbare Waffe aus deinem Loadout; entscheide nach fünf Sekunden selbst."
+    },
+    "ultLockedTwoRounds": {
+      "en": "Your ultimate stays locked for the next two rounds.",
+      "de": "Deine Ultimate bleibt die nächsten zwei Runden gesperrt."
+    },
+    "waitForTheFirstDeath": {
+      "en": "Next round wait for a teammate’s first shot before your first voluntary peek; if you are alone, the rule ends.",
+      "de": "Warte nächste Runde vor deinem ersten freiwilligen Peek auf den ersten Team-Schuss; bist du allein, endet die Regel."
+    }
+  },
+  "adult": {
+    "drinkTwice": {
+      "en": "Next buy phase give a dramatic toast, with an optional sip of any drink. Buy no shield next round.",
+      "de": "Halte nächste Kaufphase einen dramatischen Toast, mit einem freiwilligen Schluck eines beliebigen Getränks. Kaufe keinen Schild."
+    },
+    "publicApology": {
+      "en": "Before next round, give your consenting party a one-sentence apology in the voice of a press spokesperson.",
+      "de": "Entschuldige dich vor der nächsten Runde bei deiner einverstandenen Gruppe mit einem Satz wie ein Pressesprecher."
+    },
+    "mutedRound": {
+      "en": "Stay completely silent for the whole next round, pings only.",
+      "de": "Bleib die gesamte nächste Runde still, nur Markierungen."
+    },
+    "pistolAndDrink": {
+      "en": "Next round use only your assigned pistol, or the free Classic if unaffordable; give it a romantic pet name.",
+      "de": "Nutze nächste Runde nur deine zugewiesene Pistole oder bei Geldmangel die kostenlose Classic; gib ihr einen romantischen Kosenamen."
+    },
+    "teamChoice": {
+      "en": "Agree on one playable dare from this list with your squad for next round. Passing is allowed.",
+      "de": "Einige dich mit deinem Team auf eine spielbare Challenge aus dieser Liste für nächste Runde. Passen ist erlaubt."
+    },
+    "entryAndDrink": {
+      "en": "Next round offer to lead the first contact, introducing yourself as the party’s heroic bodyguard during buy phase.",
+      "de": "Biete nächste Runde den ersten Gegnerkontakt an und stelle dich in der Kaufphase als heldenhafter Leibwächter der Gruppe vor."
+    },
+    "squadPicksDrink": {
+      "en": "Next buy phase your party picks a silly toast you are happy to say; an optional sip of any drink may follow.",
+      "de": "Deine Gruppe wählt nächste Kaufphase einen albernen Toast, den du gerne sagst; ein freiwilliger Schluck eines beliebigen Getränks darf folgen."
+    },
+    "voiceOfShame": {
+      "en": "Every line you say next round is in a voice the squad picks.",
+      "de": "Jeden Satz der nächsten Runde sprichst du in einer Stimme, die die Truppe aussucht."
+    },
+    "drinkAndConfess": {
+      "en": "During next buy phase share one harmless embarrassing gaming story, or invent one for your agent.",
+      "de": "Erzähl in der nächsten Kaufphase eine harmlose peinliche Gaming-Geschichte oder erfinde eine für deinen Agenten."
+    },
+    "karaoke": {
+      "en": "During next buy phase, sing a two-second line of your choice to your consenting party.",
+      "de": "Singe deiner einverstandenen Gruppe in der nächsten Kaufphase eine zweisekündige Zeile deiner Wahl vor."
+    },
+    "nameAndShame": {
+      "en": "During next buy phase read your mistake to your party as a dramatic one-sentence tabloid headline.",
+      "de": "Lies deiner Gruppe in der nächsten Kaufphase deinen Fehler als dramatische Boulevard-Schlagzeile aus einem Satz vor."
+    },
+    "everybodyElseDrinks": {
+      "en": "Invite your willing party to a toast before next round; everyone chooses their own drink or simply raises a glass.",
+      "de": "Lade deine einverstandene Gruppe vor der nächsten Runde zum Toast ein; jeder wählt sein Getränk oder hebt einfach ein Glas."
+    },
+    "lastAtEverything": {
+      "en": "Next round enter site behind one teammate and introduce yourself as fashionably late during buy phase.",
+      "de": "Betrete nächste Runde den Spot hinter einem Mitspieler und stelle dich in der Kaufphase als stilvoll verspätet vor."
+    },
+    "complimentYourKiller": {
+      "en": "During next buy phase praise your last killer’s aim to your party like a very cheesy love letter.",
+      "de": "Lobe in der nächsten Kaufphase das Aim deines letzten Killers vor deiner Gruppe wie in einem sehr kitschigen Liebesbrief."
+    }
+  }
+}

@@ -1,0 +1,632 @@
+[
+  {
+    "id": "after-every-ace-or-double-kill",
+    "category": "party",
+    "tier": 1,
+    "en": "After a multi-kill, give a two-second victory toast once the round ends; an optional sip may follow",
+    "de": "Halte nach einem Multikill am Rundenende einen zweisekündigen Siegestoast; ein freiwilliger Schluck darf folgen"
+  },
+  {
+    "id": "any-round-you-finish-with-zero",
+    "category": "party",
+    "tier": 1,
+    "en": "Finish a round with zero kills and give your squad a dramatic one-sentence apology",
+    "de": "Beendest du eine Runde ohne Kill, gib deinem Team eine dramatische Entschuldigung aus einem Satz"
+  },
+  {
+    "id": "every-ace-costs-the-squad",
+    "category": "party",
+    "tier": 1,
+    "en": "After an ace, invite your consenting party to a victory toast; any drink is welcome",
+    "de": "Lade nach einem Ace deine einverstandene Gruppe zu einem Siegestoast ein; jedes Getränk zählt"
+  },
+  {
+    "id": "every-death-costs-you-one-shot",
+    "category": "party",
+    "tier": 1,
+    "en": "After your first death this round, toast the whiff with one optional sip of any drink",
+    "de": "Stoße nach deinem ersten Tod dieser Runde mit einem freiwilligen Schluck eines beliebigen Getränks auf den Whiff an"
+  },
+  {
+    "id": "every-round-you-survive-someone-of",
+    "category": "party",
+    "tier": 1,
+    "en": "After surviving a round, invite one willing party member to share a toast with you",
+    "de": "Lade nach einer überlebten Runde ein einverstandenes Gruppenmitglied zu einem gemeinsamen Toast ein"
+  },
+  {
+    "id": "every-time-you-die-first-in",
+    "category": "party",
+    "tier": 1,
+    "en": "Die first and deliver a one-sentence excuse like a lawyer defending the indefensible",
+    "de": "Stirbst du zuerst, liefere eine Ausrede aus einem Satz wie ein Anwalt, der das Unverteidigbare verteidigt"
+  },
+  {
+    "id": "every-time-you-get-a-headshot",
+    "category": "party",
+    "tier": 1,
+    "en": "Every time you get a headshot, tell the lobby exactly how good it felt",
+    "de": "Bei jedem Headshot erzählst du der Lobby genau, wie gut sich das angefühlt hat"
+  },
+  {
+    "id": "every-time-you-miss-a-shot",
+    "category": "party",
+    "tier": 1,
+    "en": "Miss your first shot in a duel and, after the round, confess a harmless gaming fail to your squad",
+    "de": "Verfehlst du den ersten Schuss im Duell, beichte deinem Team nach der Runde einen harmlosen Gaming-Fail"
+  },
+  {
+    "id": "every-time-you-win-a-round",
+    "category": "party",
+    "tier": 1,
+    "en": "After a win, invent a grand title for yourself and invite your willing party to toast it",
+    "de": "Erfinde nach einem Sieg einen pompösen Titel für dich und lade deine einverstandene Gruppe zum Toast darauf ein"
+  },
+  {
+    "id": "headshots-make-the-dead-drink",
+    "category": "party",
+    "tier": 1,
+    "en": "After your first headshot this round, dedicate a toast to the teammate who died last",
+    "de": "Widme nach deinem ersten Headshot dieser Runde dem zuletzt gestorbenen Mitspieler einen Toast"
+  },
+  {
+    "id": "losing-to-a-pistol",
+    "category": "party",
+    "tier": 1,
+    "en": "Lose a 1v1 to a pistol and deliver a one-sentence resignation speech to your squad",
+    "de": "Verlierst du ein 1v1 gegen eine Pistole, halte deinem Team eine Rücktrittsrede aus einem Satz"
+  },
+  {
+    "id": "no-running-from-duels",
+    "category": "party",
+    "tier": 1,
+    "en": "If you retreat from a duel, give it a ridiculous tactical codename after the round",
+    "de": "Ziehst du dich aus einem Duell zurück, gib dem Rückzug nach der Runde einen lächerlichen taktischen Codenamen"
+  },
+  {
+    "id": "site-take-without-you",
+    "category": "party",
+    "tier": 1,
+    "en": "If your squad takes site without you, introduce yourself as their absent manager after the round",
+    "de": "Nimmt dein Team den Spot ohne dich ein, stelle dich nach der Runde als sein abwesender Manager vor"
+  },
+  {
+    "id": "sorry-costs-a-drink",
+    "category": "party",
+    "tier": 1,
+    "en": "Replace your first unnecessary “sorry” each round with a dramatic “my lawyer will contact you”",
+    "de": "Ersetze dein erstes unnötiges „Sorry“ jeder Runde durch ein dramatisches „Mein Anwalt meldet sich bei dir“"
+  },
+  {
+    "id": "spike-is-your-date",
+    "category": "edate",
+    "tier": 1,
+    "en": "When carrying the spike, give it a pet name and promise it a good evening before planting",
+    "de": "Gib dem Spike beim Tragen einen Kosenamen und versprich ihm vor dem Plant einen schönen Abend"
+  },
+  {
+    "id": "take-a-drink-every-time-somebody",
+    "category": "party",
+    "tier": 1,
+    "en": "If an enemy mentions your agent in all chat, read it to your party as fan mail once after the round",
+    "de": "Erwähnt ein Gegner deinen Agenten im All-Chat, lies es deiner Gruppe nach der Runde einmal als Fanpost vor"
+  },
+  {
+    "id": "talking-over-people-costs-a-drink",
+    "category": "party",
+    "tier": 1,
+    "en": "Talk over a teammate and, after the round, apologise like an overly formal customer-service agent",
+    "de": "Fällst du einem Mitspieler ins Wort, entschuldige dich nach der Runde wie ein übertrieben förmlicher Kundenberater"
+  },
+  {
+    "id": "teamflash-costs-two",
+    "category": "party",
+    "tier": 1,
+    "en": "After a teamflash, apologise once after the round and offer the teammate a fictional refund",
+    "de": "Entschuldige dich nach einer Teamflash einmal am Rundenende und biete dem Mitspieler eine erfundene Erstattung an"
+  },
+  {
+    "id": "top-frag-picks-a-victim",
+    "category": "party",
+    "tier": 1,
+    "en": "If you lead your squad’s scoreboard after the round, choose a willing teammate to give your victory speech",
+    "de": "Führst du nach der Runde das Scoreboard deines Teams an, wähle einen einverstandenen Mitspieler für deine Siegesrede"
+  },
+  {
+    "id": "wasted-ultimate-costs-an-apology",
+    "category": "party",
+    "tier": 1,
+    "en": "If an ultimate achieves nothing, give your squad a one-sentence press statement after the round",
+    "de": "Bringt deine Ultimate nichts, gib deinem Team nach der Runde eine Pressemitteilung aus einem Satz"
+  },
+  {
+    "id": "wasted-utility-costs-a-sip",
+    "category": "party",
+    "tier": 1,
+    "en": "If your utility helps nobody, explain it to your squad as modern art after the round",
+    "de": "Hilft deine Utility niemandem, erkläre sie deinem Team nach der Runde als moderne Kunst"
+  },
+  {
+    "id": "whenever-you-whiff-a-full-magazine",
+    "category": "party",
+    "tier": 1,
+    "en": "Whiff a full magazine and read its fictional obituary to the squad after the round",
+    "de": "Verfehlst du ein volles Magazin, lies deinem Team nach der Runde seine erfundene Todesanzeige vor"
+  },
+  {
+    "id": "you-may-not-use-the-word",
+    "category": "party",
+    "tier": 1,
+    "en": "Replace casual “no” with “objection, your honour” this round; clear refusals and urgent callouts stay normal",
+    "de": "Ersetze beiläufiges „Nein“ diese Runde durch „Einspruch, euer Ehren“; klare Ablehnungen und dringende Callouts bleiben normal"
+  },
+  {
+    "id": "your-agent-is-now-your-ex",
+    "category": "party",
+    "tier": 1,
+    "en": "Your agent is now your ex, so talk to and about them the entire match",
+    "de": "Dein Agent ist ab jetzt dein Ex, rede das ganze Match mit ihm und über ihn"
+  },
+  {
+    "id": "confess-an-embarrassing-secret-in-voice",
+    "category": "party",
+    "tier": 2,
+    "en": "After a lost round, share one harmless embarrassing gaming story; invent one if you prefer",
+    "de": "Erzähl nach einer verlorenen Runde eine harmlose peinliche Gaming-Geschichte; erfinde eine, wenn du möchtest"
+  },
+  {
+    "id": "every-loss-is-a-breakup",
+    "category": "edate",
+    "tier": 2,
+    "en": "Take every lost round like a breakup: long sigh, dramatic silence, then one very sad sentence",
+    "de": "Nimm jede verlorene Runde wie eine Trennung: langer Seufzer, dramatische Stille, ein sehr trauriger Satz"
+  },
+  {
+    "id": "explain-your-riot-name",
+    "category": "party",
+    "tier": 2,
+    "en": "Explain in voice what your Riot name actually stands for, no lying",
+    "de": "Erklär im Voice, wofür dein Riot-Name wirklich steht, und lüg nicht"
+  },
+  {
+    "id": "knifed-costs-a-story",
+    "category": "party",
+    "tier": 2,
+    "en": "Every time a knife kills you, you owe the squad an embarrassing story",
+    "de": "Jedes Mal, wenn dich ein Messer tötet, schuldest du der Truppe eine peinliche Geschichte"
+  },
+  {
+    "id": "one-honest-question-per-lost-round",
+    "category": "party",
+    "tier": 2,
+    "en": "After a lost round, answer one harmless question from your squad, or pass and invent an agent secret",
+    "de": "Beantworte nach einer verlorenen Runde eine harmlose Teamfrage oder passe und erfinde ein Agentengeheimnis"
+  },
+  {
+    "id": "rate-the-enemy-picks",
+    "category": "party",
+    "tier": 2,
+    "en": "Rate the enemy agent picks out loud like profiles on a dating app",
+    "de": "Bewerte die gegnerischen Agentenpicks laut wie Profile in einer Dating-App"
+  },
+  {
+    "id": "read-your-own-scoreboard",
+    "category": "party",
+    "tier": 2,
+    "en": "Read your kills, deaths and assists to your party after the round like financial results",
+    "de": "Lies deiner Gruppe nach der Runde deine Kills, Tode und Assists wie einen Finanzbericht vor"
+  },
+  {
+    "id": "screenshot-your-worst-death",
+    "category": "party",
+    "tier": 2,
+    "en": "After the round, describe your worst death as a dramatic freeze-frame caption to your squad",
+    "de": "Beschreibe deinem Team nach der Runde deinen schlimmsten Tod als dramatische Bildunterschrift für ein Standbild"
+  },
+  {
+    "id": "squad-picks-your-nickname",
+    "category": "party",
+    "tier": 2,
+    "en": "Agree on a silly nickname with your squad during the buy phase and use it for this round",
+    "de": "Einige dich in der Kaufphase mit deinem Team auf einen albernen Spitznamen und nutze ihn diese Runde"
+  },
+  {
+    "id": "squad-renames-you",
+    "category": "party",
+    "tier": 2,
+    "en": "During the buy phase, let your squad suggest a nickname you like and introduce yourself with it",
+    "de": "Lass dein Team in der Kaufphase einen Spitznamen vorschlagen, der dir gefällt, und stelle dich damit vor"
+  },
+  {
+    "id": "tell-your-team-who-your-celebrity",
+    "category": "party",
+    "tier": 2,
+    "en": "Tell your team who your celebrity crush is after every death, and never repeat a name",
+    "de": "Nenne nach jedem Tod einen Promi-Schwarm und wiederhole niemals einen Namen"
+  },
+  {
+    "id": "uncomfortable-thank-you",
+    "category": "party",
+    "tier": 2,
+    "en": "Thank everybody who drops you a weapon in the most uncomfortable way you can manage",
+    "de": "Bedanke dich bei jedem, der dir eine Waffe zuwirft, auf die unangenehmste Art, die du hinbekommst"
+  },
+  {
+    "id": "voice-message-apology",
+    "category": "party",
+    "tier": 2,
+    "en": "After the round, deliver a five-second live voice note to your party apologising seriously for your last whiff",
+    "de": "Halte deiner Gruppe nach der Runde eine fünfsekündige Live-Sprachnachricht, die deinen letzten Whiff ernsthaft entschuldigt"
+  },
+  {
+    "id": "worst-moment-last-match",
+    "category": "party",
+    "tier": 2,
+    "en": "Tell the squad about your most embarrassing moment from the last match",
+    "de": "Erzähl dem Team deinen peinlichsten Moment aus dem letzten Match"
+  },
+  {
+    "id": "you-must-describe-your-positioning-as",
+    "category": "party",
+    "tier": 2,
+    "en": "Call out enemy positions as if you were describing a very awkward first date",
+    "de": "Kommentiere jede Gegnerposition, als wäre sie ein sehr unangenehmes erstes Date"
+  },
+  {
+    "id": "your-microphone-is-now-a-confession",
+    "category": "party",
+    "tier": 2,
+    "en": "After a death, confess one harmless gaming habit to your party, or invent one for your agent",
+    "de": "Beichte deiner Gruppe nach einem Tod eine harmlose Gaming-Angewohnheit oder erfinde eine für deinen Agenten"
+  },
+  {
+    "id": "ask-for-the-duo",
+    "category": "edate",
+    "tier": 3,
+    "en": "After the round, ask a willing party member in your softest voice whether they will be your duo",
+    "de": "Frag nach der Runde ein einverstandenes Gruppenmitglied mit sanfter Stimme, ob es dein Duo sein möchte"
+  },
+  {
+    "id": "compliment-before-buy",
+    "category": "edate",
+    "tier": 3,
+    "en": "Give one teammate an honest compliment before every buy",
+    "de": "Sag vor jedem Buy einer Person im Team ein ehrliches Kompliment"
+  },
+  {
+    "id": "dance-before-the-plant",
+    "category": "edate",
+    "tier": 3,
+    "en": "While carrying the spike during buy phase, ask your willing duo for an imaginary victory dance",
+    "de": "Frag dein einverstandenes Duo beim Spike-Tragen in der Kaufphase nach einem erfundenen Siegestanz"
+  },
+  {
+    "id": "declare-your-love",
+    "category": "party",
+    "tier": 3,
+    "en": "During buy phase, give a willing party member an absurdly romantic declaration of love",
+    "de": "Gib einem einverstandenen Gruppenmitglied in der Kaufphase eine absurd romantische Liebeserklärung"
+  },
+  {
+    "id": "dedicate-the-clutch",
+    "category": "edate",
+    "tier": 3,
+    "en": "Before every clutch, say out loud which teammate you are winning it for, always the same one",
+    "de": "Sag vor jedem Clutch laut, für welchen Teammate du ihn gewinnst, immer für denselben"
+  },
+  {
+    "id": "every-ability-you-cast-must-be",
+    "category": "party",
+    "tier": 3,
+    "en": "Every ability you cast must be announced with a pickup line",
+    "de": "Jede Fähigkeit, die du einsetzt, musst du mit einem Anmachspruch ankündigen"
+  },
+  {
+    "id": "every-time-an-enemy-kills-you",
+    "category": "party",
+    "tier": 3,
+    "en": "After a death, tell your party you have fallen for your killer’s aim in one melodramatic sentence",
+    "de": "Sag deiner Gruppe nach einem Tod in einem melodramatischen Satz, dass du dich ins Aim deines Killers verliebt hast"
+  },
+  {
+    "id": "everything-is-a-compliment",
+    "category": "edate",
+    "tier": 3,
+    "en": "After the round, reinterpret one neutral callout from your squad as a personal compliment and thank them",
+    "de": "Deute nach der Runde einen neutralen Team-Callout als persönliches Kompliment um und bedanke dich dafür"
+  },
+  {
+    "id": "explain-your-saved-utility",
+    "category": "edate",
+    "tier": 3,
+    "en": "If you die with unused utility, tell your party who you were saving it for; do not deliberately waste it",
+    "de": "Stirbst du mit ungenutzter Utility, erzähl deiner Gruppe, für wen du sie gespart hast; verschwende sie nicht absichtlich"
+  },
+  {
+    "id": "favourite-voice-in-the-call",
+    "category": "edate",
+    "tier": 3,
+    "en": "Reveal whose voice in the call you like hearing most, and say why",
+    "de": "Verrat, wessen Stimme im Voice du am liebsten hörst, und sag warum"
+  },
+  {
+    "id": "first-impression-reveal",
+    "category": "edate",
+    "tier": 3,
+    "en": "During buy phase, tell one willing party member your friendly first impression of their voice",
+    "de": "Sag einem einverstandenen Gruppenmitglied in der Kaufphase deinen freundlichen ersten Eindruck von seiner Stimme"
+  },
+  {
+    "id": "flirt-with-the-enemy-you-just",
+    "category": "party",
+    "tier": 3,
+    "en": "After a kill, describe the duel to your consenting party as a cheesy one-sentence flirt",
+    "de": "Beschreibe deiner einverstandenen Gruppe nach einem Kill das Duell als kitschigen Flirt aus einem Satz"
+  },
+  {
+    "id": "gift-with-a-speech",
+    "category": "edate",
+    "tier": 3,
+    "en": "During buy phase, offer your willing duo an affordable gun from their loadout with a tiny romantic speech",
+    "de": "Biete deinem einverstandenen Duo in der Kaufphase eine bezahlbare Waffe aus seinem Loadout mit einer kleinen romantischen Ansprache an"
+  },
+  {
+    "id": "hype-your-duo",
+    "category": "edate",
+    "tier": 3,
+    "en": "Every kill your duo gets, hype it in voice like it was the play of the year",
+    "de": "Feiere jeden Kill deines Duos im Voice, als wäre es das Play des Jahres"
+  },
+  {
+    "id": "innuendo-only",
+    "category": "party",
+    "tier": 3,
+    "en": "Say everything with a double meaning this round, never straight",
+    "de": "Sag in dieser Runde alles zweideutig, nie direkt"
+  },
+  {
+    "id": "jealous-of-the-trade",
+    "category": "edate",
+    "tier": 3,
+    "en": "If someone else trades your duo, deliver one mock-jealous line after the round, then thank them",
+    "de": "Tradet jemand anders dein Duo, sage nach der Runde einen gespielt eifersüchtigen Satz und bedanke dich danach"
+  },
+  {
+    "id": "losing-a-1v1-means-you-compliment",
+    "category": "party",
+    "tier": 3,
+    "en": "After losing a 1v1, praise the enemy’s aim to your party as if writing a very cheesy love letter",
+    "de": "Lobe nach einem verlorenen 1v1 das gegnerische Aim vor deiner Gruppe wie in einem sehr kitschigen Liebesbrief"
+  },
+  {
+    "id": "matching-set",
+    "category": "edate",
+    "tier": 3,
+    "en": "With a willing duo, invent a matching couple nickname during buy phase and use it this round",
+    "de": "Erfinde mit einem einverstandenen Duo in der Kaufphase einen gemeinsamen Pärchen-Spitznamen und nutze ihn diese Runde"
+  },
+  {
+    "id": "octave-drop",
+    "category": "edate",
+    "tier": 3,
+    "en": "Give your first buy-phase greeting in your deepest comfortable voice, then return to clear callouts",
+    "de": "Sprich deine erste Begrüßung der Kaufphase mit deiner tiefsten angenehmen Stimme und gib danach klare Callouts"
+  },
+  {
+    "id": "permission-to-buy",
+    "category": "edate",
+    "tier": 3,
+    "en": "Ask your willing duo to pick between two affordable allowed buys; choose yourself after five seconds",
+    "de": "Lass dein einverstandenes Duo zwischen zwei bezahlbaren erlaubten Käufen wählen; entscheide nach fünf Sekunden selbst"
+  },
+  {
+    "id": "pet-names-only",
+    "category": "edate",
+    "tier": 3,
+    "en": "Use agreed pet names for willing party members this round; keep agent names for urgent callouts",
+    "de": "Nutze diese Runde vereinbarte Kosenamen für einverstandene Gruppenmitglieder; bei dringenden Callouts nutze Agentennamen"
+  },
+  {
+    "id": "pocket-devotion",
+    "category": "edate",
+    "tier": 3,
+    "en": "Pick a willing duo and prioritise one useful trade or utility combo with them without abandoning the objective",
+    "de": "Wähle ein einverstandenes Duo und priorisiere einen sinnvollen Trade oder Utility-Combo, ohne das Spielziel aufzugeben"
+  },
+  {
+    "id": "rate-the-voice",
+    "category": "edate",
+    "tier": 3,
+    "en": "After the round, give a willing party member’s voice a ridiculous award instead of a numerical rating",
+    "de": "Verleihe nach der Runde der Stimme eines einverstandenen Gruppenmitglieds einen absurden Preis statt einer Zahlenwertung"
+  },
+  {
+    "id": "relationship-status-update",
+    "category": "edate",
+    "tier": 3,
+    "en": "After the round, announce the status of your fictional relationship with a willing duo in one sentence",
+    "de": "Verkünde nach der Runde in einem Satz den Stand deiner erfundenen Beziehung mit einem einverstandenen Duo"
+  },
+  {
+    "id": "serenade-the-round",
+    "category": "edate",
+    "tier": 3,
+    "en": "During buy phase, sing a two-second serenade to a willing party member, then play normally",
+    "de": "Singe einem einverstandenen Gruppenmitglied in der Kaufphase ein zweisekündiges Ständchen und spiele danach normal"
+  },
+  {
+    "id": "stay-with-me-next-round",
+    "category": "edate",
+    "tier": 3,
+    "en": "During buy phase, dramatically invite a willing teammate to duo with you this round; accept their answer",
+    "de": "Lade in der Kaufphase einen einverstandenen Mitspieler dramatisch zum Duo dieser Runde ein; akzeptiere seine Antwort"
+  },
+  {
+    "id": "two-truths-one-lie",
+    "category": "edate",
+    "tier": 3,
+    "en": "After a death, tell your party two harmless gaming truths and one lie; let them guess during buy phase",
+    "de": "Erzähl deiner Gruppe nach einem Tod zwei harmlose Gaming-Wahrheiten und eine Lüge; lass sie in der Kaufphase raten"
+  },
+  {
+    "id": "whenever-you-get-traded-thank-your",
+    "category": "party",
+    "tier": 3,
+    "en": "Whenever you get traded, thank your teammate as if they had proposed to you",
+    "de": "Wenn dein Tod gerächt wird, bedanke dich bei deinem Mitspieler wie bei einem Heiratsantrag"
+  },
+  {
+    "id": "which-agent-is-your-type",
+    "category": "edate",
+    "tier": 3,
+    "en": "After your first death, reveal which agent in this game would be your type",
+    "de": "Verrat nach deinem ersten Tod, welcher Agent im Spiel dein Typ wäre"
+  },
+  {
+    "id": "who-were-you-impressing",
+    "category": "edate",
+    "tier": 3,
+    "en": "Every time you die, confess in voice which teammate you were trying to impress",
+    "de": "Sag nach jedem Tod im Voice, welchen Teammate du gerade beeindrucken wolltest"
+  },
+  {
+    "id": "would-you-rather-per-death",
+    "category": "edate",
+    "tier": 3,
+    "en": "After a death, answer one harmless would-you-rather from your party; passing is allowed",
+    "de": "Beantworte nach einem Tod eine harmlose „Würdest du eher“-Frage deiner Gruppe; Passen ist erlaubt"
+  },
+  {
+    "id": "you-have-to-end-every-sentence",
+    "category": "party",
+    "tier": 3,
+    "en": "End every sentence in voice with an audible kiss noise",
+    "de": "Beende jeden Satz im Voice mit einem hörbaren Kussgeräusch"
+  },
+  {
+    "id": "you-may-only-compliment-your-teammates",
+    "category": "party",
+    "tier": 3,
+    "en": "You may only compliment your teammates in the sleaziest voice you can manage",
+    "de": "Du darfst deine Mitspieler ausschließlich mit der anzüglichsten Stimme loben, die du hinbekommst"
+  },
+  {
+    "id": "you-may-only-speak-in-exaggerated",
+    "category": "party",
+    "tier": 3,
+    "en": "Add an exaggerated compliment to your first callout each round; urgent information comes first",
+    "de": "Ergänze deinen ersten Callout jeder Runde um ein übertriebenes Kompliment; dringende Infos kommen zuerst"
+  },
+  {
+    "id": "call-every-gunfight-like-a-badly",
+    "category": "party",
+    "tier": 4,
+    "en": "Commentate every gunfight like a badly written erotic novel",
+    "de": "Kommentiere jedes Feuergefecht wie einen schlecht geschriebenen Erotikroman"
+  },
+  {
+    "id": "every-callout-has-to-be-delivered",
+    "category": "party",
+    "tier": 4,
+    "en": "Every callout has to be delivered in the voice of a phone sex hotline",
+    "de": "Jede Ansage muss mit der Stimme einer Telefonsex-Hotline gesprochen werden"
+  },
+  {
+    "id": "every-kill-has-to-be-celebrated",
+    "category": "party",
+    "tier": 4,
+    "en": "Celebrate your first kill with a brief suggestive sigh in consenting party voice, at normal volume",
+    "de": "Feiere deinen ersten Kill mit einem kurzen anzüglichen Seufzer im einverstandenen Gruppen-Voice, bei normaler Lautstärke"
+  },
+  {
+    "id": "every-reload-has-to-be-accompanied",
+    "category": "party",
+    "tier": 4,
+    "en": "Every reload has to be accompanied by an unnecessarily suggestive sound",
+    "de": "Jeder Nachladevorgang muss von einem unnötig anzüglichen Geräusch begleitet werden"
+  },
+  {
+    "id": "how-hard-would-you-hug",
+    "category": "edate",
+    "tier": 4,
+    "en": "After every trade, say out loud how hard you would hug that person right now",
+    "de": "Sag nach jedem Trade laut, wie fest du die Person jetzt umarmen würdest"
+  },
+  {
+    "id": "lan-seating-plan",
+    "category": "edate",
+    "tier": 4,
+    "en": "Tell every teammate how close you would sit next to them at a LAN",
+    "de": "Sag jedem im Team, wie nah du dich bei einer LAN neben ihn setzen würdest"
+  },
+  {
+    "id": "one-layer-off",
+    "category": "party",
+    "tier": 4,
+    "en": "After a lost round, optionally remove one accessory such as a cap, or give a dramatic fashion critique instead",
+    "de": "Lege nach einer verlorenen Runde freiwillig ein Accessoire wie eine Kappe ab oder gib stattdessen dramatische Modekritik"
+  },
+  {
+    "id": "same-room-first-words",
+    "category": "edate",
+    "tier": 4,
+    "en": "Tell your duo what you would say first if the two of you sat in the same room",
+    "de": "Sag deinem Duo, was du zuerst sagen würdest, wenn ihr beide im selben Raum sitzt"
+  },
+  {
+    "id": "whisper-only-round",
+    "category": "party",
+    "tier": 4,
+    "en": "Whisper your first buy-phase sentence to your consenting party; keep combat callouts audible",
+    "de": "Flüstere deiner einverstandenen Gruppe den ersten Satz der Kaufphase zu; Kampf-Callouts bleiben hörbar"
+  },
+  {
+    "id": "you-are-only-allowed-to-breathe",
+    "category": "party",
+    "tier": 4,
+    "en": "Before planting, tell your consenting party “this is getting serious” in a dramatic breathy voice",
+    "de": "Sag deiner einverstandenen Gruppe vor dem Plant mit dramatisch gehauchter Stimme „Jetzt wird es ernst“"
+  },
+  {
+    "id": "dating-profile-agent",
+    "category": "party",
+    "tier": 2,
+    "en": "During buy phase, pitch your agent’s dating profile in one sentence, including one absurd red flag",
+    "de": "Präsentiere in der Kaufphase das Dating-Profil deines Agenten in einem Satz samt einer absurden Red Flag"
+  },
+  {
+    "id": "duo-anniversary",
+    "category": "edate",
+    "tier": 3,
+    "en": "With a willing duo, invent an anniversary for your last successful trade and celebrate it during buy phase",
+    "de": "Erfinde mit einem einverstandenen Duo einen Jahrestag für euren letzten gelungenen Trade und feiere ihn in der Kaufphase"
+  },
+  {
+    "id": "dramatic-agent-diary",
+    "category": "party",
+    "tier": 2,
+    "en": "After the round, read a fictional one-sentence diary entry from your agent about that round",
+    "de": "Lies nach der Runde einen erfundenen Tagebucheintrag deines Agenten über diese Runde vor, genau einen Satz"
+  },
+  {
+    "id": "weapon-breakup-letter",
+    "category": "party",
+    "tier": 3,
+    "en": "After your first missed duel, give your gun a two-sentence breakup speech once the round ends",
+    "de": "Halte deiner Waffe nach dem ersten verlorenen Duell am Rundenende eine Trennungsrede aus zwei Sätzen"
+  },
+  {
+    "id": "spicy-utility-advert",
+    "category": "party",
+    "tier": 4,
+    "en": "During buy phase, advertise one allowed ability as a cheesy late-night romance product to your consenting party",
+    "de": "Bewirb in der Kaufphase eine erlaubte Fähigkeit bei deiner einverstandenen Gruppe als kitschiges nächtliches Romantikprodukt"
+  },
+  {
+    "id": "duo-movie-title",
+    "category": "edate",
+    "tier": 3,
+    "en": "After the round, give your play with a willing duo the title of an imaginary romantic comedy",
+    "de": "Gib nach der Runde deinem Play mit einem einverstandenen Duo den Titel einer erfundenen romantischen Komödie"
+  }
+]
