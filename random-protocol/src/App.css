@@ -535,6 +535,7 @@ main { min-height: 100vh; padding-bottom: 64px; }
   background: linear-gradient(135deg, rgba(18,29,40,.82), rgba(11,18,26,.72));
 }
 .section-head { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.section-head h2:focus { outline: 0; }
 .section-head h2 {
   flex: 0 1 auto;
   min-width: 0;
@@ -585,6 +586,8 @@ main { min-height: 100vh; padding-bottom: 64px; }
   box-shadow: 0 30px 70px rgba(0,0,0,.5);
   animation: name-rise 200ms cubic-bezier(.2,.8,.3,1) both;
 }
+/* Focus rests here while no choice is made yet; the buttons keep their ring. */
+.name-dialog:focus { outline: 0; }
 .name-dialog::before {
   position: absolute;
   top: 0;

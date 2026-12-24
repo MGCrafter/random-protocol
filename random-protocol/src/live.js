@@ -2,6 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { liveStateFingerprint, sanitizeLiveState, sanitizeMemberName, sanitizeRoster } from './liveState.js'
 
 const RECONNECT_MS = 2500
+// How long a member with nothing new lets the others speak first in a room that
+// lost its squad. Everybody reconnects in step, so this only has to outlast the
+// spread between them.
+const YIELD_MS = 1500
 
 export function createRoomCode() {
   const values = new Uint32Array(2)
@@ -10,9 +14,13 @@ export function createRoomCode() {
   return raw.replace(/[^a-z0-9]/g, '').slice(0, 8).padEnd(8, '0')
 }
 
-export function liveSocketUrl(room) {
+/** `seat` is what a member held before the connection dropped, if anything. */
+export function liveSocketUrl(room, seat = null) {
   const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
-  return `${protocol}//${window.location.host}/ws?room=${encodeURIComponent(room)}`
+  const query = new URLSearchParams({ room })
+  if (seat?.token) query.set('resume', seat.token)
+  if (seat) query.set('slot', String(seat.slot ?? 'none'))
+  return `${protocol}//${window.location.host}/ws?${query}`
 }
 
 /**
@@ -32,7 +40,9 @@ async function diagnoseFailure() {
 
 /**
  * Mirrors one squad state across everybody holding the same room link.
- * Any member may roll; the newest payload wins and is echoed to the rest.
+ * Any member may roll; the newest payload wins and is echoed to the rest. Its
+ * sender gets an acknowledgement instead, which is what puts two rolls made at
+ * the same moment into one order everybody agrees on.
  *
  * The room also tracks who is in it: every member joins under a name and the
  * server hands them one of the five cards, so a card carries the person sitting
@@ -58,6 +68,18 @@ export function useLiveRoom(room, state, onRemoteState, username) {
   const probedRef = useRef(false)
   const socketRef = useRef(null)
   const syncedRef = useRef('')
+  // Squads sent but not acknowledged yet, oldest first, and the last one the
+  // room is known to have held. The latter outlives a dropped connection: it
+  // tells a roll made offline from a squad that merely went stale.
+  const pendingRef = useRef([])
+  const confirmedRef = useRef('')
+  // Squads whose answer a dropped connection swallowed. Finding one of them in
+  // the room means it did arrive, and that nobody else has been there since.
+  const unansweredRef = useRef([])
+  // Squads received but not settled on the screen yet. See the sending effect.
+  const arrivedRef = useRef(new Set())
+  const selfIdRef = useRef(null)
+  const seatRef = useRef(null)
   const stateRef = useRef(state)
   const remoteRef = useRef(onRemoteState)
   const nameRef = useRef(username)
@@ -97,6 +119,7 @@ export function useLiveRoom(room, state, onRemoteState, username) {
 
     let disposed = false
     let retryTimer = null
+    let yieldTimer = null
 
     const connect = () => {
       if (disposed) return
@@ -104,7 +127,7 @@ export function useLiveRoom(room, state, onRemoteState, username) {
 
       let socket
       try {
-        socket = new WebSocket(liveSocketUrl(room))
+        socket = new WebSocket(liveSocketUrl(room, seatRef.current))
       } catch {
         setStatus('offline')
         probeOnce()
@@ -116,6 +139,9 @@ export function useLiveRoom(room, state, onRemoteState, username) {
       socket.onopen = () => {
         if (disposed) return
         syncedRef.current = ''
+        unansweredRef.current.push(...pendingRef.current)
+        pendingRef.current = []
+        arrivedRef.current.clear()
         probedRef.current = false
         setAdopted(false)
         forgetSwaps()
@@ -136,11 +162,20 @@ export function useLiveRoom(room, state, onRemoteState, username) {
         if (typeof payload?.clients === 'number') setPeers(payload.clients)
 
         if (payload?.type === 'welcome') {
-          setSelfId(typeof payload.id === 'string' ? payload.id : null)
+          selfIdRef.current = typeof payload.id === 'string' ? payload.id : null
+          seatRef.current = { token: payload.token, slot: payload.slot }
+          setSelfId(selfIdRef.current)
           return
         }
         if (payload?.type === 'roster') {
-          setRoster(sanitizeRoster(payload.members))
+          const members = sanitizeRoster(payload.members)
+          const self = members.find((member) => member.id === selfIdRef.current)
+          if (self) seatRef.current = { ...seatRef.current, slot: self.slot }
+          setRoster(members)
+          return
+        }
+        if (payload?.type === 'ack') {
+          confirmedRef.current = pendingRef.current.shift() ?? confirmedRef.current
           return
         }
         if (payload?.type === 'swap') {
@@ -164,15 +199,31 @@ export function useLiveRoom(room, state, onRemoteState, username) {
         if (payload?.type === 'presence') return
         // An empty room has no squad to adopt, so this member's own roll is the
         // one it starts from — which makes it safe to send.
+        // After a server restart that holds for everybody at once, so whoever
+        // rolled in the meantime goes first and the rest only fill the silence.
         if (payload?.type === 'empty') {
-          setAdopted(true)
+          const unchanged = liveStateFingerprint(stateRef.current) === confirmedRef.current
+          if (unchanged) yieldTimer = window.setTimeout(() => setAdopted(true), YIELD_MS)
+          else setAdopted(true)
           return
         }
         if (payload?.type === 'sync' || payload?.type === 'state') {
           const incoming = sanitizeLiveState(payload.state)
           if (!incoming) return
-          syncedRef.current = liveStateFingerprint(incoming)
-          remoteRef.current?.(incoming)
+          // The room took this one in before the squad still on its way there,
+          // and keeps whichever came last — so it is already out of date.
+          if (pendingRef.current.length) return
+          const held = liveStateFingerprint(incoming)
+          // Nobody touched the room since this member lost it, so what was
+          // rolled in the meantime is the newest squad and goes out next.
+          const keepOwn = payload.type === 'sync'
+            && (held === confirmedRef.current || unansweredRef.current.includes(held))
+          window.clearTimeout(yieldTimer)
+          syncedRef.current = held
+          confirmedRef.current = held
+          unansweredRef.current = []
+          arrivedRef.current.add(held)
+          if (!keepOwn) remoteRef.current?.(incoming)
           setAdopted(true)
         }
       }
@@ -180,6 +231,7 @@ export function useLiveRoom(room, state, onRemoteState, username) {
       socket.onclose = () => {
         if (disposed) return
         socketRef.current = null
+        window.clearTimeout(yieldTimer)
         setStatus('offline')
         setPeers(0)
         setRoster([])
@@ -198,9 +250,16 @@ export function useLiveRoom(room, state, onRemoteState, username) {
     return () => {
       disposed = true
       window.clearTimeout(retryTimer)
+      window.clearTimeout(yieldTimer)
       const socket = socketRef.current
       socketRef.current = null
       syncedRef.current = ''
+      pendingRef.current = []
+      unansweredRef.current = []
+      arrivedRef.current = new Set()
+      confirmedRef.current = ''
+      selfIdRef.current = null
+      seatRef.current = null
       if (socket) {
         socket.onclose = null
         socket.close()
@@ -225,9 +284,16 @@ export function useLiveRoom(room, state, onRemoteState, username) {
     // the local squad, and the server hands that squad to the people already
     // playing. Nothing leaves here until the room has had its say.
     if (!adopted) return
-    if (!fingerprint || fingerprint === syncedRef.current) return
+    if (!fingerprint) return
+    // Two squads can arrive before React is done with the first. That first one
+    // still passes through here, and is no news to the room it came from.
+    const settled = fingerprint === syncedRef.current
+    if (!settled && arrivedRef.current.has(fingerprint)) return
+    arrivedRef.current.clear()
+    if (settled) return
 
     syncedRef.current = fingerprint
+    pendingRef.current.push(fingerprint)
     socket.send(JSON.stringify({ type: 'state', state: sanitizeLiveState(stateRef.current) }))
   }, [room, status, adopted, fingerprint])
 

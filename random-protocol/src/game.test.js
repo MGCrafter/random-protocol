@@ -35,10 +35,32 @@ describe('Random Protocol generation', () => {
     for (const mode of ['swift', 'unrated']) {
       const players = buildSquad(seeds, 5, mode)
       for (const player of players) {
-        expect(player.weapons[0].price).toBeLessThanOrEqual(MODE_BUDGETS[mode].pistol - 150)
-        expect(player.weapons[1].price + player.shield.price).toBeLessThanOrEqual(MODE_BUDGETS[mode].eco - 400)
+        expect(player.weapons[0].price).toBeLessThanOrEqual(MODE_BUDGETS[mode].pistol)
+        expect(player.weapons[1].price + player.shield.price)
+          .toBeLessThanOrEqual(MODE_BUDGETS[mode].eco - MODE_BUDGETS[mode].ecoReserve)
         expect(player.weapons[2].price + player.shield.price).toBeLessThanOrEqual(MODE_BUDGETS[mode].full - 400)
       }
+    }
+  })
+
+  // A weapon that is listed but filtered out everywhere is one nobody notices
+  // is missing: the Sheriff sat in the pool without ever coming up.
+  it('can roll every listed weapon in at least one mode', () => {
+    const rolled = new Set()
+    for (const mode of ['swift', 'unrated']) {
+      for (let index = 0; index < 1500; index += 1) {
+        for (const weapon of buildPlayer(0, `pool${index}`, mode).weapons) rolled.add(weapon.name)
+      }
+    }
+    expect(WEAPONS.map((weapon) => weapon.name).filter((name) => !rolled.has(name))).toEqual([])
+  })
+
+  it('keeps the eco buy inside the credits the page shows for a lost pistol round', () => {
+    const shown = Number(MODE_BUDGETS.unrated.reference[1][1].replace(/\D/g, ''))
+    expect(MODE_BUDGETS.unrated.eco).toBe(shown)
+    for (let index = 0; index < 1500; index += 1) {
+      const player = buildPlayer(0, `eco${index}`, 'unrated')
+      expect(player.weapons[1].price + player.shield.price).toBeLessThanOrEqual(shown)
     }
   })
 
@@ -115,6 +137,20 @@ describe('Random Protocol generation', () => {
       nsfw: false,
       room: null,
     })
+  })
+
+  // Cutting a name in the middle of an emoji leaves half a character behind,
+  // which encodeURIComponent refuses with an exception while the page renders.
+  it('survives a name whose limit falls inside an emoji', () => {
+    const long = `${'a'.repeat(23)}\u{1f600}`
+    const [parsed] = parseRollHash(`#s=a-b-c-d-e&n0=${encodeURIComponent(long)}`).names
+    expect(parsed).toBe('a'.repeat(23))
+    for (const name of [parsed, long, 'half \ud83d', '\ude00 half']) {
+      const hash = serializeRollHash({ seeds, mode: 'swift', count: 1, names: [name] })
+      expect(parseRollHash(hash).names[0].isWellFormed()).toBe(true)
+    }
+    const kept = `${'a'.repeat(22)}\u{1f600}`
+    expect(parseRollHash(serializeRollHash({ seeds, mode: 'swift', count: 1, names: [kept] })).names[0]).toBe(kept)
   })
 
   it('only mixes 18+ dares in when the switch is on, without touching the loadout', () => {

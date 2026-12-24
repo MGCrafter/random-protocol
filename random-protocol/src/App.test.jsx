@@ -74,6 +74,39 @@ describe('Random Protocol app', () => {
     }
   })
 
+  // The hash is where the squad and the room live, so a jump link that replaces
+  // it throws both away on the next reload.
+  it('jumps to a footer section without touching the shared roll in the URL', () => {
+    const scrolled = []
+    Element.prototype.scrollIntoView = function record() { scrolled.push(this.id) }
+    try {
+      render(<App initialLocale="en" />)
+      const before = window.location.hash
+      const entries = window.history.length
+      for (const [name, id] of [['How it works', 'how-heading'], ['Frequently asked questions', 'faq-heading']]) {
+        const proceed = fireEvent.click(screen.getByRole('link', { name }))
+        expect(proceed).toBe(false)
+        expect(document.activeElement.id).toBe(id)
+      }
+      // A modified click asks the browser for a new tab, not for a jump.
+      for (const modifier of ['ctrlKey', 'metaKey', 'shiftKey']) {
+        expect(fireEvent.click(screen.getByRole('link', { name: 'How it works' }), { [modifier]: true })).toBe(true)
+      }
+      window.history.replaceState(null, '', before)
+      expect(scrolled).toEqual(['how-heading', 'faq-heading'])
+      expect(window.location.hash).toBe(before)
+      expect(window.history.length).toBe(entries)
+    } finally {
+      delete Element.prototype.scrollIntoView
+    }
+  })
+
+  it('renders a shared link whose name limit falls inside an emoji', () => {
+    window.location.hash = `#s=a1-b2-c3-d4-e5&m=swift&p=2&l=en&n0=${encodeURIComponent(`${'a'.repeat(23)}\u{1f600}`)}`
+    render(<App />)
+    expect(document.querySelectorAll('.player-card')).toHaveLength(2)
+  })
+
   it('asks before joining a room reached by a new share hash', () => {
     render(<App initialLocale="en" />)
     act(() => {

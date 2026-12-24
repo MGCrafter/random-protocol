@@ -5,13 +5,27 @@ export const MAX_NAME_LENGTH = 24
 // The server caps a room at 25 sockets, so a longer roster can only be forged.
 export const MAX_ROSTER = 25
 
+/**
+ * Shortens a name without leaving half an emoji at the end. A lone surrogate is
+ * not a character: encodeURIComponent throws on it, and since the share link is
+ * built while rendering, one such name takes the whole page down.
+ */
+export function clipName(value) {
+  let clipped = ''
+  for (const character of value.replace(/\p{Cs}/gu, '')) {
+    if (clipped.length + character.length > MAX_NAME_LENGTH) break
+    clipped += character
+  }
+  return clipped
+}
+
 export function sanitizeLiveState(input) {
   if (!input || typeof input !== 'object') return null
   if (!Array.isArray(input.seeds) || input.seeds.length !== 5) return null
   if (!input.seeds.every((seed) => typeof seed === 'string' && /^[a-z0-9-]{1,16}$/i.test(seed))) return null
   if (!LIVE_MODES.includes(input.mode)) return null
 
-  const count = Number(input.count)
+  const { count } = input
   if (!Number.isInteger(count) || count < 1 || count > 5) return null
 
   return {
@@ -19,7 +33,7 @@ export function sanitizeLiveState(input) {
     mode: input.mode,
     count,
     names: Array.from({ length: 5 }, (_, index) =>
-      typeof input.names?.[index] === 'string' ? input.names[index].slice(0, MAX_NAME_LENGTH) : '',
+      typeof input.names?.[index] === 'string' ? clipName(input.names[index]) : '',
     ),
     nsfw: input.nsfw === true,
     // A lock is a promise to the room — "this card stays" — so it has to travel
@@ -40,11 +54,12 @@ export function liveStateFingerprint(state) {
  */
 export function sanitizeMemberName(value) {
   if (typeof value !== 'string') return ''
-  return value.replace(/\p{C}/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, MAX_NAME_LENGTH)
+  return clipName(value.replace(/\p{C}/gu, ' ').replace(/\s+/g, ' ').trim())
 }
 
 export function sanitizeSlot(value) {
-  if (value === null || value === undefined || value === '') return null
+  // Checked before converting: Number() throws on an object like {toString: 1}.
+  if (value === '' || (typeof value !== 'number' && typeof value !== 'string')) return null
   const slot = Number(value)
   return Number.isInteger(slot) && slot >= 0 && slot < MAX_SLOTS ? slot : null
 }

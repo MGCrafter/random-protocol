@@ -244,7 +244,7 @@ still fail, the proxy is dropping the upgrade. Anything else (`200`, `404`,
 `502`) means the request never reached the app. The page says the same thing in
 plain language under the roll rules when a session cannot connect.
 
-Pressing **Live** asks for a username and then creates a room code that is appended to the share link (`&r=…`). Everyone who opens that link is asked for a username too, and any member's roll, lock, squad size, mode or 18+ toggle is mirrored to the rest. Rooms live in memory only: they disappear when the last member leaves and are never persisted. Incoming payloads are validated on both ends, so a manipulated client cannot inject anything the app would not have rolled itself.
+Pressing **Live** asks for a username and then creates a room code that is appended to the share link (`&r=…`). Everyone who opens that link is asked for a username too, and any member's roll, lock, squad size, mode or 18+ toggle is mirrored to the rest. Rooms live in memory only: they disappear when the last member leaves and are never persisted. One address may hold 50 connections at a time, so that a single visitor cannot occupy every room; `MAX_CLIENTS_PER_IP` on the container changes that. The server charges it to the last entry of `X-Forwarded-For`, which is the visitor only while exactly one proxy sits in front — with a CDN before it, raise the limit. Incoming payloads are validated on both ends, so a manipulated client cannot inject anything the app would not have rolled itself.
 
 ### Adopting the room squad
 
@@ -263,6 +263,20 @@ so it has to travel with everything else; kept to one browser it is no promise
 at all, because the next person to roll never hears about it and wipes the card
 its owner had just kept. A payload from a client that predates shared locks
 simply carries none, and reads as five open cards.
+
+### One order for everybody
+
+The room keeps the last squad it received. The server passes it on to everybody
+else and answers its sender with an `ack`. Until that answer arrives, whatever
+the sender hears from the room was taken in earlier and is already replaced, so
+it is skipped. Two people rolling at the same moment therefore end up on the
+same squad.
+
+A roll made while the connection was down goes to the room once it is back, as
+long as the room still holds the squad it held before. If anybody changed
+something in the meantime, a lock included, the room wins. A server restart
+empties every room; whoever rolled during it goes first, and members with
+nothing new wait a moment before they hand in the old squad.
 
 ### Trading cards
 
@@ -294,6 +308,11 @@ on every screen in the room — marked **You** on your own. The rules:
 - Past the fifth member there is no card left to hand out and the session says
   so; those members still see and drive every roll.
 - Leaving frees the card immediately, and the next arrival gets it.
+- Coming back after a dropped connection returns the same card. The server hands
+  every member a token that only they see, and whoever presents it takes over
+  from the old connection, which may linger for up to a minute. If the old one
+  is already gone, the member asks for the card it held and gets it while free.
+  Somebody who was only watching comes back watching.
 
 Names travel on the room's own channel, not in the roll state, so two people
 typing at once cannot overwrite each other. The name is kept in `localStorage`
