@@ -843,8 +843,8 @@ function App({ initialLocale }) {
           <span className="brand-mark" />
           <div>
             <div className="brand-kicker">{t.kicker}</div>
-            <h1>Random Protocol</h1>
-            <p>{t.subtitle}</p>
+            <div className="brand-name">Random Protocol</div>
+            <h1>{t.heading}</h1>
           </div>
         </div>
 
