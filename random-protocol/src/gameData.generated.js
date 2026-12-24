@@ -9,12 +9,12 @@ export const AGENTS = [
     "abilities": [
       "Gravity Well",
       "Nova Pulse",
-      "Nebula  / Dissipate"
+      "Nebula"
     ],
     "abilitiesDe": [
       "Gravitationsbrunnen",
       "Nova-Impuls",
-      "Sternnebel/Zerstreuen"
+      "Sternnebel"
     ],
     "image": "/assets/agents/astra.png"
   },
@@ -163,6 +163,22 @@ export const AGENTS = [
     "image": "/assets/agents/harbor.png"
   },
   {
+    "name": "Hush",
+    "role": "Duelist",
+    "roleDe": "Duellant",
+    "abilities": [
+      "Flow",
+      "Flashbulb",
+      "Displacement"
+    ],
+    "abilitiesDe": [
+      "Flow",
+      "Blitzbirne",
+      "Verschiebung"
+    ],
+    "image": "/assets/agents/hush.png"
+  },
+  {
     "name": "Iso",
     "role": "Duelist",
     "roleDe": "Duellant",
@@ -172,7 +188,7 @@ export const AGENTS = [
       "Double Tap"
     ],
     "abilitiesDe": [
-      "Vorsichtsmaßnahme",
+      "Vorsichtsmassnahme",
       "Molekularblitz",
       "Dublette"
     ],
@@ -221,7 +237,7 @@ export const AGENTS = [
     ],
     "abilitiesDe": [
       "Nanoschwarm",
-      "Alarmbot",
+      "ALARMBOT",
       "Geschützturm"
     ],
     "image": "/assets/agents/killjoy.png"
@@ -460,7 +476,7 @@ export const AGENTS = [
       "GATECRASH"
     ],
     "abilitiesDe": [
-      "Finte",
+      "IMITATION",
       "Überrumpeln",
       "Überraschungsbesuch"
     ],
