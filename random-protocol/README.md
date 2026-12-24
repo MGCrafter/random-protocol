@@ -152,7 +152,9 @@ Run the quality checks again after refreshing the generated data.
 
 ## CapRover deployment
 
-Build a timestamped upload archive:
+CapRover deploys the `main` branch via a GitHub push webhook. Set **Captain Definition Path** to `./random-protocol/captain-definition`. CapRover 1.16 uses the directory containing that file as the Docker build context.
+
+For a manual deployment, run this from `random-protocol/` to build a timestamped upload archive:
 
 ```bash
 bash scripts/make_tarball.sh
