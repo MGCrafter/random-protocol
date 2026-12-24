@@ -16,7 +16,7 @@ function box({ left = 0, top = 0, width, height }) {
 function renderTour() {
   render(<>
     <div data-tour="card-actions" />
-    <Tour steps={[UI.en.tourSteps[3]]} t={UI.en} locale="en" onLocaleChange={() => {}} onClose={() => {}} />
+    <Tour steps={[UI.en.tourSteps.find((step) => step.id === 'cardActions')]} t={UI.en} locale="en" onLocaleChange={() => {}} onClose={() => {}} />
   </>)
   return screen.getByRole('dialog')
 }

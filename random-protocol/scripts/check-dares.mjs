@@ -28,7 +28,8 @@ try {
   process.exit(1)
 }
 
-// Only the 18+ table carries tiers; the standard pool has no intensity scale.
+// The 18+ table carries tiers, how far a dare goes; the standard pool carries
+// levels, how hard it is to play with.
 const TABLES = [
   { file: 'src/data/dares.json', tiers: false, pool: 'standard', categories: STANDARD_CATEGORIES },
   { file: 'src/data/dares-18plus.json', tiers: true, pool: 'adult', categories: ADULT_CATEGORIES },
@@ -101,6 +102,9 @@ function check({ file, tiers, pool, categories }) {
     }
     if (!tiers && entry.tier !== undefined) {
       findings.push(`${where}: the standard pool must not carry an adult intensity tier`)
+    }
+    if (!tiers && !TIERS.includes(entry.level)) {
+      findings.push(`${where}: level ${JSON.stringify(entry.level)} is outside 1-4`)
     }
 
     for (const [locale, value] of Object.entries({ en, de })) {

@@ -5,6 +5,9 @@ import path from 'node:path'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const publicDir = path.join(root, 'public', 'assets')
 const srcFile = path.join(root, 'src', 'gameData.generated.js')
+// The originals wait outside public/: whatever lies in there is shipped, and
+// they are 22 MB nobody would ever load.
+const portraitCache = path.join(root, 'node_modules', '.cache', 'random-protocol', 'portraits')
 
 const slug = (value) => value.toLowerCase().replaceAll('/', '-').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const fetchJson = async (url) => {
@@ -20,6 +23,7 @@ const download = async (url, destination) => {
 
 await mkdir(path.join(publicDir, 'agents'), { recursive: true })
 await mkdir(path.join(publicDir, 'weapons'), { recursive: true })
+await mkdir(portraitCache, { recursive: true })
 
 const [{ data: rawAgents }, { data: rawAgentsDe }, { data: rawWeapons }] = await Promise.all([
   fetchJson('https://valorant-api.com/v1/agents?isPlayableCharacter=true'),
@@ -45,7 +49,10 @@ const agents = rawAgents
       abilities: abilityNames(agent),
       abilitiesDe: germanAgent ? abilityNames(germanAgent) : abilityNames(agent),
       image: `/assets/agents/${file}`,
+      // Downloaded as PNG; optimize-assets.mjs turns it into the WebP named here.
+      portrait: `/assets/portraits/${file.replace('.png', '.webp')}`,
       source: agent.displayIcon,
+      portraitSource: agent.fullPortrait,
     }
   })
   .sort((a, b) => a.name.localeCompare(b.name))
@@ -79,12 +86,14 @@ const weapons = rawWeapons
 
 await Promise.all([
   ...agents.map((agent) => download(agent.source, path.join(publicDir, 'agents', path.basename(agent.image)))),
+  ...agents.map((agent) => download(agent.portraitSource, path.join(portraitCache, path.basename(agent.image)))),
   ...weapons.map((weapon) => download(weapon.source, path.join(publicDir, 'weapons', path.basename(weapon.image)))),
 ])
 
 const clean = (items) => items.map((item) => {
   const clone = { ...item }
   delete clone.source
+  delete clone.portraitSource
   return clone
 })
 const output = `// Generated from valorant-api.com by scripts/sync-assets.mjs.\n// Do not edit by hand; run npm run sync-assets.\n\nexport const AGENTS = ${JSON.stringify(clean(agents), null, 2)}\n\nexport const WEAPONS = ${JSON.stringify(clean(weapons), null, 2)}\n`

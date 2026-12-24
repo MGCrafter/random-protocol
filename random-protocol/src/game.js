@@ -1,7 +1,7 @@
 import { AGENTS, WEAPONS } from './gameData.generated.js'
 import { DARE_PAIRS } from './dares.js'
 import { NSFW_DARE_PAIRS } from './daresNsfw.js'
-import { clipName } from './liveState.js'
+import { clipName, sanitizeLevel, sanitizeLimit, sanitizeUsed } from './liveState.js'
 
 export const ROLE_COLORS = {
   Duelist: '#ff4655',
@@ -86,6 +86,10 @@ export function parseRollHash(hash) {
     names: Array.from({ length: 5 }, (_, index) => clipName(query.get(`n${index}`) || '')),
     nsfw: query.get('x') === '1',
     room: sanitizeRoomCode(query.get('r')),
+    level: sanitizeLevel(Number(query.get('d'))),
+    balanced: query.get('b') === '1',
+    limit: sanitizeLimit(Number(query.get('w'))),
+    used: sanitizeUsed(/^\d{5}$/.test(query.get('u') ?? '') ? [...query.get('u')].map(Number) : null),
   }
 }
 
@@ -93,13 +97,19 @@ export function sanitizeRoomCode(code) {
   return /^[a-z0-9]{4,12}$/.test(code || '') ? code : null
 }
 
-export function serializeRollHash({ seeds, mode, count, locale = 'en', names = [], nsfw = false, room = null }) {
+// A rule nobody set stays out of the link, so a plain roll keeps its short one.
+export function serializeRollHash({
+  seeds, mode, count, locale = 'en', names = [], nsfw = false, room = null,
+  level = 0, balanced = false, limit = 0, used = [],
+}) {
   const nameParams = names
     .map((name, index) => name?.trim() ? `&n${index}=${encodeURIComponent(clipName(name.trim()))}` : '')
     .join('')
   const nsfwParam = nsfw ? '&x=1' : ''
   const roomParam = sanitizeRoomCode(room) ? `&r=${room}` : ''
-  return `#s=${seeds.join('-')}&m=${mode}&p=${count}&l=${locale}${nameParams}${nsfwParam}${roomParam}`
+  const rules = `${level ? `&d=${level}` : ''}${balanced ? '&b=1' : ''}${limit ? `&w=${limit}` : ''}`
+  const spent = limit && used.some(Boolean) ? `&u=${sanitizeUsed(used).join('')}` : ''
+  return `#s=${seeds.join('-')}&m=${mode}&p=${count}&l=${locale}${nameParams}${nsfwParam}${rules}${spent}${roomParam}`
 }
 
 export function seededRandom(input) {
@@ -121,8 +131,27 @@ function pick(items, random) {
   return items[Math.floor(random() * items.length)]
 }
 
-export function darePool(nsfw) {
-  return nsfw ? [...DARE_PAIRS, ...NSFW_DARE_PAIRS] : DARE_PAIRS
+const levelOf = (dare) => dare.level ?? dare.tier
+const pools = new Map([false, true].flatMap((nsfw) => {
+  const all = nsfw ? [...DARE_PAIRS, ...NSFW_DARE_PAIRS] : DARE_PAIRS
+  return [0, 1, 2, 3, 4].map((level) =>
+    [`${nsfw}${level}`, level ? all.filter((dare) => levelOf(dare) === level) : all])
+}))
+
+/** Level 0 is every dare there is; 1 to 4 are the ranks of the difficulty switch. */
+export function darePool(nsfw, level = 0) {
+  return pools.get(`${Boolean(nsfw)}${level}`)
+}
+
+/** The agent this seed asks for, as a position in AGENTS, before anybody else had a say. */
+export function preferredAgent(seed, mode, index) {
+  return Math.floor(seededRandom(`${seed}|${mode}|${index}`)() * AGENTS.length)
+}
+
+/** Who ends up with which agent when these are asked for in this order. */
+export function seatAgents(wants) {
+  const taken = new Set()
+  return wants.map((want) => AGENTS.indexOf(claimAgent(want, taken)))
 }
 
 // Linear probing keeps the roster unique without letting one player's roll shift
@@ -138,7 +167,7 @@ function claimAgent(preferredIndex, takenAgents) {
   return AGENTS[preferredIndex]
 }
 
-export function buildPlayer(index, seed, mode, takenAgents = new Set(), abilityReserve = 400, locale = 'en', nsfw = false) {
+export function buildPlayer(index, seed, mode, takenAgents = new Set(), abilityReserve = 400, locale = 'en', nsfw = false, level = 0) {
   const random = seededRandom(`${seed}|${mode}|${index}`)
   // Always draw against the full roster so a collision never shifts the rest of the stream.
   const agent = claimAgent(Math.floor(random() * AGENTS.length), takenAgents)
@@ -152,7 +181,7 @@ export function buildPlayer(index, seed, mode, takenAgents = new Set(), abilityR
   const eco = pick(ecoPool.length ? ecoPool : [ECO_WEAPONS[0]], random)
   const full = pick(fullPool.length ? fullPool : [FULL_WEAPONS[0]], random)
   const abilityIndex = Math.floor(random() * 3)
-  const dare = pick(darePool(nsfw), random)
+  const dare = pick(darePool(nsfw, level), random)
 
   return {
     agent,
@@ -170,71 +199,9 @@ export function buildPlayer(index, seed, mode, takenAgents = new Set(), abilityR
   }
 }
 
-export function buildSquad(seeds, count, mode, abilityReserve = 400, locale = 'en', nsfw = false) {
+export function buildSquad(seeds, count, mode, abilityReserve = 400, locale = 'en', nsfw = false, level = 0) {
   const takenAgents = new Set()
   return Array.from({ length: count }, (_, index) =>
-    buildPlayer(index, seeds[index], mode, takenAgents, abilityReserve, locale, nsfw),
-  )
-}
-
-function samePlayer(left, right) {
-  return JSON.stringify(left) === JSON.stringify(right)
-}
-
-export function rerollPlayerSeed(
-  seeds,
-  index,
-  mode,
-  locale = 'en',
-  seedFactory = newSeed,
-  count = seeds.length,
-  maxAttempts = 240,
-  locks = [],
-) {
-  if (locks[index]) return seeds
-  const squadSize = Math.min(Math.max(count, index + 1), seeds.length)
-  const baseline = buildSquad(seeds, squadSize, mode, 400, locale)
-  let fallback = null
-  let sameAgentFallback = null
-  const hasLocks = locks.slice(0, squadSize).some(Boolean)
-
-  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
-    const candidateSeeds = seeds.map((seed, seedIndex) => (seedIndex === index ? seedFactory() : seed))
-    const candidate = buildSquad(candidateSeeds, squadSize, mode, 400, locale)
-    // Unique-agent probing can move another card even when its seed stays fixed.
-    if (candidate.some((player, playerIndex) => locks[playerIndex] && !samePlayer(player, baseline[playerIndex]))) continue
-
-    const disturbed = candidate.reduce(
-      (total, player, playerIndex) =>
-        playerIndex === index || samePlayer(player, baseline[playerIndex]) ? total : total + 1,
-      0,
-    )
-    if (candidate[index].agent.name === baseline[index].agent.name) {
-      // A locked neighbour may be displaced from exactly this agent. Releasing
-      // it would change their card, so keep the agent and roll a fresh loadout.
-      if (hasLocks && !samePlayer(candidate[index], baseline[index]) &&
-        (!sameAgentFallback || disturbed < sameAgentFallback.disturbed)) {
-        sameAgentFallback = { seeds: candidateSeeds, disturbed }
-      }
-      continue
-    }
-    if (disturbed === 0) return candidateSeeds
-    if (!fallback || disturbed < fallback.disturbed) fallback = { seeds: candidateSeeds, disturbed }
-  }
-
-  // A squad can lock itself into a state where this player cannot move at all:
-  // the neighbour wanted exactly this agent and was only pushed off it, so the
-  // moment this player releases it the neighbour takes it back. Demanding that
-  // everybody else stays byte-identical leaves the button permanently dead
-  // there, so the roll that disturbs the fewest teammates wins instead.
-  return fallback?.seeds ?? sameAgentFallback?.seeds ?? seeds
-}
-
-export function rerollUnlockedSeeds(seeds, locks, mode, locale = 'en', seedFactory = newSeed, count = seeds.length) {
-  return seeds.reduce(
-    (current, _seed, index) => locks[index] || index >= count
-      ? current
-      : rerollPlayerSeed(current, index, mode, locale, seedFactory, count, undefined, locks),
-    seeds,
+    buildPlayer(index, seeds[index], mode, takenAgents, abilityReserve, locale, nsfw, level),
   )
 }

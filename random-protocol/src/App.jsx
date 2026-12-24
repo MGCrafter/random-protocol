@@ -5,27 +5,35 @@ import {
   buildSquad,
   newSeed,
   parseRollHash,
-  rerollPlayerSeed,
-  rerollUnlockedSeeds,
   serializeRollHash,
 } from './game.js'
+import { AGENTS } from './gameData.generated.js'
+import { missingAgents, ownsAgent } from './agentPool.js'
+import { rerollPlayerSeed, rerollSquadSeeds, settleSeeds } from './reroll.js'
+import { playSound, readSoundSetting, setSound, stopSounds } from './sound.js'
 import { createRoomCode, useLiveRoom } from './live.js'
 import { announceAnalytics, useLivePresence } from './analytics.js'
-import { MAX_NAME_LENGTH, clipName, sanitizeMemberName } from './liveState.js'
+import { MAX_NAME_LENGTH, clipName, sanitizeMemberName, sanitizeMissing } from './liveState.js'
 import {
   CARD_EXIT_MS,
   CARD_STAGGER_MS,
+  REVEAL,
   playCardEntry,
   playImageReveal,
   playRegionChange,
+  playReveal,
   playStatusPulse,
   playSweep,
   prefersReducedMotion,
 } from './animation.js'
+import AgentPicker from './AgentPicker.jsx'
+import HouseRules from './HouseRules.jsx'
+import MatchReport from './MatchReport.jsx'
+import ShareImageDialog from './ShareImageDialog.jsx'
 import Tour from './Tour.jsx'
 import { hasSeenTour, markTourSeen } from './tourState.js'
 import { useModalFocus } from './useModalFocus.js'
-import { CATEGORY_DE, SHIELD_DE, UI } from './i18n.js'
+import { CATEGORY_DE, RIOT_NOTICE, SHIELD_DE, UI } from './i18n.js'
 import { LOCALE_PATHS, pageMeta } from './seo.js'
 import './App.css'
 
@@ -61,6 +69,29 @@ const storeName = (name) => {
     // Private windows refuse to store anything; the session works without it.
   }
 }
+
+const STORED_AGENTS_KEY = 'random-protocol:agents'
+const EVERYTHING = ['', '', '', '', '']
+
+/** One selection per card. The first is this visitor's own, in and out of rooms. */
+const readStoredAgents = () => {
+  try {
+    const stored = JSON.parse(window.localStorage.getItem(STORED_AGENTS_KEY) ?? 'null')
+    return EVERYTHING.map((_code, index) => sanitizeMissing(stored?.[index]))
+  } catch {
+    return EVERYTHING
+  }
+}
+
+const storeAgents = (codes) => {
+  try {
+    window.localStorage.setItem(STORED_AGENTS_KEY, JSON.stringify(codes))
+  } catch {
+    // Private windows refuse to store anything; the selection holds until reload.
+  }
+}
+
+const NO_REROLLS_USED = [0, 0, 0, 0, 0]
 
 const fillTemplate = (template, values) =>
   Object.entries(values).reduce((text, [key, value]) => text.replaceAll(`{${key}}`, value), template)
@@ -98,13 +129,17 @@ function RerollIcon() {
   )
 }
 
-function PlayerCard({ player, index, name, locked, exiting, stagger, booted, owner, isSelf, nameEditable, claimable, swappable, swapPending, tourAnchor, onClaim, onSwap, onNameChange, onToggleLock, onReroll, locale, t }) {
+function PlayerCard({ player, index, name, locked, exiting, stagger, booted, owner, isSelf, nameEditable, claimable, swappable, swapPending, tourAnchor, unowned, rerollsLeft, reveal, folded, strikes, onStrike, onFold, onClaim, onSwap, onNameChange, onToggleLock, onReroll, locale, t }) {
   const initials = player.agent.name.replace('/', '').slice(0, 2).toUpperCase()
   const slotLabels = { Pistol: t.pistol, 'Eco gun': t.ecoGun, 'Full buy': t.fullBuy }
   const cardRef = useRef(null)
   const sweepRef = useRef(null)
+  const veilRef = useRef(null)
+  const revealRef = useRef(reveal)
   const regionsRef = useRef(null)
   const localeRef = useRef(locale)
+  const spent = rerollsLeft === 0 && !unowned
+  const cardTitle = name || `${t.player} ${index + 1}`
 
   // Reroll, mode switch, 18+ and a teammate's roll all land as silent text
   // swaps. Comparing the rendered regions against the previous paint is what
@@ -118,8 +153,14 @@ function PlayerCard({ player, index, name, locked, exiting, stagger, booted, own
     const localeSwitched = localeRef.current !== locale
     regionsRef.current = current
     localeRef.current = locale
+    const revealed = revealRef.current !== reveal
+    revealRef.current = reveal
     // First paint, a pure translation and a card on its way out carry no news.
     if (!previous || localeSwitched || exiting) return
+    if (revealed && !prefersReducedMotion()) {
+      playReveal(veilRef.current, index)
+      return
+    }
 
     const changed = nodes.filter((node) => previous.get(node.dataset.region) !== node.dataset.sig)
     if (!changed.length) return
@@ -137,13 +178,17 @@ function PlayerCard({ player, index, name, locked, exiting, stagger, booted, own
   return (
     <article
       ref={cardRef}
-      className={`player-card ${locked ? 'card-locked' : ''} ${exiting ? 'card-exit' : ''}`}
+      className={`player-card ${locked ? 'card-locked' : ''} ${exiting ? 'card-exit' : ''} ${isSelf ? 'card-self' : ''} ${folded ? 'card-folded' : ''}`}
       style={{ '--role-color': player.roleColor }}
       aria-hidden={exiting ? 'true' : undefined}
       data-tour={tourAnchor ? 'card' : undefined}
     >
       <div className="card-glow" />
+      <img className="agent-art" src={player.agent.portrait} alt="" aria-hidden="true" decoding="async" fetchPriority="low" key={player.agent.portrait} onError={(event) => { event.currentTarget.style.visibility = 'hidden' }} />
       <div className="card-sweep" ref={sweepRef} aria-hidden="true" />
+      <div className="card-veil" ref={veilRef} aria-hidden="true">
+        <span>{String(index + 1).padStart(2, '0')}</span>
+      </div>
       <header className="player-header">
         <div className="portrait-frame">
           <ImageWithFallback
@@ -176,6 +221,7 @@ function PlayerCard({ player, index, name, locked, exiting, stagger, booted, own
           <div className="identity-line">
             <span className="role-name">{locale === 'de' ? player.agent.roleDe : player.agent.role}</span>
             {isSelf ? <span className="seat-tag seat-you">{t.liveYou}</span> : null}
+            {unowned ? <span className="seat-tag seat-missing" title={t.agentMissingTitle}>{t.agentMissing}</span> : null}
             {claimable ? (
               <button type="button" className="seat-tag seat-claim" title={t.liveClaimTitle} onClick={onClaim}>
                 {t.liveClaim}
@@ -208,12 +254,16 @@ function PlayerCard({ player, index, name, locked, exiting, stagger, booted, own
             className="micro-button reroll-button"
             type="button"
             aria-label={`${t.reroll} · ${t.player} ${index + 1}`}
-            title={locked ? t.unlockBeforeReroll : t.reroll}
-            disabled={locked}
+            title={locked ? t.unlockBeforeReroll : spent ? t.rerollSpent : t.reroll}
+            disabled={locked || spent}
             onClick={onReroll}
           >
             <RerollIcon />
             {t.reroll}
+            {rerollsLeft !== null ? <span className="reroll-left">{rerollsLeft}</span> : null}
+          </button>
+          <button className="micro-button fold-button" type="button" aria-expanded={!folded} aria-label={`${folded ? t.cardShow : t.cardHide} · ${cardTitle}`} onClick={onFold}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={folded ? 'M5 9l7 7 7-7' : 'M5 15l7-7 7 7'} /></svg>
           </button>
         </div>
       </header>
@@ -272,6 +322,17 @@ function PlayerCard({ player, index, name, locked, exiting, stagger, booted, own
           <span className="tag punishment-tag">{t.punishment}</span>
           <span>{player.punishment}</span>
         </div>
+        {onStrike ? (
+          <div className="strike-row">
+            <button type="button" className="micro-button strike-button" aria-label={`${t.strikeAdd} · ${cardTitle}`} onClick={() => onStrike(1)}>
+              {t.strikeAdd}
+            </button>
+            <span className={`strike-count ${strikes ? 'strike-some' : ''}`} title={fillTemplate(strikes === 1 ? t.strikeOne : t.strikeMany, { n: strikes })}>{strikes}</span>
+            {strikes ? (
+              <button type="button" className="micro-button strike-undo" aria-label={`${t.strikeUndo} · ${cardTitle}`} title={t.strikeUndo} onClick={() => onStrike(-1)}>−</button>
+            ) : null}
+          </div>
+        ) : null}
       </div>
     </article>
   )
@@ -495,6 +556,22 @@ function App({ initialLocale }) {
   // Shown to the host once the session exists, never to somebody who joined one.
   const [invitePrompt, setInvitePrompt] = useState(false)
   const [locks, setLocks] = useState([false, false, false, false, false])
+  const [level, setLevel] = useState(initial.level)
+  const [balanced, setBalanced] = useState(initial.balanced)
+  const [limit, setLimit] = useState(initial.limit)
+  const [used, setUsed] = useState(initial.used)
+  // Names the last roll of the whole squad, so the room can reveal it together.
+  const [rollId, setRollId] = useState('')
+  const [reveal, setReveal] = useState(0)
+  // Both live in this browser. The page is prerendered without them, so they
+  // arrive after the first paint instead of contradicting it.
+  const [missing, setMissing] = useState(EVERYTHING)
+  const [soundOn, setSoundOn] = useState(false)
+  const [picking, setPicking] = useState(false)
+  const [picture, setPicture] = useState(null)
+  const [reportHidden, setReportHidden] = useState(false)
+  // Cards somebody folded or unfolded by hand; the rest follow the seat.
+  const [folds, setFolds] = useState({})
   const [tourOpen, setTourOpen] = useState(false)
   const [copied, setCopied] = useState(false)
   const [copyFailed, setCopyFailed] = useState(false)
@@ -508,6 +585,9 @@ function App({ initialLocale }) {
   const liveButtonRef = useRef(null)
   const liveStatusRef = useRef('off')
   const writtenHashRef = useRef(null)
+  const rollIdRef = useRef('')
+  const revealEndRef = useRef(0)
+  const gridRef = useRef(null)
 
   const t = UI[locale]
   // A room code that arrived in the link but has not been entered yet: this
@@ -515,17 +595,43 @@ function App({ initialLocale }) {
   const joining = !room && Boolean(pendingRoom)
   const visibleCount = Math.max(count, renderCount)
   const players = useMemo(
-    () => buildSquad(seeds, visibleCount, mode, 400, locale, nsfw),
-    [seeds, visibleCount, mode, locale, nsfw],
+    () => buildSquad(seeds, visibleCount, mode, 400, locale, nsfw, level),
+    [seeds, visibleCount, mode, locale, nsfw, level],
   )
   const budget = MODE_BUDGETS[mode]
 
   const liveState = useMemo(
-    () => ({ seeds, mode, count, names: playerNames, nsfw, locks }),
-    [seeds, mode, count, playerNames, nsfw, locks],
+    () => ({ seeds, mode, count, names: playerNames, nsfw, locks, level, balanced, limit, used, roll: rollId }),
+    [seeds, mode, count, playerNames, nsfw, locks, level, balanced, limit, used, rollId],
   )
 
-  const applyRemoteState = useCallback((incoming) => {
+  const startReveal = useCallback((cards) => {
+    // Rolling again restarts the covers, so what was still to come goes silent.
+    stopSounds()
+    setReveal((current) => current + 1)
+    if (prefersReducedMotion()) {
+      playSound('roll')
+      return
+    }
+    revealEndRef.current = performance.now() + (REVEAL.lead + (cards - 1) * REVEAL.step + REVEAL.open) * 1000
+    playSound('reveal', { cards, step: REVEAL.step, lead: REVEAL.lead })
+  }, [])
+
+  const linkState = useMemo(
+    () => ({ seeds, mode, count, locale, names: playerNames, nsfw, level, balanced, limit, used }),
+    [seeds, mode, count, locale, playerNames, nsfw, level, balanced, limit, used],
+  )
+
+  const applyRemoteState = useCallback((incoming, type) => {
+    // The squad found on joining is old news; only a roll made while watching
+    // deserves the reveal.
+    if (type === 'state' && incoming.roll && incoming.roll !== rollIdRef.current) startReveal(incoming.count)
+    rollIdRef.current = incoming.roll
+    setRollId(incoming.roll)
+    setLevel(incoming.level)
+    setBalanced(incoming.balanced)
+    setLimit(incoming.limit)
+    setUsed(incoming.used)
     // Nobody here touched anything, so the cards themselves have to report it.
     setRollScope('all')
     setSeeds(incoming.seeds)
@@ -535,12 +641,13 @@ function App({ initialLocale }) {
     setNsfw(incoming.nsfw)
     setLocks(incoming.locks)
     setCopied(false)
-  }, [])
+  }, [startReveal])
 
   const {
     status: liveStatus, peers, reason: liveReason, roster, selfId, claimSlot,
     incomingSwap, outgoingSwap, swapNotice, requestSwap, cancelSwap, answerSwap, clearSwapNotice,
-  } = useLiveRoom(room, liveState, applyRemoteState, username)
+    match, strike, endMatch, newMatch,
+  } = useLiveRoom(room, liveState, applyRemoteState, username, missing[0])
 
   // A room only speaks for the cards once it is actually connected; until then
   // the local names stay in charge so a dropped session never blanks a card.
@@ -564,7 +671,33 @@ function App({ initialLocale }) {
     return seats[index]?.name || playerNames[index]
   }
 
+  // In a room a seat brings its own selection, and a card nobody sits behind
+  // has none. Alone, whoever holds the mouse decides for every card.
+  const missingOf = (index) => {
+    if (!liveActive) return missing[index]
+    if (index === selfSeat) return missing[0]
+    return seats[index]?.missing ?? ''
+  }
+  const isUnowned = (index) => !ownsAgent(missingOf(index), players[index].agent.name)
+  const rollRules = { count, locks, balanced, nsfw, level, missing: EVERYTHING.map((_code, index) => missingOf(index)) }
+
+  // What somebody folded was about the card they had then.
+  useEffect(() => setFolds({}), [selfSeat])
+
   useEffect(() => setBooted(true), [])
+
+  useEffect(() => {
+    setMissing(readStoredAgents())
+    const on = readSoundSetting()
+    setSoundOn(on)
+    setSound(on)
+  }, [])
+
+  // Everybody sees the result the moment somebody ends the match.
+  useEffect(() => {
+    setReportHidden(false)
+    if (match.ended) playSound('finish')
+  }, [match.ended])
 
   useEffect(() => announceAnalytics(), [])
 
@@ -633,6 +766,13 @@ function App({ initialLocale }) {
       setPlayerNames(incoming.names)
       setNsfw(incoming.nsfw)
       setLocks([false, false, false, false, false])
+      setLevel(incoming.level)
+      setBalanced(incoming.balanced)
+      setLimit(incoming.limit)
+      setUsed(incoming.used)
+      setPicking(false)
+      setPicture(null)
+      setFolds({})
       setRollScope('all')
       setCopied(false)
       setCopyFailed(false)
@@ -643,7 +783,7 @@ function App({ initialLocale }) {
   }, [initialLocale])
 
   useEffect(() => {
-    const hash = serializeRollHash({ seeds, mode, count, locale, names: playerNames, nsfw, room: room ?? pendingRoom })
+    const hash = serializeRollHash({ ...linkState, room: room ?? pendingRoom })
     writtenHashRef.current = hash
     window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${hash}`)
     const meta = pageMeta(locale)
@@ -661,28 +801,127 @@ function App({ initialLocale }) {
       document.head.appendChild(canonical)
     }
     canonical.href = canonicalUrl
-  }, [seeds, mode, count, locale, playerNames, nsfw, room, pendingRoom])
+  }, [linkState, locale, room, pendingRoom])
 
   useEffect(() => () => window.clearTimeout(copiedTimer.current), [])
 
   const changeMode = (nextMode) => {
     setRollScope('all')
     setMode(nextMode)
+    setSeeds(settleSeeds(seeds, nextMode, rollRules))
     setCopied(false)
   }
 
   const rollSquad = () => {
     setRollScope('all')
-    setSeeds((current) => rerollUnlockedSeeds(current, locks, mode, locale, newSeed, count))
+    setSeeds(rerollSquadSeeds(seeds, mode, rollRules))
+    setUsed(NO_REROLLS_USED)
+    const id = newSeed()
+    rollIdRef.current = id
+    setRollId(id)
+    startReveal(count)
     setCopied(false)
   }
 
   const rerollPlayer = (index) => {
-    if (locks[index]) return
+    // An agent its player cannot pick is no roll at all, so getting rid of it
+    // costs nothing.
+    const free = isUnowned(index)
+    if (locks[index] || (limit && !free && used[index] >= limit)) return
     setRollScope(index)
-    setSeeds((current) => rerollPlayerSeed(current, index, mode, locale, newSeed, count, undefined, locks))
+    setSeeds(rerollPlayerSeed(seeds, index, mode, rollRules))
+    if (limit && !free) setUsed(used.map((spent, card) => (card === index ? spent + 1 : spent)))
+    playSound('roll')
     setCopied(false)
   }
+
+  const changeCount = (next) => {
+    setCount(next)
+    if (next > count) setSeeds(settleSeeds(seeds, mode, { ...rollRules, count: next }))
+  }
+
+  const changeLevel = (next) => {
+    setRollScope('all')
+    setLevel(next)
+    setCopied(false)
+  }
+
+  const changeLimit = (next) => {
+    setLimit(next)
+    setUsed(NO_REROLLS_USED)
+  }
+
+  const toggleSound = () => {
+    setSound(!soundOn)
+    setSoundOn(!soundOn)
+    playSound('unlock')
+  }
+
+  const changeMissing = (index, code) => {
+    const next = missing.map((old, card) => (card === index ? code : old))
+    setMissing(next)
+    storeAgents(next)
+  }
+
+  // Whatever fell out of reach is replaced right away, unless a lock says no.
+  const closePicker = () => {
+    setPicking(false)
+    const own = liveActive ? [selfSeat] : seeds.map((_seed, index) => index)
+    const affected = own.filter((index) => index >= 0 && index < count && !locks[index] && isUnowned(index))
+    if (!affected.length) return
+    setRollScope('all')
+    setSeeds(affected.reduce((current, index) => rerollPlayerSeed(current, index, mode, rollRules), seeds))
+  }
+
+  // The first click during a reveal opens all cards. On a card that is still
+  // covered it must not reach the button that happens to lie underneath.
+  const skipReveal = (event) => {
+    if (performance.now() >= revealEndRef.current) return
+    revealEndRef.current = 0
+    const veil = event.target.closest('.player-card')?.querySelector('.card-veil')
+    if (veil && veil.getAnimations?.().length !== 0) {
+      event.preventDefault()
+      event.stopPropagation()
+    }
+    stopSounds()
+    for (const veil of gridRef.current.querySelectorAll('.card-veil')) {
+      for (const animation of veil.getAnimations?.() ?? []) animation.finish()
+    }
+  }
+
+  const strikeCard = (index, by) => {
+    strike(index, by)
+    if (by > 0) playSound('strike')
+  }
+
+  const startNewMatch = () => {
+    newMatch()
+    rollSquad()
+  }
+
+  const openPicture = () => setPicture({
+    cards: players.slice(0, count).map((player, index) => ({
+      name: cardName(index) || `${t.player} ${index + 1}`,
+      agent: player.agent.name,
+      role: locale === 'de' ? player.agent.roleDe : player.agent.role,
+      color: player.roleColor,
+      portrait: player.agent.portrait,
+      weapons: player.weapons,
+      shield: locale === 'de' ? SHIELD_DE[player.shield.name] : player.shield.name,
+      banned: player.banned,
+      dare: player.dare,
+      punishment: player.punishment,
+    })),
+    words: {
+      title: 'RANDOM PROTOCOL',
+      meta: [mode === 'swift' ? t.swift : t.unrated, level ? t.levels[level] : ''].filter(Boolean).join(' · '),
+      site: window.location.host,
+      shield: t.shield.toUpperCase(),
+      banned: t.banned.toUpperCase(),
+      dare: t.dare.toUpperCase(),
+      punishment: t.punishment.toUpperCase(),
+    },
+  })
 
   const updatePlayerName = (index, value) => {
     setPlayerNames((current) => current.map((name, nameIndex) => (nameIndex === index ? clipName(value) : name)))
@@ -783,6 +1022,7 @@ function App({ initialLocale }) {
   }
 
   const toggleLock = (index) => {
+    playSound(locks[index] ? 'unlock' : 'lock')
     setLocks((current) => current.map((locked, lockIndex) => (lockIndex === index ? !locked : locked)))
   }
 
@@ -828,9 +1068,12 @@ function App({ initialLocale }) {
   // invite it is still one step behind. This builds the same link from state.
   const shareLink = typeof window === 'undefined'
     ? ''
-    : `${window.location.origin}${window.location.pathname}${window.location.search}${serializeRollHash({ seeds, mode, count, locale, names: playerNames, nsfw, room: room ?? pendingRoom })}`
+    : `${window.location.origin}${window.location.pathname}${window.location.search}${serializeRollHash({ ...linkState, room: room ?? pendingRoom })}`
 
+  // One dialog at a time. What another person is waiting for goes first.
   const showSwap = liveActive && incomingSwap && selfSeat >= 0 && !namePrompt
+  const showReport = liveActive && match.ended && !reportHidden && !namePrompt && !showSwap
+  const urgent = namePrompt || showSwap || showReport
 
   const budgetLabels = mode === 'swift'
     ? [t.round1, t.round2, t.pistolWin, t.round3]
@@ -888,7 +1131,7 @@ function App({ initialLocale }) {
                   aria-pressed={count === number}
                   disabled={number < claimedSize}
                   title={number < claimedSize ? t.liveSquadLocked : undefined}
-                  onClick={() => setCount(number)}
+                  onClick={() => changeCount(number)}
                   key={number}
                 >
                   {number}
@@ -935,6 +1178,7 @@ function App({ initialLocale }) {
           >
             {copied ? t.copied : t.copyLink}
           </button>
+          <button className="toolbar-button" type="button" title={t.imageTitle} onClick={openPicture}>{t.imageButton}</button>
           <button
             className="toolbar-button tour-button"
             type="button"
@@ -947,6 +1191,22 @@ function App({ initialLocale }) {
           </button>
         </div>
       </header>
+
+      <HouseRules
+        level={level}
+        balanced={balanced}
+        limit={limit}
+        owned={AGENTS.length - missingAgents(missing[0]).size}
+        total={AGENTS.length}
+        sound={soundOn}
+        adult={nsfw}
+        t={t}
+        onLevel={changeLevel}
+        onBalanced={() => setBalanced(!balanced)}
+        onLimit={changeLimit}
+        onAgents={() => setPicking(true)}
+        onSound={toggleSound}
+      />
 
       <section className="rules-strip" aria-label={t.rulesTitle}>
         <span className="eyebrow">{t.rulesTitle}</span>
@@ -966,6 +1226,9 @@ function App({ initialLocale }) {
             {selfSeat < 0
               ? t.liveSeatNone
               : fillTemplate(t.liveSeatSelf, { n: selfSeat + 1, name: username })}
+            <button type="button" className="micro-button match-button" onClick={match.ended ? () => setReportHidden(false) : endMatch}>
+              {match.ended ? t.matchShow : t.matchEnd}
+            </button>
           </p>
         ) : null}
         {liveActive && swapNotice ? (
@@ -977,7 +1240,7 @@ function App({ initialLocale }) {
         ) : null}
       </section>
 
-      <section className="player-grid" aria-live="polite">
+      <section className="player-grid" aria-live="polite" ref={gridRef} onClickCapture={skipReveal}>
         {players.map((player, index) => (
           <PlayerCard
             player={player}
@@ -994,6 +1257,13 @@ function App({ initialLocale }) {
             swappable={liveActive && selfSeat >= 0 && index !== selfSeat && Boolean(seats[index])}
             swapPending={Boolean(seats[index]) && outgoingSwap?.to === seats[index].id}
             tourAnchor={index === 0}
+            unowned={isUnowned(index)}
+            rerollsLeft={limit ? Math.max(0, limit - used[index]) : null}
+            reveal={reveal}
+            folded={folds[index] ?? (selfSeat >= 0 && index !== selfSeat)}
+            strikes={match.strikes[index]}
+            onStrike={liveActive ? (by) => strikeCard(index, by) : null}
+            onFold={() => setFolds({ ...folds, [index]: !(folds[index] ?? (selfSeat >= 0 && index !== selfSeat)) })}
             onClaim={() => claimSlot(index)}
             onSwap={() => toggleSwap(index)}
             onNameChange={(value) => changeCardName(index, value)}
@@ -1105,14 +1375,45 @@ function App({ initialLocale }) {
           <p className="footer-explainer">{t.explainer}</p>
         </section>
 
-        <p className="attribution">{t.attribution}</p>
+        <p className="attribution">{t.attribution}<br /><span lang="en">{RIOT_NOTICE}</span></p>
       </footer>
 
-      {tourOpen && !namePrompt && !invitePrompt && !showSwap ? (
+      {tourOpen && !urgent && !invitePrompt && !picking && !picture ? (
         <Tour steps={t.tourSteps} t={t} locale={locale} onLocaleChange={applyLocale} onClose={closeTour} />
       ) : null}
 
-      {invitePrompt && !namePrompt && !showSwap ? (
+      {picking && !urgent ? (
+        <AgentPicker
+          cards={(liveActive ? [0] : seeds.slice(0, count).map((_seed, index) => index))
+            .map((index) => ({ index, label: liveActive ? username : playerNames[index] || String(index + 1) }))}
+          codes={missing}
+          locale={locale}
+          t={t}
+          onChange={changeMissing}
+          onClose={closePicker}
+        />
+      ) : null}
+
+      {picture && !urgent && !picking ? (
+        <ShareImageDialog cards={picture.cards} words={picture.words} t={t} onClose={() => setPicture(null)} />
+      ) : null}
+
+      {showReport ? (
+        <MatchReport
+          entries={players.slice(0, count).map((player, index) => ({
+            index,
+            name: cardName(index) || `${t.player} ${index + 1}`,
+            agent: player.agent.name,
+            image: player.agent.image,
+            strikes: match.strikes[index],
+          }))}
+          t={t}
+          onNewMatch={startNewMatch}
+          onClose={() => setReportHidden(true)}
+        />
+      ) : null}
+
+      {invitePrompt && !urgent && !picking && !picture ? (
         <LiveInviteDialog
           link={shareLink}
           status={liveStatus}

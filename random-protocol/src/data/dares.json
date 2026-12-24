@@ -2,1200 +2,1400 @@
   {
     "id": "abilities-locked-until-a-teammate-dies",
     "category": "abilities",
+    "level": 3,
     "en": "Your abilities stay locked until one of your teammates dies",
     "de": "Deine Fähigkeiten bleiben gesperrt, bis einer deiner Mitspieler stirbt"
   },
   {
     "id": "abilities-may-only-be-used-while",
     "category": "abilities",
+    "level": 2,
     "en": "Abilities may only be used while you are standing completely still",
     "de": "Fähigkeiten dürfen nur im vollständigen Stillstand benutzt werden"
   },
   {
     "id": "abilities-only-in-the-last-30-seconds",
     "category": "abilities",
+    "level": 4,
     "en": "Use abilities only when the round clock shows 30 seconds or less, or after the spike is planted",
     "de": "Nutze Fähigkeiten erst bei 30 Sekunden oder weniger auf der Rundenuhr oder nach dem Plant"
   },
   {
     "id": "ads-only-no-hip-fire-ever",
     "category": "aim",
+    "level": 2,
     "en": "If your weapon supports ADS, fire only while aiming down sights; other weapons fire normally",
     "de": "Hat deine Waffe ADS, schieße nur beim Zielen durch das Visier; andere Waffen nutzt du normal"
   },
   {
     "id": "after-every-burst-jump-before-you",
     "category": "aim",
+    "level": 4,
     "en": "After a burst of two or more shots, jump once before firing again",
     "de": "Springe nach einem Feuerstoß aus mindestens zwei Schüssen einmal, bevor du weiterfeuerst"
   },
   {
     "id": "after-every-kill-rotate-to-the",
     "category": "positioning",
+    "level": 1,
     "en": "After every kill, move to a different piece of cover before taking your next duel",
     "de": "Wechsle nach jedem Kill zu einer anderen Deckung, bevor du dein nächstes Duell beginnst"
   },
   {
     "id": "after-every-kill-swap-weapons-with",
     "category": "economy",
+    "level": 2,
     "en": "After every kill, switch between your pistol and primary before firing again",
     "de": "Wechsle nach jedem Kill zwischen Pistole und Primärwaffe, bevor du erneut schießt"
   },
   {
     "id": "after-your-first-kill-drop-your",
     "category": "economy",
+    "level": 4,
     "en": "After your first kill, holster your primary and use only your assigned pistol for the rest of the round",
     "de": "Stecke nach deinem ersten Kill die Primärwaffe weg und nutze den Rest der Runde nur deine zugewiesene Pistole"
   },
   {
     "id": "airborne-bullets-only",
     "category": "aim",
+    "level": 4,
     "en": "Every bullet must leave the barrel while you are in the air",
     "de": "Jede Kugel muss abgefeuert werden, während du dich in der Luft befindest"
   },
   {
     "id": "all-abilities-are-locked-until-you",
     "category": "abilities",
+    "level": 4,
     "en": "All abilities are locked until you fall below 50 HP",
     "de": "Alle Fähigkeiten bleiben gesperrt, bis du unter 50 HP fällst"
   },
   {
     "id": "always-highest-ground",
     "category": "positioning",
+    "level": 2,
     "en": "Start every round holding the highest position you can reach on your chosen site without abilities",
     "de": "Starte jede Runde an der höchsten Position deines Spots, die du ohne Fähigkeiten erreichen kannst"
   },
   {
     "id": "always-pick-up-a-free-spike",
     "category": "objective",
+    "level": 1,
     "en": "On attack, pick up a dropped spike if it is reachable from your current cover",
     "de": "Heb im Angriff den fallengelassenen Spike auf, wenn du ihn aus deiner aktuellen Deckung erreichen kannst"
   },
   {
     "id": "announce-every-ability-with-a-three-second",
     "category": "abilities",
+    "level": 2,
     "en": "Count down from three before every ability; urgent defensive utility may skip the countdown",
     "de": "Zähle vor jeder Fähigkeit von drei herunter; bei dringend nötiger defensiver Utility entfällt der Countdown"
   },
   {
     "id": "announce-your-health",
     "category": "comms",
+    "level": 1,
     "en": "Announce your health out loud every time it changes",
     "de": "Sage deine Lebenspunkte laut an, sobald sie sich ändern"
   },
   {
     "id": "ask-permission-before-ultimate",
     "category": "abilities",
+    "level": 1,
     "en": "Announce your ultimate plan and ask your squad for approval; no reply after three seconds counts as yes",
     "de": "Kündige deinen Ultimate-Plan an und frag dein Team um Erlaubnis; keine Antwort nach drei Sekunden zählt als Ja"
   },
   {
     "id": "attack-the-same-site-every-single",
     "category": "positioning",
+    "level": 2,
     "en": "Begin every attacking round on the same site route; follow your team if it calls a rotation",
     "de": "Starte jede Angriffsrunde auf demselben Weg zum Spot; rotiere mit, wenn dein Team es ansagt"
   },
   {
     "id": "auctioneer-buy",
     "category": "economy",
+    "level": 1,
     "en": "Announce every buy in voice like an auctioneer, price included",
     "de": "Verkünde jeden Buy im Voice wie ein Auktionator, Preis inklusive"
   },
   {
     "id": "beg-for-mercy",
     "category": "comms",
+    "level": 1,
     "en": "After a lost round, ask your squad for mercy in one melodramatic sentence",
     "de": "Bitte dein Team nach einer verlorenen Runde mit einem melodramatischen Satz um Gnade"
   },
   {
     "id": "beg-your-team-for-a-weapon",
     "category": "economy",
+    "level": 1,
     "en": "Once per buy phase, ask your squad for an allowed weapon with a dramatic reason; accept a no",
     "de": "Bitte dein Team einmal pro Kaufphase mit dramatischer Begründung um eine erlaubte Waffe; akzeptiere ein Nein"
   },
   {
     "id": "burst-fire-only-no-sprays-longer",
     "category": "aim",
+    "level": 2,
     "en": "Burst fire only, at most three trigger pulls before briefly releasing the trigger",
     "de": "Nutze nur kurze Feuerstöße mit höchstens drei Abzugbetätigungen, bevor du den Abzug kurz loslässt"
   },
   {
     "id": "buy-only-on-command",
     "category": "economy",
+    "level": 2,
     "en": "Ask your squad which allowed weapon to buy; choose yourself if nobody answers within five seconds",
     "de": "Frag dein Team, welche erlaubte Waffe du kaufen sollst; entscheide selbst, wenn nach fünf Sekunden niemand antwortet"
   },
   {
     "id": "buy-your-assigned-pistol-every-round",
     "category": "economy",
+    "level": 1,
     "en": "Start every round with your assigned pistol if it is affordable this round; keep it if you already own it",
     "de": "Starte jede Runde mit deiner zugewiesenen Pistole, wenn sie diese Runde bezahlbar ist; behalte sie, wenn du sie schon hast"
   },
   {
     "id": "call-your-agents-own-ultimate-line",
     "category": "abilities",
+    "level": 1,
     "en": "Call your agent’s own ultimate line out loud before every ultimate",
     "de": "Rufe vor jeder Ultimate die Ultimate-Line deines Agenten laut aus"
   },
   {
     "id": "choose-a-new-defensive-site-or",
     "category": "positioning",
+    "level": 2,
     "en": "Never defend the same site or lane two rounds in a row",
     "de": "Verteidige nie zwei Runden hintereinander denselben Spot oder Weg"
   },
   {
     "id": "colour-callouts-only",
     "category": "comms",
+    "level": 2,
     "en": "Describe positions by a coloured landmark first; add the real callout if your squad cannot place it",
     "de": "Beschreibe Positionen zuerst über einen farbigen Orientierungspunkt; ergänze bei Unklarheit den echten Callout"
   },
   {
     "id": "compliment-the-enemy-in-every-callout",
     "category": "comms",
+    "level": 1,
     "en": "Every callout must contain a compliment for the enemy team",
     "de": "Jede Ansage muss ein Kompliment für das gegnerische Team enthalten"
   },
   {
     "id": "count-your-kills-out-loud",
     "category": "comms",
+    "level": 1,
     "en": "Count your kills out loud after every single one",
     "de": "Zähle nach jedem Kill deine bisherigen Kills laut mit"
   },
   {
     "id": "crosshair-on-the-ground",
     "category": "aim",
+    "level": 4,
     "en": "Your crosshair points at the floor while you move. You may raise it only while standing still",
     "de": "Dein Fadenkreuz zeigt auf den Boden, solange du dich bewegst. Anheben darfst du es nur im Stillstand"
   },
   {
     "id": "crouch-every-time-you-fire",
     "category": "aim",
+    "level": 4,
     "en": "Stay crouched whenever you fire your weapon",
     "de": "Bleibe beim Abfeuern deiner Waffe in der Hocke"
   },
   {
     "id": "crouch-to-reload",
     "category": "movement",
+    "level": 2,
     "en": "Reload only while crouching, the whole round",
     "de": "Lad die ganze Runde nur in der Hocke nach"
   },
   {
     "id": "crouch-walk-through-every-doorway-and-choke",
     "category": "movement",
+    "level": 3,
     "en": "Crouch-walk through every doorway and choke point",
     "de": "Gehe durch jede Tür und jeden Engpass nur geduckt"
   },
   {
     "id": "deaths-as-breakups",
     "category": "comms",
+    "level": 1,
     "en": "Narrate every one of your deaths like a dramatic breakup",
     "de": "Kommentiere jeden deiner Tode wie eine dramatische Trennung"
   },
   {
     "id": "defuse-only-as-last-alive",
     "category": "objective",
+    "level": 2,
     "en": "Let a nearby living teammate defuse first; take over immediately if nobody starts",
     "de": "Lass einen lebenden Mitspieler in der Nähe zuerst entschärfen; übernimm sofort, wenn niemand anfängt"
   },
   {
     "id": "drop-your-second-primary",
     "category": "economy",
+    "level": 1,
     "en": "Offer an owned primary to a teammate only if it is in their loadout and you can afford a replacement",
     "de": "Biete einem Mitspieler eine vorhandene Primärwaffe an, wenn sie in sein Loadout passt und du Ersatz bezahlen kannst"
   },
   {
     "id": "empty-mag-into-first-enemy",
     "category": "aim",
+    "level": 2,
     "en": "In your first duel, finish the magazine before reloading; stop firing when the enemy is gone",
     "de": "Leere im ersten Duell das Magazin, bevor du nachlädst; schieße nicht weiter, wenn der Gegner weg ist"
   },
   {
     "id": "empty-your-kit-before-one-minute",
     "category": "abilities",
+    "level": 1,
     "en": "Before the clock reaches one minute, use one available, allowed ability if it can help your team",
     "de": "Nutze eine verfügbare, erlaubte Fähigkeit vor einer Minute auf der Rundenuhr, sofern sie deinem Team helfen kann"
   },
   {
     "id": "enter-site-through-smoke",
     "category": "positioning",
+    "level": 2,
     "en": "If a smoke covers your team’s site entrance, go through it; otherwise enter normally",
     "de": "Liegt ein Smoke am Site-Eingang deines Teams, gehe hindurch; betrete den Spot sonst normal"
   },
   {
     "id": "eulogy-for-every-teammate",
     "category": "comms",
+    "level": 1,
     "en": "After the round, give one fallen teammate a one-sentence eulogy in your best funeral voice",
     "de": "Halte nach der Runde für einen gefallenen Mitspieler eine Grabrede aus einem Satz mit deiner besten Trauerstimme"
   },
   {
     "id": "every-callout-may-contain-only-one",
     "category": "comms",
+    "level": 3,
     "en": "Every callout may contain only one word",
     "de": "Jede Ansage darf nur aus einem einzigen Wort bestehen"
   },
   {
     "id": "every-enemy-callout-must-rhyme",
     "category": "comms",
+    "level": 3,
     "en": "Every enemy callout must rhyme",
     "de": "Jede Gegneransage muss sich reimen"
   },
   {
     "id": "every-third-round-use-only-your",
     "category": "economy",
+    "level": 3,
     "en": "Every third round of each half, fight with your assigned pistol only",
     "de": "Kämpfe in jeder dritten Runde jeder Hälfte nur mit deiner zugewiesenen Pistole"
   },
   {
     "id": "fake-plant-every-attacking-round",
     "category": "objective",
+    "level": 2,
     "en": "If you carry the spike and have at least 15 seconds left, tap a fake plant once before planting",
     "de": "Trägst du den Spike und bleiben mindestens 15 Sekunden, täusche vor dem Plant einmal kurz das Planten an"
   },
   {
     "id": "first-shot-through-a-wall",
     "category": "aim",
+    "level": 3,
     "en": "Your first shot of the round must be a wallbang attempt; if no wallbang is available, use your pistol first",
     "de": "Dein erster Schuss der Runde ist ein Wallbang-Versuch; ist keiner möglich, schieße zuerst mit deiner Pistole"
   },
   {
     "id": "forced-eco-after-losing-a-full-buy",
     "category": "economy",
+    "level": 3,
     "en": "If you die holding a full-buy weapon, you must eco the next round",
     "de": "Stirbst du mit einer Full-Buy-Waffe, musst du die nächste Runde ecoen"
   },
   {
     "id": "freeze-in-place-for-two-seconds",
     "category": "movement",
+    "level": 4,
     "en": "Freeze in place for two seconds after every kill",
     "de": "Bleibe nach jedem Kill zwei Sekunden lang stehen"
   },
   {
     "id": "give-your-weapon-a-name-and",
     "category": "comms",
+    "level": 1,
     "en": "Give your weapon a name and shout it after every kill",
     "de": "Gib deiner Waffe einen Namen und rufe diesen Namen nach jedem Kill"
   },
   {
     "id": "hip-fire-only-ads-is-forbidden",
     "category": "aim",
+    "level": 3,
     "en": "Fire your guns from the hip only; using ADS is forbidden",
     "de": "Schieße nur aus der Hüfte; Zielen mit ADS ist verboten"
   },
   {
     "id": "if-you-are-last-alive-wait",
     "category": "meta",
+    "level": 1,
     "en": "When you become last alive, take one second to say your plan before your next voluntary peek",
     "de": "Bist du als Letzter am Leben, nimm dir vor deinem nächsten freiwilligen Peek eine Sekunde für eine Planansage"
   },
   {
     "id": "if-you-carry-the-spike-dropping",
     "category": "objective",
+    "level": 1,
     "en": "If you carry the spike, keep it until you plant or hand it directly to a willing teammate",
     "de": "Trägst du den Spike, behalte ihn bis zum Plant oder gib ihn direkt an einen einverstandenen Mitspieler weiter"
   },
   {
     "id": "jump-before-every-peek",
     "category": "movement",
+    "level": 2,
     "en": "Before your first peek each round, jump once behind cover",
     "de": "Springe vor deinem ersten Peek jeder Runde einmal hinter deiner Deckung"
   },
   {
     "id": "jump-peek-before-swinging",
     "category": "movement",
+    "level": 2,
     "en": "Jump-peek a new angle once before swinging it, unless a teammate is already fighting there",
     "de": "Mache an einem neuen Winkel einen Jump-Peek vor dem Swing, außer ein Mitspieler kämpft dort bereits"
   },
   {
     "id": "jumping-is-forbidden-for-the-entire",
     "category": "movement",
+    "level": 2,
     "en": "No optional jumps; jumps needed to reach your team or the spike are allowed",
     "de": "Keine freiwilligen Sprünge; nötige Sprünge zum Team oder zum Spike sind erlaubt"
   },
   {
     "id": "keep-your-knife-out-until-you",
     "category": "movement",
+    "level": 3,
     "en": "Start with your knife out; draw your gun at the first enemy contact, enemy sound or killfeed entry",
     "de": "Starte mit dem Messer; ziehe deine Waffe beim ersten Gegnerkontakt, Gegnergeräusch oder Killfeed-Eintrag"
   },
   {
     "id": "knife-out-whenever-you-rotate-no",
     "category": "movement",
+    "level": 1,
     "en": "Rotate with your knife while behind cover; draw your weapon before entering an exposed angle",
     "de": "Rotiere hinter Deckung mit dem Messer; ziehe deine Waffe, bevor du einen offenen Winkel betrittst"
   },
   {
     "id": "looking-at-the-minimap-is-forbidden",
     "category": "meta",
+    "level": 4,
     "en": "Looking at the minimap is forbidden",
     "de": "Auf die Minimap zu schauen ist verboten"
   },
   {
     "id": "louder-every-kill",
     "category": "comms",
+    "level": 1,
     "en": "Celebrate each kill with a more dramatic phrase than the last, at normal microphone volume",
     "de": "Feiere jeden Kill mit einem dramatischeren Spruch als den davor, bei normaler Mikrofonlautstärke"
   },
   {
     "id": "moving-backward-is-forbidden",
     "category": "movement",
+    "level": 4,
     "en": "Moving backward is forbidden",
     "de": "Rückwärtslaufen ist verboten"
   },
   {
     "id": "narrate-every-clutch-attempt-like-a",
     "category": "comms",
+    "level": 1,
     "en": "Narrate every clutch attempt like a nature documentary",
     "de": "Kommentiere jeden Clutch-Versuch wie eine Naturdokumentation"
   },
   {
     "id": "narrate-your-own-clutch-attempts-as",
     "category": "comms",
+    "level": 1,
     "en": "Narrate your own clutch attempts as if you were selling a very cheap perfume",
     "de": "Kommentiere deine eigenen Clutch-Versuche, als würdest du ein sehr billiges Parfüm verkaufen"
   },
   {
     "id": "never-bank-more-than-1000",
     "category": "economy",
+    "level": 2,
     "en": "End the buy phase with at most 1000 unspent credits if allowed useful purchases are affordable this round",
     "de": "Beende die Kaufphase mit höchstens 1000 übrigen Credits, sofern erlaubte sinnvolle Käufe diese Runde bezahlbar sind"
   },
   {
     "id": "never-buy-the-same-gun-two",
     "category": "economy",
+    "level": 2,
     "en": "Do not buy the same gun two rounds in a row if a different assigned gun is affordable this round",
     "de": "Kaufe nicht zweimal in Folge dieselbe Waffe, wenn eine andere zugewiesene Waffe diese Runde bezahlbar ist"
   },
   {
     "id": "never-closest-to-the-spike",
     "category": "positioning",
+    "level": 1,
     "en": "After the plant, hold farther from the spike than one teammate; the rule ends when you are last alive",
     "de": "Halte nach dem Plant mehr Abstand zum Spike als ein Mitspieler; bist du allein übrig, endet die Regel"
   },
   {
     "id": "never-leave-the-spike-out-of-sight",
     "category": "objective",
+    "level": 2,
     "en": "After the plant, stay on site until your team calls a retreat or the spike is about to explode",
     "de": "Bleibe nach dem Plant auf dem Spot, bis dein Team den Rückzug ansagt oder der Spike kurz vor der Explosion steht"
   },
   {
     "id": "never-peek-the-same-angle-twice",
     "category": "movement",
+    "level": 2,
     "en": "Do not peek the same angle twice in one round unless you need to reach the spike",
     "de": "Peeke denselben Winkel nicht zweimal pro Runde, außer du musst zum Spike gelangen"
   },
   {
     "id": "never-stand-still",
     "category": "movement",
+    "level": 2,
     "en": "Never stay still for more than one second, except while shooting, using utility, planting or defusing",
     "de": "Bleibe nie länger als eine Sekunde stehen, außer beim Schießen, Utility-Nutzen, Planten oder Entschärfen"
   },
   {
     "id": "nice-shot-after-every-death",
     "category": "comms",
+    "level": 1,
     "en": "Write “nice shot” in all chat after every death",
     "de": "Schreibe nach jedem Tod „nice shot“ in den All-Chat"
   },
   {
     "id": "no-abilities-during-the-first-45",
     "category": "abilities",
+    "level": 3,
     "en": "No abilities during the first 45 seconds of every round",
     "de": "In den ersten 45 Sekunden jeder Runde sind Fähigkeiten verboten"
   },
   {
     "id": "no-buy-menu-after-the-first-five-seconds",
     "category": "meta",
+    "level": 2,
     "en": "Finish your shopping within five seconds of first opening the buy menu each round",
     "de": "Schließe deine Käufe jede Runde innerhalb von fünf Sekunden nach dem ersten Öffnen des Kaufmenüs ab"
   },
   {
     "id": "no-crouching-for-the-entire-match",
     "category": "movement",
+    "level": 3,
     "en": "Never crouch during the match, including during gunfights",
     "de": "Hocke im ganzen Match nie, auch nicht im Feuergefecht"
   },
   {
     "id": "no-doorway-twice",
     "category": "movement",
+    "level": 2,
     "en": "Do not cross the same doorway twice unless your squad rotates or you need to reach the spike",
     "de": "Gehe nicht zweimal durch dieselbe Tür, außer dein Team rotiert oder du musst zum Spike gelangen"
   },
   {
     "id": "no-scope-only",
     "category": "aim",
+    "level": 3,
     "en": "Scoping in with a sniper is forbidden, no-scope only",
     "de": "Zielen mit dem Scope ist verboten, nur No-Scope-Schüsse"
   },
   {
     "id": "no-shooting-still-targets",
     "category": "aim",
+    "level": 4,
     "en": "Do not shoot a stationary enemy until they move or fire; planting and defusing enemies are fair targets",
     "de": "Beschieße stehende Gegner erst, wenn sie sich bewegen oder schießen; plantende und entschärfende Gegner sind freie Ziele"
   },
   {
     "id": "numbers-are-forbidden-in-all-callouts",
     "category": "comms",
+    "level": 2,
     "en": "Numbers are forbidden in all callouts",
     "de": "Zahlen sind in sämtlichen Ansagen verboten"
   },
   {
     "id": "off-angles-only",
     "category": "positioning",
+    "level": 2,
     "en": "Hold unusual off-angles; standard positions are forbidden for your opening hold",
     "de": "Halte ungewöhnliche Winkel; Standardpositionen sind für deinen ersten Hold verboten"
   },
   {
     "id": "on-defense-you-may-not-rotate",
     "category": "positioning",
+    "level": 1,
     "en": "On defense, wait for the spike to be spotted or a teammate to call the rotate before leaving your site",
     "de": "Verlasse in der Verteidigung deinen Spot erst, wenn der Spike gesehen wurde oder ein Mitspieler die Rotation ansagt"
   },
   {
     "id": "once-you-start-firing-a-magazine",
     "category": "aim",
+    "level": 3,
     "en": "Once you start a magazine, keep that gun equipped until it is empty; utility and spike actions are allowed",
     "de": "Behalte nach dem ersten Schuss die Waffe bis zum leeren Magazin in der Hand; Utility und Spike-Aktionen sind erlaubt"
   },
   {
     "id": "one-ability-charge-per-round",
     "category": "economy",
+    "level": 4,
     "en": "You may buy only one ability charge per round",
     "de": "Du darfst pro Runde nur eine einzige Fähigkeitsladung kaufen"
   },
   {
     "id": "one-reload-per-round",
     "category": "aim",
+    "level": 2,
     "en": "You get one reload per round; after that, use another allowed weapon",
     "de": "Lade nur einmal pro Runde nach; nutze danach eine andere erlaubte Waffe"
   },
   {
     "id": "opening-the-scoreboard-is-forbidden",
     "category": "meta",
+    "level": 2,
     "en": "Opening the scoreboard is forbidden",
     "de": "Das Öffnen des Scoreboards ist verboten"
   },
   {
     "id": "opposite-side-after-every-death",
     "category": "positioning",
+    "level": 2,
     "en": "After every death, play the next round from the opposite side of the map",
     "de": "Spiele nach jedem Tod die nächste Runde von der gegenüberliegenden Seite der Map"
   },
   {
     "id": "picking-up-enemy-weapons-is-forbidden",
     "category": "economy",
+    "level": 1,
     "en": "Picking up enemy weapons is forbidden",
     "de": "Das Aufheben gegnerischer Waffen ist verboten"
   },
   {
     "id": "questions-only",
     "category": "comms",
+    "level": 3,
     "en": "Speak only in questions for the entire match",
     "de": "Sprich das gesamte Match ausschließlich in Fragen"
   },
   {
     "id": "rebuy-the-weapon-that-killed-you",
     "category": "economy",
+    "level": 1,
     "en": "If the gun that killed you is in your assigned loadout and is affordable this round, buy it next round",
     "de": "Ist die Waffe deines letzten Killers in deinem zugewiesenen Loadout und passt zu deinen verfügbaren Credits, kaufe sie nächste Runde"
   },
   {
     "id": "refer-to-yourself-only-in-the",
     "category": "comms",
+    "level": 1,
     "en": "Refer to yourself only in the third person",
     "de": "Sprich über dich selbst ausschließlich in der dritten Person"
   },
   {
     "id": "reload-immediately-after-every-kill-even",
     "category": "aim",
+    "level": 2,
     "en": "After every kill, reload before your next voluntary peek if the magazine is not full",
     "de": "Lade nach jedem Kill vor deinem nächsten freiwilligen Peek nach, sofern dein Magazin nicht voll ist"
   },
   {
     "id": "reloading-is-forbidden-until-the-magazine",
     "category": "aim",
+    "level": 3,
     "en": "Reloading is forbidden until the magazine is completely empty",
     "de": "Nachladen ist verboten, bis das Magazin vollständig leer ist"
   },
   {
     "id": "reposition-after-every-three-bullets-you",
     "category": "aim",
+    "level": 2,
     "en": "After every three trigger pulls, move at least one step sideways before firing again",
     "de": "Bewege dich nach jeweils drei Abzugbetätigungen mindestens einen Schritt seitwärts, bevor du weiterfeuerst"
   },
   {
     "id": "retreat-and-count-on-damage",
     "category": "movement",
+    "level": 2,
     "en": "Every time you take damage, fall back to the nearest cover and count to three",
     "de": "Jedes Mal, wenn du Schaden nimmst, ziehst du dich in die nächste Deckung zurück und zählst bis drei"
   },
   {
     "id": "rotate-immediately-after-your-first-enemy",
     "category": "positioning",
+    "level": 2,
     "en": "After taking or dealing damage for the first time, change to a different angle on the same site",
     "de": "Wechsle nach deinem ersten erlittenen oder ausgeteilten Schaden zu einem anderen Winkel auf demselben Spot"
   },
   {
     "id": "run-everywhere-for-the-entire-round",
     "category": "movement",
+    "level": 3,
     "en": "Run everywhere for the entire round, walking is forbidden",
     "de": "Bewege dich die gesamte Runde nur im Laufschritt, Schleichen ist verboten"
   },
   {
     "id": "save-every-second-round",
     "category": "economy",
+    "level": 4,
     "en": "On even-numbered rounds of each half, buy no primary; use your assigned pistol or a saved allowed gun",
     "de": "Kaufe in geraden Runden jeder Hälfte keine Primärwaffe; nutze deine Pistole oder eine gesparte erlaubte Waffe"
   },
   {
     "id": "scream-when-flashed",
     "category": "comms",
+    "level": 1,
     "en": "React to every flash with a short horror-movie line at normal microphone volume",
     "de": "Reagiere auf jede Blendung mit einem kurzen Horrorfilm-Spruch bei normaler Mikrofonlautstärke"
   },
   {
     "id": "shield-or-primary-never-both",
     "category": "economy",
+    "level": 4,
     "en": "Buying a shield and a primary weapon in the same round is forbidden",
     "de": "Schild und Primärwaffe in derselben Runde zu kaufen ist verboten"
   },
   {
     "id": "shooting-through-smoke-is-forbidden-even",
     "category": "aim",
+    "level": 2,
     "en": "Shooting through smoke is forbidden, even if you know an enemy is there",
     "de": "Durch Smokes zu schießen ist verboten, auch wenn du dort einen Gegner vermutest"
   },
   {
     "id": "shout-the-name-of-every-ability",
     "category": "abilities",
+    "level": 1,
     "en": "Shout the name of every ability you use like an anime protagonist",
     "de": "Rufe den Namen jeder Fähigkeit, die du einsetzt, wie ein Anime-Protagonist aus"
   },
   {
     "id": "sing-every-callout",
     "category": "comms",
+    "level": 2,
     "en": "Every callout has to be sung",
     "de": "Jede Ansage muss gesungen werden"
   },
   {
     "id": "sing-the-last-chorus-you-had",
     "category": "economy",
+    "level": 1,
     "en": "Sing the last chorus you had stuck in your head every time you buy a weapon",
     "de": "Singe bei jedem Waffenkauf den letzten Refrain, den du im Ohr hattest"
   },
   {
     "id": "single-dot-crosshair",
     "category": "aim",
+    "level": 1,
     "en": "Play the whole match with your crosshair set to a single dot",
     "de": "Spiele das gesamte Match mit einem Fadenkreuz, das nur aus einem Punkt besteht"
   },
   {
     "id": "single-taps-only-every-burst-must",
     "category": "aim",
+    "level": 4,
     "en": "Tap fire only: release the trigger after every shot; no automatic sprays or alternate bursts",
     "de": "Nur Einzelschüsse: Lass nach jedem Schuss den Abzug los; keine automatischen Sprays oder alternativen Feuerstöße"
   },
   {
     "id": "site-names-and-compass-directions-are",
     "category": "comms",
+    "level": 3,
     "en": "Site names and compass directions are forbidden in callouts",
     "de": "Spotnamen und Himmelsrichtungen sind in Ansagen verboten"
   },
   {
     "id": "speak-every-callout-in-a-movie-trailer",
     "category": "comms",
+    "level": 1,
     "en": "Speak every callout in a movie-trailer voice",
     "de": "Sprich jede Ansage mit der Stimme eines Kinotrailer-Sprechers"
   },
   {
     "id": "speak-in-your-agents-accent",
     "category": "comms",
+    "level": 1,
     "en": "Deliver your callouts in your agent’s personality: serious, smug, cheerful or dramatic",
     "de": "Gib deine Callouts im Stil deines Agenten: ernst, selbstgefällig, fröhlich oder dramatisch"
   },
   {
     "id": "stay-crouched-for-the-entire-round",
     "category": "movement",
+    "level": 4,
     "en": "Move only while crouching; stand or jump only if needed to reach your team or the spike",
     "de": "Bewege dich nur geduckt; stehe auf oder springe nur, wenn es für den Weg zum Team oder Spike nötig ist"
   },
   {
     "id": "stay-in-sight-of-a-teammate",
     "category": "movement",
+    "level": 2,
     "en": "Stay within sight of one teammate whenever possible; if you are last alive, the rule ends",
     "de": "Bleibe wenn möglich in Sichtweite eines Mitspielers; bist du als Letzter am Leben, endet die Regel"
   },
   {
     "id": "stop-for-two-full-seconds-before",
     "category": "movement",
+    "level": 3,
     "en": "Stop for two full seconds before crossing every doorway",
     "de": "Bleibe vor jeder Tür zwei volle Sekunden stehen"
   },
   {
     "id": "swap-to-your-victims-weapon-after",
     "category": "economy",
+    "level": 2,
     "en": "After a kill, pick up the victim’s gun only if it is in your allowed loadout and reachable from cover",
     "de": "Heb nach einem Kill die Waffe des Opfers nur auf, wenn sie in deinem erlaubten Loadout liegt und aus Deckung erreichbar ist"
   },
   {
     "id": "take-a-different-route-to-the",
     "category": "positioning",
+    "level": 2,
     "en": "Never take the same route to the site two rounds in a row",
     "de": "Nimm nie zwei Runden hintereinander denselben Weg zum Spot"
   },
   {
     "id": "tap-the-spike-once-before-every",
     "category": "objective",
+    "level": 2,
     "en": "If at least 15 seconds remain, tap the spike once before committing to a defuse; otherwise stick it",
     "de": "Bleiben mindestens 15 Sekunden, tippe den Spike vor dem Entschärfen einmal an; sonst entschärfe direkt"
   },
   {
     "id": "the-first-bullet-of-every-duel",
     "category": "aim",
+    "level": 3,
     "en": "The first bullet of every duel must be aimed at the body",
     "de": "Die erste Kugel jedes Duells muss auf den Körper gezielt sein"
   },
   {
     "id": "the-word-no-is-forbidden",
     "category": "comms",
+    "level": 2,
     "en": "The word “no” is forbidden for the entire match",
     "de": "Das Wort „nein“ ist während des gesamten Matches verboten"
   },
   {
     "id": "ultimate-only-as-last-alive",
     "category": "abilities",
+    "level": 4,
     "en": "Your ultimate may only be used while you are the last player alive",
     "de": "Deine Ultimate darfst du nur einsetzen, solange du der letzte lebende Spieler bist"
   },
   {
     "id": "use-every-available-non-ultimate-ability-befor",
     "category": "abilities",
+    "level": 1,
     "en": "Before planting or defusing, use one available, allowed ability to cover the action if time permits",
     "de": "Sichere vor dem Planten oder Entschärfen die Aktion mit einer verfügbaren, erlaubten Fähigkeit ab, sofern die Zeit reicht"
   },
   {
     "id": "use-exactly-one-ability-per-round",
     "category": "abilities",
+    "level": 4,
     "en": "Use at most one allowed ability per round; if you have an available charge and a valid target, use it",
     "de": "Nutze pro Runde höchstens eine erlaubte Fähigkeit; hast du eine verfügbare Ladung und ein gültiges Ziel, setze sie ein"
   },
   {
     "id": "use-your-ultimate-immediately-when-it",
     "category": "abilities",
+    "level": 2,
     "en": "Use your ultimate at the first valid opportunity after it becomes ready; never waste it on an invalid target",
     "de": "Nutze deine Ultimate bei der ersten gültigen Gelegenheit nach dem Aufladen; verschwende sie nie ohne gültiges Ziel"
   },
   {
     "id": "voice-communication-is-forbidden-communicate-w",
     "category": "comms",
+    "level": 3,
     "en": "Voice communication is forbidden, communicate with pings only",
     "de": "Sprachkommunikation ist verboten, kommuniziere nur mit Markierungen"
   },
   {
     "id": "walk-everywhere",
     "category": "movement",
+    "level": 4,
     "en": "Walk everywhere for the entire round, running is forbidden",
     "de": "Bewege dich die gesamte Runde nur schleichend, Laufen ist verboten"
   },
   {
     "id": "walk-the-first-ten-seconds",
     "category": "movement",
+    "level": 2,
     "en": "Walk only for the first ten seconds of every round",
     "de": "Geh die ersten zehn Sekunden jeder Runde ausschließlich im Walk"
   },
   {
     "id": "whenever-you-are-the-last-one",
     "category": "comms",
+    "level": 2,
     "en": "When you are last alive, use pings instead of voice; ask your squad for one short callout at a time",
     "de": "Bist du als Letzter am Leben, nutze Pings statt Voice; bitte dein Team um jeweils nur einen kurzen Callout"
   },
   {
     "id": "whenever-you-use-your-ultimate-scream",
     "category": "abilities",
+    "level": 1,
     "en": "Announce every ultimate with your own name like an award winner, at normal microphone volume",
     "de": "Kündige jede Ultimate mit deinem eigenen Namen wie bei einer Preisverleihung an, bei normaler Mikrofonlautstärke"
   },
   {
     "id": "while-an-enemy-is-visible-you",
     "category": "movement",
+    "level": 2,
     "en": "In a gunfight you may strafe left and right only. Never forward, never backward",
     "de": "Im Feuergefecht darfst du dich nur nach links und rechts bewegen. Nie vor, nie zurück"
   },
   {
     "id": "whisper-all-communications-for-the-entire",
     "category": "comms",
+    "level": 1,
     "en": "Whisper all communications for the entire match",
     "de": "Flüstere während des gesamten Matches alle Ansagen"
   },
   {
     "id": "you-are-the-entry-first-onto",
     "category": "positioning",
+    "level": 3,
     "en": "You are the entry, so you go onto site first every attacking round",
     "de": "Du bist der Entry, betrete in jeder Angriffsrunde als erster Spieler den Spot"
   },
   {
     "id": "you-have-to-rate-every-teammates",
     "category": "comms",
+    "level": 1,
     "en": "After the round, award one teammate’s play a dramatic score out of ten; keep it friendly",
     "de": "Gib nach der Runde einem Spielzug deines Teams eine dramatische Wertung von zehn; bleibe freundlich"
   },
   {
     "id": "you-may-not-buy-your-assigned",
     "category": "economy",
+    "level": 4,
     "en": "In the first three rounds of each half, buy no shield; an already owned shield may stay",
     "de": "Kaufe in den ersten drei Runden jeder Hälfte keinen Schild; einen vorhandenen Schild darfst du behalten"
   },
   {
     "id": "you-may-not-fire-a-single",
     "category": "aim",
+    "level": 2,
     "en": "Before your first shot each round, briefly equip your pistol; after taking damage, this step is waived",
     "de": "Ziehe vor deinem ersten Schuss jeder Runde kurz deine Pistole; nach erlittenem Schaden entfällt dieser Schritt"
   },
   {
     "id": "you-may-not-fire-your-primary",
     "category": "aim",
+    "level": 2,
     "en": "Before firing your primary, use one available, allowed ability; if none can be used, your primary is unlocked",
     "de": "Nutze vor dem ersten Primärwaffenschuss eine verfügbare, erlaubte Fähigkeit; ist keine nutzbar, ist die Primärwaffe frei"
   },
   {
     "id": "you-may-not-request-a-weapon",
     "category": "economy",
+    "level": 1,
     "en": "You may not request a weapon drop from teammates",
     "de": "Du darfst Mitspieler nicht um eine Waffe bitten"
   },
   {
     "id": "you-may-only-peek-after-a",
     "category": "movement",
+    "level": 2,
     "en": "Ask your squad for a “go” before your first peek; no answer after three seconds lets you call your own",
     "de": "Frag dein Team vor dem ersten Peek nach einem „Los“; kommt nach drei Sekunden nichts, gib dir das Signal selbst"
   },
   {
     "id": "you-may-only-shoot-while-completely",
     "category": "aim",
+    "level": 3,
     "en": "You may only shoot while completely stationary",
     "de": "Du darfst nur im vollständigen Stillstand schießen"
   },
   {
     "id": "you-may-plant-only-in-the",
     "category": "positioning",
+    "level": 1,
     "en": "Plant at your team’s agreed default spot if it is clear; use another spot if it is blocked",
     "de": "Plante an der mit deinem Team vereinbarten Standardposition, wenn sie frei ist; ist sie blockiert, nutze eine andere"
   },
   {
     "id": "you-must-be-the-final-teammate",
     "category": "positioning",
+    "level": 2,
     "en": "Follow one teammate onto site before entering yourself; if nobody can enter, take the lead",
     "de": "Lass vor deinem Site-Eintritt einen Mitspieler vorgehen; kann niemand rein, übernimm die Führung"
   },
   {
     "id": "you-must-be-the-last-player",
     "category": "movement",
+    "level": 2,
     "en": "Leave spawn after your squad, but wait no more than three seconds once the barriers drop",
     "de": "Verlasse den Spawn nach deinem Team, warte aber nach dem Fall der Barrieren höchstens drei Sekunden"
   },
   {
     "id": "you-must-take-the-first-enemy",
     "category": "positioning",
+    "level": 3,
     "en": "Volunteer for your team’s first contact every round; if another teammate shoots first, keep playing",
     "de": "Melde dich jede Runde für den ersten Gegnerkontakt deines Teams; schießt ein Mitspieler zuerst, spiele normal weiter"
   },
   {
     "id": "your-first-duel-every-round-must",
     "category": "economy",
+    "level": 4,
     "en": "Your first duel every round must be fought with your pistol",
     "de": "Dein erstes Duell jeder Runde musst du mit deiner Pistole kämpfen"
   },
   {
     "id": "your-killer-picks-your-word",
     "category": "comms",
+    "level": 1,
     "en": "Your squad picks one word you work into every callout after your next death",
     "de": "Dein Team wählt ein Wort, das du nach deinem nächsten Tod in jede Ansage einbaust"
   },
   {
     "id": "your-signature-ability-is-forbidden-for",
     "category": "abilities",
+    "level": 4,
     "en": "Your signature ability is forbidden for the entire match",
     "de": "Deine Signaturfähigkeit ist während des gesamten Matches verboten"
   },
   {
     "id": "five-shots-then-sidearm",
     "category": "aim",
+    "level": 4,
     "en": "After five primary trigger pulls in a round, use only your assigned pistol until the next round",
     "de": "Nutze nach fünf Abzugbetätigungen deiner Primärwaffe in einer Runde bis zur nächsten Runde nur deine zugewiesene Pistole"
   },
   {
     "id": "announce-before-reload",
     "category": "comms",
+    "level": 1,
     "en": "Before each reload, announce your weapon’s name like you are introducing a celebrity",
     "de": "Kündige vor jedem Nachladen den Namen deiner Waffe an, als würdest du einen Promi vorstellen"
   },
   {
     "id": "no-wall-spam",
     "category": "aim",
+    "level": 2,
     "en": "Fire through walls only when an enemy was seen or heard behind that wall in the last three seconds",
     "de": "Schieße nur durch Wände, wenn dahinter in den letzten drei Sekunden ein Gegner gesehen oder gehört wurde"
   },
   {
     "id": "knife-salute-buy-phase",
     "category": "meta",
+    "level": 1,
     "en": "During every buy phase, salute your squad with a single knife swing before opening the buy menu",
     "de": "Grüße dein Team in jeder Kaufphase mit genau einem Messerschwung, bevor du das Kaufmenü öffnest"
   },
   {
     "id": "one-smoke-burst",
     "category": "aim",
+    "level": 2,
     "en": "You get one burst of at most three shots through smoke per round; all later shots need a visible target",
     "de": "Du hast pro Runde einen Feuerstoß mit höchstens drei Schüssen durch Smoke; danach brauchst du ein sichtbares Ziel"
   },
   {
     "id": "reverse-strafe-next-peek",
     "category": "movement",
+    "level": 2,
     "en": "After a duel, start your next voluntary peek by strafing opposite to your previous peek",
     "de": "Beginne nach einem Duell den nächsten freiwilligen Peek mit der entgegengesetzten Seitwärtsbewegung"
   },
   {
     "id": "ping-your-first-angle",
     "category": "positioning",
+    "level": 1,
     "en": "Before your first voluntary peek each round, ping the angle you intend to clear",
     "de": "Markiere vor deinem ersten freiwilligen Peek jeder Runde den Winkel, den du prüfen möchtest"
   },
   {
     "id": "utility-after-contact",
     "category": "abilities",
+    "level": 3,
     "en": "Use non-ultimate abilities only after your squad sees or hears an enemy; the spike is an exception",
     "de": "Nutze Fähigkeiten außer der Ultimate erst, wenn dein Team einen Gegner sieht oder hört; der Spike ist eine Ausnahme"
   },
   {
     "id": "reload-in-new-cover",
     "category": "movement",
+    "level": 1,
     "en": "Before each reload, move to a different piece of nearby cover; if none is reachable, reload where you are",
     "de": "Wechsle vor jedem Nachladen zu einer anderen Deckung in der Nähe; ist keine erreichbar, lade an Ort und Stelle nach"
   },
   {
     "id": "scoreboard-prediction",
     "category": "meta",
+    "level": 1,
     "en": "During buy phase, predict your own round kills in one word; compare your prediction after the round",
     "de": "Sage in der Kaufphase mit einem Wort deine eigenen Rundenkills voraus und vergleiche die Vorhersage nach der Runde"
   },
   {
     "id": "opening-duel-no-crouch",
     "category": "aim",
+    "level": 2,
     "en": "Do not crouch in your first duel of each round; after it ends, crouching is allowed again",
     "de": "Gehe im ersten Duell jeder Runde nicht in die Hocke; danach darfst du wieder hocken"
   },
   {
     "id": "buy-phase-weather-report",
     "category": "comms",
+    "level": 1,
     "en": "Give your round plan as a one-sentence weather forecast during buy phase, then make normal callouts",
     "de": "Gib deinen Rundenplan in der Kaufphase als Wettervorhersage aus einem Satz an und nutze danach normale Callouts"
   },
   {
     "id": "left-hand-view",
     "category": "aim",
+    "level": 2,
     "en": "Play the whole match with your weapon in your left hand; switch it in the settings before you start",
     "de": "Spiele das ganze Match mit der Waffe in der linken Hand; stelle das vor dem Start in den Einstellungen um"
   },
   {
     "id": "one-second-of-patience",
     "category": "aim",
+    "level": 4,
     "en": "Wait one full second after spotting an enemy before your first shot, unless they are already shooting",
     "de": "Warte nach dem Entdecken eines Gegners eine volle Sekunde bis zum ersten Schuss, außer er schießt bereits"
   },
   {
     "id": "odd-bullets-only",
     "category": "aim",
+    "level": 2,
     "en": "Fire only an odd number of bullets before each pause: one, three or five",
     "de": "Gib vor jeder Pause nur eine ungerade Zahl an Schüssen ab: einen, drei oder fünf"
   },
   {
     "id": "clear-left-to-right",
     "category": "aim",
+    "level": 2,
     "en": "Clear every angle from left to right, even when the enemy is probably standing on the right",
     "de": "Checke jeden Winkel von links nach rechts, auch wenn der Gegner vermutlich rechts steht"
   },
   {
     "id": "no-prefire",
     "category": "aim",
+    "level": 3,
     "en": "Never fire at an angle before you see an enemy there; prefiring common spots is forbidden",
     "de": "Schieße nie auf einen Winkel, bevor du dort einen Gegner siehst; Prefire auf Standardspots ist verboten"
   },
   {
     "id": "giant-crosshair",
     "category": "aim",
+    "level": 2,
     "en": "Play the whole match with the biggest crosshair your settings allow",
     "de": "Spiele das ganze Match mit dem größten Fadenkreuz, das deine Einstellungen zulassen"
   },
   {
     "id": "pistol-finishes-the-job",
     "category": "aim",
+    "level": 4,
     "en": "Once you have hit an enemy with your primary, switch to your pistol and finish the duel with it",
     "de": "Hast du einen Gegner mit der Primärwaffe getroffen, wechsle zur Pistole und beende das Duell damit"
   },
   {
     "id": "squad-picks-crosshair-colour",
     "category": "aim",
+    "level": 1,
     "en": "Let your squad pick your crosshair colour and keep it until the end of the match",
     "de": "Lass dein Team deine Fadenkreuzfarbe aussuchen und behalte sie bis zum Ende des Matches"
   },
   {
     "id": "strafe-dance-before-peek",
     "category": "movement",
+    "level": 2,
     "en": "Strafe left and right twice behind cover before every voluntary peek",
     "de": "Beweg dich hinter deiner Deckung zweimal nach links und rechts, bevor du freiwillig peekst"
   },
   {
     "id": "wall-hugger",
     "category": "movement",
+    "level": 3,
     "en": "Move along a wall whenever one is within reach; cross open ground only for fights and the spike",
     "de": "Lauf an einer Wand entlang, sobald eine in Reichweite ist; offenes Gelände nur für Duelle und den Spike"
   },
   {
     "id": "check-your-back",
     "category": "movement",
+    "level": 2,
     "en": "Look behind you at least once every ten seconds, except in the middle of a gunfight",
     "de": "Schau mindestens alle zehn Sekunden einmal hinter dich, außer mitten im Feuergefecht"
   },
   {
     "id": "follow-the-leader",
     "category": "movement",
+    "level": 2,
     "en": "Pick one teammate each round and follow their exact path until the first enemy contact",
     "de": "Wähle jede Runde einen Mitspieler und folge bis zum ersten Gegnerkontakt genau seinem Weg"
   },
   {
     "id": "three-hops-after-a-kill",
     "category": "movement",
+    "level": 2,
     "en": "Celebrate every kill with three jumps as soon as you are behind cover",
     "de": "Feiere jeden Kill mit drei Sprüngen, sobald du hinter einer Deckung stehst"
   },
   {
     "id": "no-forward-key-at-the-start",
     "category": "movement",
+    "level": 2,
     "en": "Do not touch your forward key for the first five seconds after the barriers drop",
     "de": "Rühr in den ersten fünf Sekunden nach dem Fall der Barrieren deine Vorwärtstaste nicht an"
   },
   {
     "id": "statue-until-barriers-drop",
     "category": "movement",
+    "level": 1,
     "en": "Once you have bought, stand still like a statue until the barriers drop",
     "de": "Steh nach deinem Einkauf still wie eine Statue, bis die Barrieren fallen"
   },
   {
     "id": "box-tenant",
     "category": "positioning",
+    "level": 2,
     "en": "Hold your first position behind a box or crate; if there is none, take the closest cover",
     "de": "Halte deine erste Position hinter einer Kiste; gibt es keine, nimm die nächstgelegene Deckung"
   },
   {
     "id": "build-a-crossfire",
     "category": "positioning",
+    "level": 1,
     "en": "On defense, set up a crossfire with one teammate and tell them which angle you are holding",
     "de": "Baue in der Verteidigung mit einem Mitspieler ein Crossfire auf und sag ihm, welchen Winkel du hältst"
   },
   {
     "id": "through-the-middle",
     "category": "positioning",
+    "level": 3,
     "en": "Start every attacking round through mid, or the most central route on maps without one; follow your team’s calls",
     "de": "Starte jede Angriffsrunde über Mid oder auf Karten ohne Mid über den zentralsten Weg; folge den Ansagen deines Teams"
   },
   {
     "id": "farthest-view-of-the-spike",
     "category": "positioning",
+    "level": 2,
     "en": "After your team plants, hold the spike from the greatest distance at which you can still see it",
     "de": "Halte nach eurem Plant den Spike aus der größten Entfernung, aus der du ihn noch sehen kannst"
   },
   {
     "id": "favourite-spot-is-closed",
     "category": "positioning",
+    "level": 2,
     "en": "Your favourite spot on this map is closed today, so find a different one every round",
     "de": "Dein Lieblingsspot auf dieser Karte ist heute geschlossen, also such dir jede Runde einen anderen"
   },
   {
     "id": "squad-assigns-your-spot",
     "category": "positioning",
+    "level": 2,
     "en": "Let your squad choose your starting position; choose yourself if nobody answers within five seconds",
     "de": "Lass dein Team deine Startposition bestimmen; wähle selbst, wenn nach fünf Sekunden niemand antwortet"
   },
   {
     "id": "first-ability-is-a-gift",
     "category": "abilities",
+    "level": 2,
     "en": "Your first ability each round has to help a teammate; if none of your allowed ones can, use any of them",
     "de": "Deine erste Fähigkeit jeder Runde muss einem Mitspieler helfen; kann das keine erlaubte, nimm eine beliebige davon"
   },
   {
     "id": "never-the-same-ability-twice",
     "category": "abilities",
+    "level": 2,
     "en": "Do not use the same ability twice in a row if a different allowed one is ready",
     "de": "Nutze nie zweimal hintereinander dieselbe Fähigkeit, wenn eine andere erlaubte bereit ist"
   },
   {
     "id": "offer-a-combo",
     "category": "abilities",
+    "level": 1,
     "en": "Offer one teammate an ability combo each round; carry on alone if they decline",
     "de": "Biete jede Runde einem Mitspieler eine Fähigkeiten-Combo an; mach allein weiter, wenn er ablehnt"
   },
   {
     "id": "cheapest-ability-first",
     "category": "abilities",
+    "level": 2,
     "en": "Each round, use the cheapest allowed ability you have ready before you touch any other one",
     "de": "Setze jede Runde zuerst die billigste erlaubte Fähigkeit ein, die bereit ist, bevor du eine andere anrührst"
   },
   {
     "id": "review-your-own-utility",
     "category": "abilities",
+    "level": 1,
     "en": "After every round, give your own ability use one to five stars and a one-sentence review",
     "de": "Gib deinem Fähigkeiten-Einsatz nach jeder Runde einen bis fünf Sterne und eine Rezension aus einem Satz"
   },
   {
     "id": "keep-one-charge",
     "category": "abilities",
+    "level": 3,
     "en": "Keep one ability charge until the spike is planted or ten seconds are left",
     "de": "Heb dir eine Fähigkeitsladung auf, bis der Spike liegt oder nur noch zehn Sekunden übrig sind"
   },
   {
     "id": "read-your-bank-statement",
     "category": "economy",
+    "level": 1,
     "en": "Read your credits out loud at the start of every buy phase like a bank statement",
     "de": "Lies deine Credits zu Beginn jeder Kaufphase laut vor wie einen Kontoauszug"
   },
   {
     "id": "nervous-saver",
     "category": "economy",
+    "level": 3,
     "en": "Buy your full-buy gun only if it leaves you at least 500 credits; otherwise take your eco gun or your pistol",
     "de": "Kaufe deine Full-Buy-Waffe nur, wenn dir danach mindestens 500 Credits bleiben; nimm sonst Eco-Waffe oder Pistole"
   },
   {
     "id": "last-in-the-shop",
     "category": "economy",
+    "level": 2,
     "en": "Buy only once every teammate is done or ten seconds of the buy phase are left",
     "de": "Kaufe erst, wenn alle Mitspieler fertig sind oder nur noch zehn Sekunden Kaufphase übrig sind"
   },
   {
     "id": "abilities-before-guns",
     "category": "economy",
+    "level": 3,
     "en": "Buy all your allowed abilities before your weapon each round; the gun gets whatever credits are left",
     "de": "Kaufe jede Runde erst alle erlaubten Fähigkeiten und dann deine Waffe; für sie bleibt nur der Rest deiner Credits"
   },
   {
     "id": "winners-downgrade",
     "category": "economy",
+    "level": 4,
     "en": "After a won round, play the next one with your eco gun or your pistol",
     "de": "Spiele nach einer gewonnenen Runde die nächste mit deiner Eco-Waffe oder deiner Pistole"
   },
   {
     "id": "unhappy-customer",
     "category": "economy",
+    "level": 1,
     "en": "Every time you buy a gun, sell it back once like an unhappy customer, then buy it again for good",
     "de": "Verkaufe jede gekaufte Waffe einmal zurück wie ein unzufriedener Kunde und kaufe sie dann endgültig"
   },
   {
     "id": "budget-cuts",
     "category": "economy",
+    "level": 3,
     "en": "Skip one purchase you could afford each round and tell your squad what you gave up",
     "de": "Verzichte jede Runde auf einen Kauf, den du dir leisten könntest, und sag deinem Team, auf welchen"
   },
   {
     "id": "football-commentator",
     "category": "comms",
+    "level": 1,
     "en": "Commentate your round like a football match until first contact, then call normally",
     "de": "Kommentiere deine Runde bis zum ersten Gegnerkontakt wie ein Fußballspiel und gib danach normale Callouts"
   },
   {
     "id": "pirate-captain",
     "category": "comms",
+    "level": 1,
     "en": "Talk like a pirate captain for the whole round; keep urgent callouts clear",
     "de": "Rede die ganze Runde wie ein Piratenkapitän; dringende Callouts bleiben verständlich"
   },
   {
     "id": "thank-the-caller",
     "category": "comms",
+    "level": 1,
     "en": "After every useful callout, thank the caller using their agent’s name",
     "de": "Bedanke dich nach jedem nützlichen Callout und sprich den Mitspieler mit seinem Agentennamen an"
   },
   {
     "id": "sat-nav-callouts",
     "category": "comms",
+    "level": 2,
     "en": "Give your callouts like a sat nav: distance first, then direction",
     "de": "Gib deine Callouts durch wie ein Navi: erst die Entfernung, dann die Richtung"
   },
   {
     "id": "only-kind-words",
     "category": "comms",
+    "level": 1,
     "en": "Say only positive things about your team’s plays for the entire match",
     "de": "Sag das ganze Match über nur Positives zu den Aktionen deines Teams"
   },
   {
     "id": "medieval-herald",
     "category": "comms",
+    "level": 1,
     "en": "Announce every teammate’s kill like a medieval herald, in one short sentence",
     "de": "Verkünde jeden Kill deiner Mitspieler wie ein Herold im Mittelalter, in einem kurzen Satz"
   },
   {
     "id": "animal-code-names",
     "category": "comms",
+    "level": 2,
     "en": "Give every enemy agent an animal name in your first round and use it in your callouts",
     "de": "Gib jedem gegnerischen Agenten in deiner ersten Runde einen Tiernamen und nutze ihn in deinen Callouts"
   },
   {
     "id": "headline-of-the-round",
     "category": "comms",
+    "level": 1,
     "en": "In every buy phase, sum up the previous round as a single newspaper headline",
     "de": "Fasse in jeder Kaufphase die vorherige Runde in einer einzigen Zeitungsschlagzeile zusammen"
   },
   {
     "id": "spike-escort",
     "category": "objective",
+    "level": 2,
     "en": "On attack, stay close to the spike carrier until the spike is planted or dropped",
     "de": "Bleib im Angriff nah am Spike-Träger, bis der Spike gelegt oder fallen gelassen wurde"
   },
   {
     "id": "rocket-launch-plant",
     "category": "objective",
+    "level": 1,
     "en": "Count the last three seconds of every plant out loud like a rocket launch",
     "de": "Zähle die letzten drei Sekunden jedes Plants laut herunter wie bei einem Raketenstart"
   },
   {
     "id": "first-towards-the-spike",
     "category": "objective",
+    "level": 3,
     "en": "After an enemy plant, be the first on your team to move towards the spike",
     "de": "Beweg dich nach einem gegnerischen Plant als Erster im Team in Richtung Spike"
   },
   {
     "id": "volunteer-carrier",
     "category": "objective",
+    "level": 1,
     "en": "At the start of every attacking round, offer to carry the spike; take it if nobody else wants it",
     "de": "Biete zu Beginn jeder Angriffsrunde an, den Spike zu tragen; nimm ihn, wenn ihn sonst niemand will"
   },
   {
     "id": "guard-the-dropped-spike",
     "category": "objective",
+    "level": 1,
     "en": "If your team’s spike is on the ground, hold an angle on it until a teammate picks it up; if you are alone, grab it",
     "de": "Liegt euer Spike am Boden, halte einen Winkel darauf, bis ihn ein Mitspieler aufhebt; bist du allein, nimm ihn selbst"
   },
   {
     "id": "one-word-plan",
     "category": "meta",
+    "level": 1,
     "en": "During every buy phase, describe your plan for the round in exactly one word",
     "de": "Beschreibe in jeder Kaufphase deinen Plan für die Runde mit genau einem Wort"
   },
   {
     "id": "guess-the-enemy-buy",
     "category": "meta",
+    "level": 1,
     "en": "Guess the enemy buy out loud in every buy phase: eco, half buy or full buy",
     "de": "Rate in jeder Kaufphase laut, was die Gegner kaufen: Eco, Half Buy oder Full Buy"
   },
   {
     "id": "name-the-mvp",
     "category": "meta",
+    "level": 1,
     "en": "After every round, name its MVP and one concrete reason; naming yourself does not count",
     "de": "Nenne nach jeder Runde den MVP und einen konkreten Grund; dich selbst zu nennen zählt nicht"
   },
   {
     "id": "lesson-learned",
     "category": "meta",
+    "level": 1,
     "en": "After every death, name one thing you would do differently next time",
     "de": "Nenne nach jedem Tod eine Sache, die du beim nächsten Mal anders machen würdest"
   },
   {
     "id": "map-tour-guide",
     "category": "meta",
+    "level": 1,
     "en": "During every buy phase, introduce one spot on the map like a tour guide",
     "de": "Stelle in jeder Kaufphase einen Ort auf der Karte vor wie ein Reiseführer"
   }

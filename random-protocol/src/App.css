@@ -204,6 +204,20 @@ main { min-height: 100vh; padding-bottom: 64px; }
 .live-toggle.live-offline .live-dot { background: var(--red); }
 @keyframes live-pulse { 50% { opacity: .3; transform: scale(.78); } }
 
+/* What the squad agrees on before it rolls. Quieter than the toolbar: these are
+   set once an evening, the buttons above are pressed all the time. */
+.house-rules { padding: 16px clamp(20px, 3vw, 44px) 0; }
+.house-rules-toggle { display: none; }
+.house-rules-body { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.rule-choice { display: flex; align-items: center; gap: 9px; }
+.rule-label { color: #8794a0; font-size: 12px; font-weight: 600; }
+.house-rules .count-buttons button { width: auto; min-width: 34px; padding: 7px 12px; font-size: 14px; letter-spacing: 1px; }
+.house-rules .count-buttons button.active { color: #0b121a; background: var(--teal); }
+.house-rules .toolbar-button { height: 35px; padding: 0 12px; font-size: 14px; letter-spacing: 1px; }
+.rule-toggle.active { color: #0b121a; border-color: var(--teal); background: var(--teal); }
+.rule-toggle.active:hover { background: #6ae8d3; }
+.rule-count { color: var(--gold); }
+
 .rules-strip {
   display: flex;
   flex-wrap: wrap;
@@ -266,6 +280,41 @@ main { min-height: 100vh; padding-bottom: 64px; }
   background: radial-gradient(circle, var(--role-color), transparent 68%);
   pointer-events: none;
 }
+/* The agent stands behind the card, head and shoulders in the header and the
+   rest fading out behind the weapons. It carries no information the card does
+   not also say, so it may never cost legibility: text sits on the left. */
+.agent-art {
+  position: absolute;
+  top: -4px;
+  right: 104px;
+  z-index: -1;
+  max-width: 58%;
+  height: 440px;
+  opacity: .7;
+  object-fit: contain;
+  object-position: top;
+  --fade-down: linear-gradient(#000 24%, rgba(0,0,0,.5) 50%, transparent 88%);
+  --fade-left: linear-gradient(90deg, transparent, #000 38%);
+  -webkit-mask-image: var(--fade-down), var(--fade-left);
+  mask-image: var(--fade-down), var(--fade-left);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  pointer-events: none;
+}
+/* Shut only while a squad is being revealed, see playReveal. */
+.card-veil {
+  position: absolute;
+  inset: 0 -12% 0 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  visibility: hidden;
+  border-left: 10px solid var(--role-color);
+  background:
+    repeating-linear-gradient(115deg, rgba(255,255,255,.022) 0 2px, transparent 2px 16px),
+    linear-gradient(115deg, color-mix(in srgb, var(--role-color) 26%, #101923), #101923 58%);
+}
+.card-veil span { color: color-mix(in srgb, var(--role-color) 60%, #ece8e1); font-family: 'Bebas Neue', sans-serif; font-size: 120px; line-height: 1; letter-spacing: 8px; opacity: .55; }
 .player-header { display: flex; align-items: center; gap: 14px; padding: 16px 18px 14px; }
 .portrait-frame {
   position: relative;
@@ -320,25 +369,27 @@ main { min-height: 100vh; padding-bottom: 64px; }
 .player-name-input:focus { color: var(--text); }
 .agent-identity h2 { margin: 2px 0 0; overflow: hidden; font-family: 'Bebas Neue', sans-serif; font-size: 34px; font-weight: 400; line-height: 1; letter-spacing: 1.2px; text-overflow: ellipsis; white-space: nowrap; }
 .role-name { color: var(--role-color); font-size: 10px; font-weight: 700; letter-spacing: 2.7px; text-transform: uppercase; }
-.identity-line { display: flex; min-width: 0; align-items: center; gap: 8px; }
+.identity-line { display: flex; min-width: 0; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 .identity-line .role-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .seat-tag {
   flex: 0 0 auto;
   padding: 2px 6px;
   border: 1px solid currentColor;
   border-radius: 2px;
+  /* The large artwork can lie right behind it. */
+  background: rgba(11,18,26,.72);
   font-family: 'Barlow', sans-serif;
   font-size: 8px;
   font-weight: 800;
   letter-spacing: 1.6px;
   text-transform: uppercase;
 }
-.seat-you { color: var(--teal); background: rgba(58,219,193,.07); }
-.seat-claim { color: #74838f; background: transparent; cursor: pointer; transition: color 120ms ease, background 120ms ease; }
+.seat-you { color: var(--teal); }
+.seat-claim { color: #a3b0bb; cursor: pointer; transition: color 120ms ease, background 120ms ease; }
 .seat-claim:hover { color: var(--gold); background: rgba(232,197,106,.08); }
 /* Trading is an ask, not a grab, so it sits quieter than the free-card tag
    until you hover it — and louder than both once the ask is out. */
-.seat-swap { color: #74838f; background: transparent; cursor: pointer; transition: color 120ms ease, background 120ms ease; }
+.seat-swap { color: #a3b0bb; cursor: pointer; transition: color 120ms ease, background 120ms ease; }
 .seat-swap:hover { color: var(--teal); background: rgba(58,219,193,.08); }
 .seat-swap-pending,
 .seat-swap-pending:hover { color: var(--gold); background: rgba(232,197,106,.1); }
@@ -369,11 +420,20 @@ main { min-height: 100vh; padding-bottom: 64px; }
 /* On phones this button is a 31px icon with no label, so the tap needs an
    answer at the finger and not only in the card below. */
 .micro-button:active:not(:disabled) { transform: scale(.93); }
+.reroll-left { margin-left: auto; padding: 0 5px; border-radius: 2px; color: #0b121a; background: var(--gold); font-size: 10px; letter-spacing: 0; }
+.micro-button:disabled .reroll-left { background: var(--muted); }
+.fold-button { display: none; }
+.seat-missing { color: var(--gold); }
+.strike-row { display: flex; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border-soft); }
+.strike-count { min-width: 26px; color: var(--muted); font-family: 'Bebas Neue', sans-serif; font-size: 24px; line-height: 1; text-align: center; }
+.strike-count.strike-some { color: var(--red); }
+.strike-undo { padding-inline: 11px; }
+.match-button { display: inline-flex; margin-left: 12px; vertical-align: middle; }
 .micro-button:disabled { cursor: not-allowed; opacity: .34; color: var(--muted); border-color: var(--border); background: transparent; }
 .player-card.card-locked { box-shadow: inset 0 0 0 1px rgba(58,219,193,.28); }
 
 .weapon-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; border-block: 1px solid var(--border); background: var(--border); }
-.weapon-cell { display: flex; min-width: 0; min-height: 165px; flex-direction: column; padding: 11px 13px 13px; background: rgba(10,19,28,.94); }
+.weapon-cell { display: flex; min-width: 0; min-height: 165px; flex-direction: column; padding: 11px 13px 13px; background: rgba(10,19,28,.68); }
 .slot-label { display: flex; align-items: center; gap: 7px; color: #73818e; font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
 .slot-label > span { width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: var(--slot-tint); box-shadow: 0 0 10px color-mix(in srgb, var(--slot-tint) 45%, transparent); }
 .weapon-art-wrap { display: grid; height: 70px; place-items: center; margin: 4px 0 1px; }
@@ -477,13 +537,35 @@ main { min-height: 100vh; padding-bottom: 64px; }
   .page-footer { grid-template-columns: 1fr; gap: 22px; }
 }
 
+@media (max-width: 700px) {
+  .house-rules-toggle { display: flex; width: 100%; justify-content: space-between; }
+  .house-rules-body { display: none; padding-top: 10px; }
+  .house-rules-open .house-rules-body { display: flex; }
+  .house-rules .house-rules-body .toolbar-button { flex: 1 1 auto; }
+  .rule-choice { width: 100%; flex-direction: column; align-items: stretch; gap: 5px; }
+  .house-rules .count-buttons button { flex: 1 1 auto; min-width: 0; padding-inline: 5px; font-size: 13px; letter-spacing: .3px; }
+  .agent-art { right: 44px; height: 360px; opacity: .5; }
+
+  /* In a room the own card comes first and the others shrink to a line each. */
+  .card-self { order: -1; }
+  .fold-button { display: flex; }
+  /* What stays is what a teammate has to know to call out a broken rule. */
+  .card-folded .weapon-grid, .card-folded .challenge-row:not(.dare-row) { display: none; }
+  .card-folded .player-header { padding-bottom: 0; }
+  .card-folded .agent-art { opacity: .3; }
+
+  .card-folded .card-actions .micro-button:not(.fold-button) { display: none; }
+  .card-folded .challenge-panel { padding-top: 12px; }
+}
+
 @media (max-width: 480px) {
-  .topbar, .rules-strip, .player-grid, .page-footer { padding-inline: 14px; }
+  .topbar, .house-rules, .rules-strip, .player-grid, .page-footer { padding-inline: 14px; }
   .seo-content { margin-inline: 14px; padding: 22px 18px; }
   .player-header { padding: 14px; }
   .portrait-frame { width: 54px; height: 54px; }
   .agent-identity h2 { font-size: 29px; }
-  .card-actions .micro-button { width: 31px; height: 29px; justify-content: center; padding: 0; font-size: 0; }
+  .card-actions .micro-button { position: relative; width: 36px; height: 32px; justify-content: center; gap: 0; padding: 0; font-size: 0; letter-spacing: 0; }
+  .reroll-left { position: absolute; right: -5px; bottom: -4px; }
   .card-actions .micro-button svg { width: 14px; height: 14px; }
   .weapon-grid { grid-template-columns: 1fr; }
   .weapon-cell { min-height: 0; display: grid; grid-template-columns: minmax(92px, .8fr) 1.2fr; grid-template-rows: auto 1fr; column-gap: 12px; padding: 11px 14px; }
@@ -587,6 +669,9 @@ main { min-height: 100vh; padding-bottom: 64px; }
 }
 /* Focus rests here while no choice is made yet; the buttons keep their ring. */
 .name-dialog:focus { outline: 0; }
+/* A dialog taller than the screen scrolls; without this it would squeeze its
+   rows instead, and one that hides its overflow vanishes completely. */
+.name-dialog > * { flex-shrink: 0; }
 .name-dialog::before {
   position: absolute;
   top: 0;
@@ -633,6 +718,49 @@ main { min-height: 100vh; padding-bottom: 64px; }
 }
 .name-input:focus { border-color: var(--teal); }
 .name-input::placeholder { color: #566571; letter-spacing: 1px; }
+.agent-dialog { width: min(760px, 100%); }
+.report-dialog { width: min(520px, 100%); }
+.image-dialog { width: min(720px, 100%); }
+.agent-cards { align-self: flex-start; margin-bottom: 16px; }
+.agent-cards button { width: auto; min-width: 38px; max-width: 130px; padding-inline: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agent-roles { display: grid; gap: 14px; margin-bottom: 20px; }
+.agent-roles fieldset { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 7px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.agent-roles legend { margin-bottom: 7px; padding: 0; color: var(--role-color); font-size: 12px; font-weight: 700; }
+.agent-pick {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 7px 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: #6b7985;
+  background: rgba(11,18,26,.45);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  transition: color 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+.agent-pick img { opacity: .28; filter: grayscale(1); transition: opacity 120ms ease, filter 120ms ease; }
+.agent-pick.owned { border-color: color-mix(in srgb, var(--role-color) 60%, transparent); color: var(--text); background: color-mix(in srgb, var(--role-color) 13%, #101923); }
+.agent-pick.owned img { opacity: 1; filter: none; }
+.agent-pick:disabled { cursor: default; border-style: dashed; }
+.agent-pick span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agent-actions .copy-button:first-child { margin-right: auto; }
+.report-list { display: grid; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.report-list li { display: flex; align-items: center; gap: 12px; padding: 8px 14px 8px 8px; border: 1px solid var(--border); background: rgba(11,18,26,.45); }
+.report-list li > div { min-width: 0; flex: 1; }
+.report-list strong { display: block; overflow: hidden; font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
+.report-list li > div span { color: var(--muted); font-size: 12px; }
+.report-list em { font-style: normal; font-weight: 700; }
+.report-worst { border-color: rgba(255,70,85,.5) !important; }
+.report-worst em, .report-worst .report-count { color: var(--red); }
+.report-clean em { color: var(--teal); }
+.report-count { color: #a8b3bd; font-family: 'Bebas Neue', sans-serif; font-size: 34px; line-height: 1; }
+.image-preview { display: grid; min-height: 180px; place-items: center; border: 1px solid var(--border); color: var(--muted); background: #0b121a; font-size: 13px; }
+.image-preview img { display: block; width: 100%; max-height: 52vh; object-fit: contain; }
+.name-actions a.copy-button { text-decoration: none; }
 .name-hint { margin: 10px 0 20px; color: var(--dim); font-size: 11px; line-height: 1.5; }
 .copy-error { color: #ff8791; font-size: 13px; line-height: 1.5; }
 .rules-strip .challenge-priority { flex-basis: 100%; color: var(--muted); font-size: 12px; }
@@ -753,5 +881,5 @@ main { min-height: 100vh; padding-bottom: 64px; }
   .tour-tip { padding: 16px 18px 14px; }
   .tour-tip h2 { font-size: 23px; }
   .name-actions { flex-direction: column-reverse; }
-  .name-actions button { width: 100%; }
+  .name-actions .primary-button, .name-actions .copy-button { width: 100%; flex: 0 0 40px; margin: 0; }
 }

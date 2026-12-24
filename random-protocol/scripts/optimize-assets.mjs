@@ -4,11 +4,11 @@
  * renders them in a 62px frame, so shipping the originals costs megabytes of
  * Largest Contentful Paint for nothing.
  *
- * Needs ImageMagick on PATH. Without it the sync still works, the images are
- * just left at their original size.
+ * Needs ImageMagick on PATH. Without it the small images are just left at their
+ * original size, and the large portraits stay as they were.
  */
 import { execFile } from 'node:child_process'
-import { readdir, stat } from 'node:fs/promises'
+import { mkdir, readdir, stat, unlink } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 import path from 'node:path'
@@ -50,4 +50,21 @@ for (const { dir, geometry, colors } of TARGETS) {
   }
   console.log(`${dir}: ${files.length} files -> max ${geometry}`)
 }
+
+// The large portraits sit behind the card at up to 420px. They are cut to the
+// figure, because the API pads all of them to the same 2048px canvas.
+// sync-assets.mjs leaves the originals in this cache, outside of public/.
+const portraits = path.join(assets, 'portraits')
+const cache = path.join(root, 'node_modules', '.cache', 'random-protocol', 'portraits')
+await mkdir(portraits, { recursive: true })
+const sources = (await readdir(cache).catch(() => [])).filter((file) => file.endsWith('.png'))
+for (const file of sources) {
+  const source = path.join(cache, file)
+  const target = path.join(portraits, file.replace(/\.png$/, '.webp'))
+  before += (await stat(source)).size
+  await run(magick, [source, '-trim', '+repage', '-resize', '640x640>', '-strip', '-quality', '76', target])
+  await unlink(source)
+  after += (await stat(target)).size
+}
+console.log(`portraits: ${sources.length} files -> WebP`)
 console.log(`Artwork: ${(before / 1048576).toFixed(1)} MB -> ${(after / 1048576).toFixed(2)} MB`)

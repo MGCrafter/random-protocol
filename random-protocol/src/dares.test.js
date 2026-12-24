@@ -47,6 +47,13 @@ it('gives only adult dares a valid intensity tier', () => {
   expect(NSFW_TABLE.filter((entry) => ![1, 2, 3, 4].includes(entry.tier))).toEqual([])
 })
 
+it('gives every standard dare a difficulty, with enough of each to roll from', () => {
+  const counts = [1, 2, 3, 4].map((level) => DARE_TABLE.filter((entry) => entry.level === level).length)
+  expect(counts.reduce((sum, count) => sum + count)).toBe(DARE_TABLE.length)
+  expect(Math.min(...counts)).toBeGreaterThanOrEqual(25)
+  expect(NSFW_TABLE.filter((entry) => entry.level !== undefined)).toEqual([])
+})
+
 it('keeps punishments attached to IDs when dares are inserted or reordered', () => {
   const before = buildDarePool(DARE_TABLE, PUNISHMENTS.standard)
   const after = buildDarePool([

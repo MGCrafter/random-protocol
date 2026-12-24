@@ -11,7 +11,12 @@ A deterministic VALORANT agent, loadout, and handicap randomizer for squads of o
 - A precise, game-appropriate next-round punishment for every dare violation
 - Editable player names that are preserved in shared links
 - Current weapon artwork, including the Bandit sidearm and Warden rifle
-- Unique agents per squad
+- Unique agents per squad, on request with every role covered
+- **My agents**: only agents a player has unlocked come up for them
+- Difficulty from Iron to Radiant, and an optional limit on rerolls
+- A card-by-card reveal, with sound that is generated in the browser and off by default
+- The whole squad as one image to paste into a chat
+- Broken rules counted together in a live session, with a report at the end
 - Swiftplay and Unrated economy-aware loadouts
 - Optional 18+ party pool with 150 extra dares, off by default and encoded in the share link
 - Live sessions: everybody holding the room link sees every reroll instantly
@@ -81,12 +86,13 @@ The dare tables are plain JSON in `src/data/`:
 | `dares-18plus.json` | the pool behind the 18+ switch |
 | `punishments.json` | the punishments both pools draw from |
 
-A dare needs an id, a category and both languages:
+A dare needs an id, a category, a difficulty and both languages:
 
 ```json
 {
   "id": "no-scope-only",
   "category": "aim",
+  "level": 3,
   "en": "Scoping in with a sniper is forbidden — no-scope only",
   "de": "Zielen mit dem Scope ist verboten — nur No-Scope-Schüsse"
 }
@@ -98,8 +104,18 @@ Categories are `aim`, `movement`, `positioning`, `abilities`, `economy`,
 e-dating one Valorant lobbies are full of. Both ride the same 18+ switch, and the
 category is there so they can be split apart later without touching the wording.
 
-Entries in `dares-18plus.json` also carry a `tier` from 1 to 4, which says how
-far the dare goes rather than what it is about:
+`level` is what the difficulty switch filters by:
+
+| Level | Rank | What it does |
+| --- | --- | --- |
+| 1 | Iron | harmless: announcements and small habits |
+| 2 | Gold | noticeable: it gets in the way |
+| 3 | Immortal | hard: it costs duels |
+| 4 | Radiant | brutal: it costs rounds |
+
+Entries in `dares-18plus.json` carry a `tier` from 1 to 4 instead, which says how
+far the dare goes rather than what it is about. The difficulty switch treats it
+like a level:
 
 | Tier | Ceiling |
 | --- | --- |
@@ -115,7 +131,7 @@ breaking the game, so they are written as prompts and never as conditions.
 
 Run `npm run check-dares` after editing a table. It checks kebab-case IDs,
 normalized duplicate wording across both pools, pool-specific categories,
-language versions, invalid field types, tiers, punishment references and
+language versions, invalid field types, levels, tiers, punishment references and
 bilingual punishment text. It also checks language length gaps above 30 % and
 entries whose translations have different sentence counts.
 
@@ -146,7 +162,12 @@ This also runs `scripts/optimize-assets.mjs`, which downscales the artwork to
 the size the page paints it at — the API ships 1024×1024 agent portraits for a
 62px frame, which is 12 MB of Largest Contentful Paint for nothing. It needs
 ImageMagick on `PATH`; without it the sync still works and just leaves the
-originals in place.
+originals in place. The large portraits behind the cards stay as they were then,
+and only a new agent has none.
+
+A new agent also has to be appended to `AGENT_ORDER` in `src/agentPool.js`, and a
+test fails until that is done. Append only: what a player has not unlocked is
+stored as positions in that list.
 
 Run the quality checks again after refreshing the generated data.
 
@@ -306,6 +327,37 @@ something in the meantime, a lock included, the room wins. A server restart
 empties every room; whoever rolled during it goes first, and members with
 nothing new wait a moment before they hand in the old squad.
 
+### House rules
+
+Difficulty, the balanced squad and the reroll limit belong to the room and travel
+with the squad. What a member has unlocked belongs to them: it is part of the
+roster, stays in their browser, and whoever rolls respects it for everybody.
+
+None of this changes which agent and loadout a seed means. The rules only decide
+which seeds a roll picks (`src/reroll.js`), so a link shows the same cards to
+everybody, a trade never rerolls anything, and links from before the rules existed
+look as they did. The one exception is the difficulty: it chooses the pool the
+dare is drawn from and travels in the link, so switching it changes the dare on
+every card at once.
+
+Another mode gives every seed another agent, and a larger squad brings in cards
+nobody rolled. Those that break a rule because of it are rerolled on the spot.
+Being able to play the agent comes first, then not disturbing other cards, then
+covering the roles.
+
+A squad roll refills the rerolls. A card whose player has not unlocked its agent
+rerolls for free.
+
+### Broken rules
+
+Every member can tap **Rule broken** on every card. The server keeps the count,
+so two taps at the same moment both count. It moves along when two people trade
+cards or somebody claims another one, and waits under their name when they leave:
+whoever gets the card next starts at zero, and coming back brings the count back.
+**End match** opens the report on every screen, **New match** clears the count and
+rolls the squad. After a server restart the first member to come back hands in
+the match it remembers.
+
 ### Trading cards
 
 Wanting the agent somebody else got is the most common thing that happens in a
@@ -346,6 +398,12 @@ Names travel on the room's own channel, not in the roll state, so two people
 typing at once cannot overwrite each other. The name is kept in `localStorage`
 to prefill the next session and never leaves the browser otherwise. Nothing
 about a member is persisted on the server.
+
+## Sound
+
+`src/sound.js` computes every sound with the Web Audio API when it plays. There
+are no audio files and nothing to license or credit. Sounds from the game itself
+are off limits for a fan page, so please do not add any.
 
 ## Disclaimer
 

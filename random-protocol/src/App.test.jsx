@@ -356,13 +356,13 @@ describe('first-visit tour', () => {
     render(<App />)
 
     const tour = screen.getByRole('dialog')
-    expect(within(tour).getByText('1/7')).toBeTruthy()
+    expect(within(tour).getByText('1/8')).toBeTruthy()
 
     fireEvent.click(within(tour).getByRole('button', { name: /weiter|next/i }))
-    expect(within(screen.getByRole('dialog')).getByText('2/7')).toBeTruthy()
+    expect(within(screen.getByRole('dialog')).getByText('2/8')).toBeTruthy()
 
     fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: /zurück|back/i }))
-    expect(within(screen.getByRole('dialog')).getByText('1/7')).toBeTruthy()
+    expect(within(screen.getByRole('dialog')).getByText('1/8')).toBeTruthy()
   })
 
   it('switches language without losing the step', () => {
@@ -370,14 +370,14 @@ describe('first-visit tour', () => {
 
     fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: /weiter|next/i }))
     const before = screen.getByRole('dialog')
-    expect(within(before).getByText('2/7')).toBeTruthy()
+    expect(within(before).getByText('2/8')).toBeTruthy()
 
     fireEvent.click(within(before).getByRole('button', { name: 'DE' }))
 
     const after = screen.getByRole('dialog')
     // Same step, other language — and the page followed along.
-    expect(within(after).getByText('2/7')).toBeTruthy()
-    expect(within(after).getByRole('heading', { level: 2 }).textContent).toBe('Team würfeln')
+    expect(within(after).getByText('2/8')).toBeTruthy()
+    expect(within(after).getByRole('heading', { level: 2 }).textContent).toBe('Hausregeln')
     expect(screen.getByRole('button', { name: /team würfeln/i })).toBeTruthy()
   })
 
@@ -398,7 +398,7 @@ describe('first-visit tour', () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => {})
     try {
       render(<StrictMode><App initialLocale="en" /></StrictMode>)
-      for (let step = 1; step < 7; step += 1) fireEvent.keyDown(window, { key: 'ArrowRight' })
+      for (let step = 1; step < 8; step += 1) fireEvent.keyDown(window, { key: 'ArrowRight' })
       fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Got it' }))
 
       expect(screen.queryByRole('dialog')).toBeNull()
@@ -426,10 +426,10 @@ describe('first-visit tour', () => {
 
     // The join dialog owns this visit; the tour must not stack on top of it.
     const dialog = screen.getByRole('dialog')
-    expect(within(dialog).queryByText('1/7')).toBeNull()
+    expect(within(dialog).queryByText('1/8')).toBeNull()
 
     fireEvent.click(within(dialog).getByRole('button', { name: /abbrechen|cancel/i }))
     fireEvent.click(screen.getByRole('button', { name: /so funktioniert die seite|how this page works/i }))
-    expect(within(screen.getByRole('dialog')).getByText('1/7')).toBeTruthy()
+    expect(within(screen.getByRole('dialog')).getByText('1/8')).toBeTruthy()
   })
 })

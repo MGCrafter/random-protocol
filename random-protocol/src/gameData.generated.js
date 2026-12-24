@@ -16,7 +16,8 @@ export const AGENTS = [
       "Nova-Impuls",
       "Sternnebel"
     ],
-    "image": "/assets/agents/astra.png"
+    "image": "/assets/agents/astra.png",
+    "portrait": "/assets/portraits/astra.webp"
   },
   {
     "name": "Breach",
@@ -32,7 +33,8 @@ export const AGENTS = [
       "Blitzladung",
       "Verwerfungslinie"
     ],
-    "image": "/assets/agents/breach.png"
+    "image": "/assets/agents/breach.png",
+    "portrait": "/assets/portraits/breach.webp"
   },
   {
     "name": "Brimstone",
@@ -48,7 +50,8 @@ export const AGENTS = [
       "Brandbeschuss",
       "Rauch am Himmel"
     ],
-    "image": "/assets/agents/brimstone.png"
+    "image": "/assets/agents/brimstone.png",
+    "portrait": "/assets/portraits/brimstone.webp"
   },
   {
     "name": "Chamber",
@@ -64,7 +67,8 @@ export const AGENTS = [
       "Kopfjäger",
       "Rendezvous"
     ],
-    "image": "/assets/agents/chamber.png"
+    "image": "/assets/agents/chamber.png",
+    "portrait": "/assets/portraits/chamber.webp"
   },
   {
     "name": "Clove",
@@ -80,7 +84,8 @@ export const AGENTS = [
       "Rumpfuschen",
       "Täuschung"
     ],
-    "image": "/assets/agents/clove.png"
+    "image": "/assets/agents/clove.png",
+    "portrait": "/assets/portraits/clove.webp"
   },
   {
     "name": "Cypher",
@@ -96,7 +101,8 @@ export const AGENTS = [
       "Cyberkäfig",
       "Spionagekamera"
     ],
-    "image": "/assets/agents/cypher.png"
+    "image": "/assets/agents/cypher.png",
+    "portrait": "/assets/portraits/cypher.webp"
   },
   {
     "name": "Deadlock",
@@ -112,7 +118,8 @@ export const AGENTS = [
       "Geräuschsensor",
       "GravNet"
     ],
-    "image": "/assets/agents/deadlock.png"
+    "image": "/assets/agents/deadlock.png",
+    "portrait": "/assets/portraits/deadlock.webp"
   },
   {
     "name": "Fade",
@@ -128,7 +135,8 @@ export const AGENTS = [
       "Ergreifen",
       "Nachtalb"
     ],
-    "image": "/assets/agents/fade.png"
+    "image": "/assets/agents/fade.png",
+    "portrait": "/assets/portraits/fade.webp"
   },
   {
     "name": "Gekko",
@@ -144,7 +152,8 @@ export const AGENTS = [
       "Wingman",
       "Dizzy"
     ],
-    "image": "/assets/agents/gekko.png"
+    "image": "/assets/agents/gekko.png",
+    "portrait": "/assets/portraits/gekko.webp"
   },
   {
     "name": "Harbor",
@@ -160,7 +169,8 @@ export const AGENTS = [
       "Flut",
       "Bucht"
     ],
-    "image": "/assets/agents/harbor.png"
+    "image": "/assets/agents/harbor.png",
+    "portrait": "/assets/portraits/harbor.webp"
   },
   {
     "name": "Hush",
@@ -176,7 +186,8 @@ export const AGENTS = [
       "Blitzbirne",
       "Verschiebung"
     ],
-    "image": "/assets/agents/hush.png"
+    "image": "/assets/agents/hush.png",
+    "portrait": "/assets/portraits/hush.webp"
   },
   {
     "name": "Iso",
@@ -192,7 +203,8 @@ export const AGENTS = [
       "Molekularblitz",
       "Dublette"
     ],
-    "image": "/assets/agents/iso.png"
+    "image": "/assets/agents/iso.png",
+    "portrait": "/assets/portraits/iso.webp"
   },
   {
     "name": "Jett",
@@ -208,7 +220,8 @@ export const AGENTS = [
       "Aufwind",
       "Rückenwind"
     ],
-    "image": "/assets/agents/jett.png"
+    "image": "/assets/agents/jett.png",
+    "portrait": "/assets/portraits/jett.webp"
   },
   {
     "name": "KAY/O",
@@ -224,7 +237,8 @@ export const AGENTS = [
       "BLEND/granate",
       "NULL/punkt"
     ],
-    "image": "/assets/agents/kay-o.png"
+    "image": "/assets/agents/kay-o.png",
+    "portrait": "/assets/portraits/kay-o.webp"
   },
   {
     "name": "Killjoy",
@@ -240,7 +254,8 @@ export const AGENTS = [
       "ALARMBOT",
       "Geschützturm"
     ],
-    "image": "/assets/agents/killjoy.png"
+    "image": "/assets/agents/killjoy.png",
+    "portrait": "/assets/portraits/killjoy.webp"
   },
   {
     "name": "Miks",
@@ -256,7 +271,8 @@ export const AGENTS = [
       "Harmonisieren",
       "Wellenform"
     ],
-    "image": "/assets/agents/miks.png"
+    "image": "/assets/agents/miks.png",
+    "portrait": "/assets/portraits/miks.webp"
   },
   {
     "name": "Neon",
@@ -272,7 +288,8 @@ export const AGENTS = [
       "Relaisblitz",
       "Hochtourig"
     ],
-    "image": "/assets/agents/neon.png"
+    "image": "/assets/agents/neon.png",
+    "portrait": "/assets/portraits/neon.webp"
   },
   {
     "name": "Omen",
@@ -288,7 +305,8 @@ export const AGENTS = [
       "Paranoia",
       "Finsterer Schleier"
     ],
-    "image": "/assets/agents/omen.png"
+    "image": "/assets/agents/omen.png",
+    "portrait": "/assets/portraits/omen.webp"
   },
   {
     "name": "Phoenix",
@@ -304,7 +322,8 @@ export const AGENTS = [
       "Heiße Hände",
       "Fieser Wurf"
     ],
-    "image": "/assets/agents/phoenix.png"
+    "image": "/assets/agents/phoenix.png",
+    "portrait": "/assets/portraits/phoenix.webp"
   },
   {
     "name": "Raze",
@@ -320,7 +339,8 @@ export const AGENTS = [
       "Sprengstoffpack",
       "Farbbomben"
     ],
-    "image": "/assets/agents/raze.png"
+    "image": "/assets/agents/raze.png",
+    "portrait": "/assets/portraits/raze.webp"
   },
   {
     "name": "Reyna",
@@ -336,7 +356,8 @@ export const AGENTS = [
       "Verzehren",
       "Eliminieren"
     ],
-    "image": "/assets/agents/reyna.png"
+    "image": "/assets/agents/reyna.png",
+    "portrait": "/assets/portraits/reyna.webp"
   },
   {
     "name": "Sage",
@@ -352,7 +373,8 @@ export const AGENTS = [
       "Verlangsamungs-\r\nsphäre",
       "Heilsphäre"
     ],
-    "image": "/assets/agents/sage.png"
+    "image": "/assets/agents/sage.png",
+    "portrait": "/assets/portraits/sage.webp"
   },
   {
     "name": "Skye",
@@ -368,7 +390,8 @@ export const AGENTS = [
       "Bahnbrecher",
       "Polarstern"
     ],
-    "image": "/assets/agents/skye.png"
+    "image": "/assets/agents/skye.png",
+    "portrait": "/assets/portraits/skye.webp"
   },
   {
     "name": "Sova",
@@ -384,7 +407,8 @@ export const AGENTS = [
       "Schockschuss",
       "Aufklärungsgeschoss"
     ],
-    "image": "/assets/agents/sova.png"
+    "image": "/assets/agents/sova.png",
+    "portrait": "/assets/portraits/sova.webp"
   },
   {
     "name": "Tejo",
@@ -400,7 +424,8 @@ export const AGENTS = [
       "Sonderzustellung",
       "Gelenkte Salve"
     ],
-    "image": "/assets/agents/tejo.png"
+    "image": "/assets/agents/tejo.png",
+    "portrait": "/assets/portraits/tejo.webp"
   },
   {
     "name": "Veto",
@@ -416,7 +441,8 @@ export const AGENTS = [
       "Schwitzkasten",
       "Abfänger"
     ],
-    "image": "/assets/agents/veto.png"
+    "image": "/assets/agents/veto.png",
+    "portrait": "/assets/portraits/veto.webp"
   },
   {
     "name": "Viper",
@@ -432,7 +458,8 @@ export const AGENTS = [
       "Giftwolke",
       "Toxinschirm"
     ],
-    "image": "/assets/agents/viper.png"
+    "image": "/assets/agents/viper.png",
+    "portrait": "/assets/portraits/viper.webp"
   },
   {
     "name": "Vyse",
@@ -448,7 +475,8 @@ export const AGENTS = [
       "Scheren",
       "Bogenrose"
     ],
-    "image": "/assets/agents/vyse.png"
+    "image": "/assets/agents/vyse.png",
+    "portrait": "/assets/portraits/vyse.webp"
   },
   {
     "name": "Waylay",
@@ -464,7 +492,8 @@ export const AGENTS = [
       "Licht-\r\ngeschwindigkeit",
       "Refraktion"
     ],
-    "image": "/assets/agents/waylay.png"
+    "image": "/assets/agents/waylay.png",
+    "portrait": "/assets/portraits/waylay.webp"
   },
   {
     "name": "Yoru",
@@ -480,7 +509,8 @@ export const AGENTS = [
       "Überrumpeln",
       "Überraschungsbesuch"
     ],
-    "image": "/assets/agents/yoru.png"
+    "image": "/assets/agents/yoru.png",
+    "portrait": "/assets/portraits/yoru.webp"
   }
 ]
 

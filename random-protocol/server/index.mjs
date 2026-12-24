@@ -7,7 +7,9 @@ import { extname, join, normalize, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { randomBytes } from 'node:crypto'
 import { WebSocketServer } from 'ws'
-import { MAX_SLOTS, sanitizeLiveState, sanitizeMemberName, sanitizeSlot } from '../src/liveState.js'
+import {
+  MAX_SLOTS, sanitizeLiveState, sanitizeMemberName, sanitizeMissing, sanitizeSlot, sanitizeStrikes,
+} from '../src/liveState.js'
 
 const PORT = Number.parseInt(process.env.PORT ?? '8787', 10)
 const ROOT = process.env.STATIC_ROOT
@@ -269,8 +271,9 @@ const httpServer = createServer(async (request, response) => {
 
 /**
  * roomId -> { state, revision, sockets:Set, members:Map<socket, member>,
- *             swaps:Map<requesterId, { to, at }> }
- * member -> { id, token, name, slot }
+ *             swaps:Map<requesterId, { to, at }>, strikes:number[], ended,
+ *             touched, holders:string[], kept:Map<name, strikes> }
+ * member -> { id, token, name, slot, missing, greeted }
  *
  * Swaps live here rather than on the clients because the server owns who sits
  * where. Two people accepting at the same moment must not both win.
@@ -331,11 +334,49 @@ function pendingSwap(room, requesterId, targetId) {
 }
 
 function rosterOf(room) {
-  return [...room.members.values()].map(({ id, name, slot }) => ({ id, name, slot }))
+  return [...room.members.values()].map(({ id, name, slot, missing }) => ({ id, name, slot, ...(missing && { missing }) }))
 }
 
 function announceRoster(room) {
   broadcast(room, { type: 'roster', members: rosterOf(room), clients: room.sockets.size })
+}
+
+/** `fresh` tells a member who lived through a restart that this room forgot. */
+const matchOf = (room, fresh = false) => ({ type: 'match', strikes: room.strikes, ended: room.ended, ...(fresh && { fresh }) })
+
+/** Strikes belong to the person, so they change cards together with them. */
+function tradeStrikes(room, a, b) {
+  if (a === null || b === null) return
+  for (const list of [room.holders, room.strikes]) [list[a], list[b]] = [list[b], list[a]]
+  if (room.strikes[a] !== room.strikes[b]) broadcast(room, matchOf(room))
+}
+
+/**
+ * Sorts out whose strikes lie on the card somebody just got. A person is known
+ * by name here and not by token: a phone that dropped the tab in the background
+ * comes back with an empty memory, but with the same name filled in. Strikes on
+ * a card nobody ever sat behind stay, they were meant for whoever plays it.
+ */
+function greet(room, member) {
+  const { slot } = member
+  const name = member.name.toLowerCase()
+  if (slot === null || !name) return
+  const before = String(room.strikes)
+  if (room.holders[slot] && room.holders[slot] !== name) {
+    if (room.strikes[slot]) room.kept.set(room.holders[slot], room.strikes[slot])
+    room.strikes[slot] = 0
+  }
+  const seated = new Set([...room.members.values()].map((other) => other.slot))
+  const old = room.holders.findIndex((holder, card) => holder === name && !seated.has(card))
+  const owed = (room.kept.get(name) ?? 0) + (old >= 0 ? room.strikes[old] : 0)
+  room.kept.delete(name)
+  if (old >= 0) {
+    room.strikes[old] = 0
+    room.holders[old] = ''
+  }
+  room.strikes[slot] = Math.min(99, room.strikes[slot] + owed)
+  room.holders[slot] = name
+  if (String(room.strikes) !== before) broadcast(room, matchOf(room))
 }
 
 /**
@@ -442,7 +483,33 @@ function handleSwap(room, socket, member, payload) {
     type: 'swap', action: 'done', with: member.id, name: member.name, slot: requester.member.slot,
   })
   reply({ action: 'done', with: requester.member.id, name: requester.member.name, slot: member.slot })
+  tradeStrikes(room, member.slot, requester.member.slot)
   announceRoster(room)
+}
+
+function handleStrike(room, payload) {
+  const slot = sanitizeSlot(payload.slot)
+  if (slot === null || Math.abs(payload.by) !== 1 || typeof payload.by !== 'number') return
+  const strikes = sanitizeStrikes(room.strikes.map((count, index) => (index === slot ? Math.min(99, Math.max(0, count + payload.by)) : count)))
+  if (strikes[slot] === room.strikes[slot]) return
+  room.strikes = strikes
+  room.touched = true
+  broadcast(room, matchOf(room))
+}
+
+function handleMatch(room, payload) {
+  if (payload.action === 'end') room.ended = true
+  else if (payload.action === 'new') {
+    Object.assign(room, { strikes: sanitizeStrikes(), ended: false })
+    room.kept.clear()
+  } else if (payload.action === 'restore') {
+    // Everybody who lived through a restart offers the match they remember.
+    // The first one fills the gap; after that the room knows better.
+    if (room.touched) return
+    Object.assign(room, { strikes: sanitizeStrikes(payload.strikes), ended: payload.ended === true })
+  } else return
+  room.touched = true
+  broadcast(room, matchOf(room))
 }
 
 httpServer.on('upgrade', (request, socket, head) => {
@@ -485,7 +552,10 @@ wss.on('connection', (socket, request, roomId, query) => {
   })
 
   const room = rooms.get(roomId)
-    ?? { state: null, revision: 0, sockets: new Set(), members: new Map(), swaps: new Map() }
+    ?? {
+      state: null, revision: 0, sockets: new Set(), members: new Map(), swaps: new Map(),
+      strikes: sanitizeStrikes(), ended: false, touched: false, holders: Array(MAX_SLOTS).fill(''), kept: new Map(),
+    }
   rooms.set(roomId, room)
 
   const previous = releaseSeat(room, query.get('resume'))
@@ -504,6 +574,8 @@ wss.on('connection', (socket, request, roomId, query) => {
     // would leave its owner holding a token for nothing.
     token: previous?.token ?? randomBytes(16).toString('hex'),
     name: previous?.name ?? '',
+    missing: previous?.missing ?? '',
+    greeted: Boolean(previous),
     slot: previous ? previous.slot : wanted === 'none' ? null : freeSlot(room, sanitizeSlot(wanted)),
   }
   room.members.set(socket, member)
@@ -516,6 +588,7 @@ wss.on('connection', (socket, request, roomId, query) => {
   send(socket, room.state
     ? { type: 'sync', state: room.state, revision: room.revision, clients: room.sockets.size }
     : { type: 'empty', clients: room.sockets.size })
+  send(socket, matchOf(room, !room.touched))
   announceRoster(room)
 
   const receive = (raw) => {
@@ -528,8 +601,21 @@ wss.on('connection', (socket, request, roomId, query) => {
 
     if (payload?.type === 'hello' || payload?.type === 'rename') {
       const name = sanitizeMemberName(payload.name)
-      if (name === member.name) return
-      member.name = name
+      const missing = payload.type === 'hello' ? sanitizeMissing(payload.missing) : member.missing
+      const known = member.greeted
+      if (payload.type === 'hello') member.greeted = true
+      if (name === member.name && missing === member.missing) return
+      Object.assign(member, { name, missing })
+      if (!known && payload.type === 'hello') greet(room, member)
+      else if (member.slot !== null) room.holders[member.slot] = name.toLowerCase()
+      announceRoster(room)
+      return
+    }
+
+    if (payload?.type === 'agents') {
+      const missing = sanitizeMissing(payload.missing)
+      if (missing === member.missing) return
+      member.missing = missing
       announceRoster(room)
       return
     }
@@ -543,6 +629,7 @@ wss.on('connection', (socket, request, roomId, query) => {
       if (wanted !== null && [...room.members].some(([other, entry]) => other !== socket && entry.slot === wanted)) return
       if (member.slot === wanted) return
       dropSwaps(room, member.id)
+      tradeStrikes(room, member.slot, wanted)
       member.slot = wanted
       announceRoster(room)
       return
@@ -553,11 +640,24 @@ wss.on('connection', (socket, request, roomId, query) => {
       return
     }
 
+    if (payload?.type === 'strike') {
+      handleStrike(room, payload)
+      return
+    }
+
+    if (payload?.type === 'match') {
+      handleMatch(room, payload)
+      return
+    }
+
     if (payload?.type !== 'state') return
 
     // The sender is told too: only the order in which the room took things in
     // says whose roll replaced whose, and that order is known here alone.
-    const state = sanitizeLiveState(payload.state)
+    // A page still open from before a rule existed does not mention it. Reading
+    // that as "off" would switch it off for the whole room.
+    const { level, balanced, limit, used, roll } = room.state ?? {}
+    const state = sanitizeLiveState({ level, balanced, limit, used, roll, ...payload.state })
     if (state) {
       room.state = state
       room.revision += 1

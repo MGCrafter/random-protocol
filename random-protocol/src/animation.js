@@ -67,6 +67,29 @@ export function playSweep(element, { delay = 0, reduced = false } = {}) {
   )
 }
 
+/** How long the last card of a revealed squad takes to be fully open. */
+export const REVEAL = { lead: 0.2, step: 0.24, open: 0.42 }
+
+/**
+ * A squad roll is the one moment worth a little theatre: the covers are shut at
+ * once and open one after another. `backwards` keeps a cover shut while it waits.
+ */
+export function playReveal(element, position) {
+  play(
+    element,
+    [
+      { visibility: 'visible', opacity: 1, transform: 'translateX(0) skewX(0)' },
+      { visibility: 'visible', opacity: 1, transform: 'translateX(118%) skewX(-12deg)' },
+    ],
+    {
+      duration: REVEAL.open * 1000,
+      delay: (REVEAL.lead + position * REVEAL.step) * 1000,
+      fill: 'backwards',
+      easing: 'cubic-bezier(.7,0,.3,1)',
+    },
+  )
+}
+
 /** A card that joins an already visible squad, never on first paint. */
 export function playCardEntry(element, reduced = false) {
   play(
